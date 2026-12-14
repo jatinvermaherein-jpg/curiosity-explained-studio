@@ -14,3 +14,9 @@
 13. **Renders racing asset writes** produce blank plates → finish all PIL writes before render starts. [Verified]
 14. **Blender GP/EEVEE headless without GPU fails** (OpenGL-bound; T75952) — MESA workaround flaky; Cycles CPU = geometry only. [Verified via sources]
 15. **matplotlib config dir quirk**: `/home/user/.config/matplotlib` exists as FILE → set `MPLCONFIGDIR=/tmp`. [Verified]
+
+### 2026-12-14 (Session 002 additions)
+- **CONNECTOR ARCHIVING TOOL DELETES LOCAL CONTENT (CRITICAL):** a google_drive `archive_file` call targeting `/home/user/productions` reported failure AND emptied all subdirectories of `productions/wrinkly-fingers/` (artwork/plates/shared/qc*). Top-level files survived. Restored from Drive backup zips; qc/* still sets lost (rebuildable). **RULE: never run connector archiving tools against local directories.** Full forensics in docs/VALIDATION-REGISTER.md §E.
+- **BRIDGE BUS 502 cold-wake:** `$EP/post` returned 502 "Application failed to respond" ×3 across ≥40 min after idle. Not permanent — retry with backoff; wake/restart is user-authorized only.
+- **reelforge render-base pitfall (added to the 15):** V3 count-up cards render but the beat-table fade-out path leaves a lone live-song point (frame 1566) → sink tail freeze. Bypass = `--stills` + concat with derived still ranges (Session-001 fix).
+- **ENGINE TOOLS WRITE INTO LIVE PRODUCTION IF RUN UNMODIFIED:** sprite-bake/cardify/blend-kit hardcode `A=…/productions/wrinkly-fingers/artwork`. NEVER run unmodified — temp copies with redirected paths only (D7).

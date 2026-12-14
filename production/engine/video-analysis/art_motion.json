@@ -1,0 +1,30 @@
+{
+  "circle": {
+    "art_moving_pct": NaN,
+    "art_longest_run": 0,
+    "art_runs_over_2s": 0,
+    "art_inert_total_s": 0.0,
+    "art_inert_pct": NaN
+  },
+  "microwave": {
+    "art_moving_pct": NaN,
+    "art_longest_run": 0,
+    "art_runs_over_2s": 0,
+    "art_inert_total_s": 0.0,
+    "art_inert_pct": NaN
+  },
+  "monalisa": {
+    "art_moving_pct": NaN,
+    "art_longest_run": 0,
+    "art_runs_over_2s": 0,
+    "art_inert_total_s": 0.0,
+    "art_inert_pct": NaN
+  },
+  "octopus": {
+    "art_moving_pct": NaN,
+    "art_longest_run": 0,
+    "art_runs_over_2s": 0,
+    "art_inert_total_s": 0.0,
+    "art_inert_pct": NaN
+  }
+}

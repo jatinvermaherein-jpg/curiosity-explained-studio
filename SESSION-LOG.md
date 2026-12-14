@@ -30,3 +30,10 @@ Chronological log of substantial work sessions. One entry per session/milestone.
 ## YYYY-MM-DD · SESSION NNN — TITLE
 **Actor:** · **Phase:** · **Outcome:**
 **Objective:** · **Completed functionality:** · **Files changed:** · **Tests:** · **Measurements:** · **Decisions:** · **Failures:** · **Outstanding/next:**
+
+## 2026-12-14 — Session 002: Migration validation + independent audit (gate before animation)
+- Reconstruction: full 53.9 s Wrinkly render from shipped build-spec.json + Drive-restored assets in /tmp/wrinkly-recon — exit 0, 309 s, peak RAM ≈ 1.91 GB. QC gate reproduced 16p/0w/1f (loudness waiver) identical to shipped. Audio byte-identical to archives (MD5 e0cf63e6…). Frames corr 0.985 vs FINAL. sprite-bake 38/38 byte-deterministic. Remotion still from migrated sources OK.
+- Integrity: 22/22 sources identical · doctrine 31/31 identical · vo.wav untouched.
+- INCIDENT: connector archive_file emptied wrinkly-fingers subdirs (~11:07 UTC); restored from Drive zips; qc/* still sets lost (rebuildable). Details: docs/VALIDATION-REGISTER.md §E.
+- Discrepancies D1–D9 registered (spec-regen drift, manifest MD5/size drift, kit completeness gap → logged fix, PYTHONPATH gap, caption_metrics crash, hardcoded paths, bridge 502).
+- Claude review lanes: TASK posted to bridge bus; 502 blocked delivery — pending, registered.

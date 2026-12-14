@@ -1,0 +1,23 @@
+{
+  "name": "airplane-remotion-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TASK: REMOTION-KIT — Aeroplane reel motion layer (studio-grade camera/parallax/timing). Motion spec + word-level VO timing drive every frame.",
+  "scripts": {
+    "tool": "node tools/spec-tool.mjs",
+    "render": "remotion render src/index.ts AeroplaneKit out/airplane-kit.mp4",
+    "still": "remotion still src/index.ts AeroplaneKit out/still.png --frame=60",
+    "browser": "remotion browser ensure"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.231",
+    "@remotion/fonts": "4.0.231",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.231"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

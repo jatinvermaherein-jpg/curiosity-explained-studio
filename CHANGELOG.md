@@ -22,3 +22,9 @@ All notable changes to the studio. Keep-a-Changelog style. Versions: repo founda
 - GitHub private remote pending user credential (ADR-0011).
 - Migration validation pending (Stage 3).
 - Workspace legacy board (`/home/user/WIP-STATE.md`) points here from this milestone.
+
+## 2026-12-14 — Session 002
+- Added `docs/VALIDATION-REGISTER.md` (discrepancy + measurement register, incident report).
+- `production/kits/airplane-remotion-kit/`: completed runtime companions (src/Root.tsx, src/index.ts, package.json, tsconfig.json, vo-words.json) per register D4; generated assets-manifest.json + frame-ranges.json via spec-tool.
+- FAILURE-ARCHIVE: connector-deletion incident, bridge 502, engine hardcoded-path rule.
+- ONBOARDING.md: PYTHONPATH=/home/user/.pydeps requirement noted (non-legal edit).

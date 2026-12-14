@@ -11,6 +11,7 @@
 
 ## Phase B — Validate your environment
 7. Run `python3 tools/environment_doctor.py` and read the output. It labels every capability Verified/Missing/Unknown **for your actual environment**.
+7b. For legacy video-analysis/QC python tools: `export PYTHONPATH=/home/user/.pydeps` and `export PATH=/home/user/bin:$PATH` (imageio-ffmpeg + bin/ffmpeg are not on the default paths — Session-002 measured; see docs/VALIDATION-REGISTER.md D5). NEVER run `production/engine/sprite-bake.py|cardify.py|blend-kit.py` unmodified — they write into the live production (D7); temp copies with redirected paths only.
 8. Read `registry/capabilities.md` — distinguish Available / Unavailable / Untested / Permission-required. **Do not promise unavailable capabilities.**
 9. Read `docs/EXTERNAL-SERVICES.md` — how each service authorizes (Google Drive connector, bridge, image generation, Railway, VO process). Obtain only what your task needs; ask the user for anything under "Permission-required".
 

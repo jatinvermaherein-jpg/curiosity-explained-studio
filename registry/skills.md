@@ -1,0 +1,23 @@
+# SKILL REGISTRY — third-party skill repositories (referenced + pinned, NOT redistributed)
+Policy: external repo code is **UNTRUSTED** — audit dependencies and licences before running/adopting anything (governance §6). Skill sets are split by lane per the standing arrangement. Location root: `/home/user/productions/reference/skills/` (legacy workspace).
+
+## Arena bench (audited at source 2026-12-14)
+| Skill | Licence | What it actually is | Studio use | Status |
+|---|---|---|---|---|
+| **anatomy** | MIT | Mechanism-figure engine: isometric SVG machines (40–240+ solids), springs/sliders/hinges/physics, lathe+tube geometry, depth re-sort, geometry+line audit tooling, WebGL FX; 8 examples | Mechanical/mechanism scene engine (D2); adopt audit discipline into QA | [Untested] in our identity |
+| **anidoodle** (engine v0.10.2 + guides) | Apache-2.0 | Deterministic code-art/film engine (canvas-core w/ mechanismKit.ts, three-core, determinism gates, SFX synth) + 32 style recipes + machines workflow | Painterly/hand-drawn frame sequences; mechanisms; foley synth | [Untested]; node_modules not installed (provisioning authorized post-audit) |
+| **cinematic-skill** | see LICENSE | Skia-Python documentary board engine (one camera over one world; word-timed hits; maps/routes; parallel memory-safe render) | History/documentary 2.5D boards (D4; WW1 at Stage 10) | [Unavailable] until skia-python installed (authorized post-audit) |
+| **huashu-art-motion** | see LICENSE | 9 explainer grammars + parametric clip engine + storyboard lint/film_gate/deliver gates + 55 style recipes | Grammar cookbook + QA gate philosophy (renderer not adopted) | [Verified] docs adopted; engine [Untested] |
+| **lemo-opuscar** | see LICENSE | 101 film styles, full code-film pipeline (headless-Chrome frames→ffmpeg), music/foley synthesis, MY-STYLES forking | Style R&D + pipeline patterns + audio synthesis reference | [Untested] as pipeline |
+| **stick-scene** | MIT | Canvas stick-figure widgets + contact-sheet renderer + motion-glitch detector | QC taxonomy (jump/arm-through-face/squash/pop) adopted into QA plans | [Verified] pattern value |
+
+## Absent / not registered
+| Skill | Note |
+|---|---|
+| algorithmic-art | README only in workspace — implementation ABSENT. Not registered. Re-fetch requires audit. |
+
+## Specialist-side skills [User-reported — not observable from every lane]
+channel-claim-sheet · channel-motion-spec · channel-style · hyperframes (Three.js cutaway docs) · ffmpeg-skill · claude-animation-skills · Remotion agent skills. Selection law: use what each video needs; the producer's choice decides. Policy-block: any skill that synthesizes the channel narrator's voice (breaks VO law).
+
+## Pinning
+Each repo above is used at the workspace state audited 2026-12-14. Before any adoption milestone, record here: exact version/commit hash, audit result, and the demo that validated it.

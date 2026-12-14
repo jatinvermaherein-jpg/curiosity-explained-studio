@@ -1,0 +1,10 @@
+# PRODUCTION — building delivered videos (extends core)
+# ffmpeg: bundled via imageio-ffmpeg==0.8.2 (binary n9.0.2) + bin/ffmpeg symlink
+imageio-ffmpeg==0.8.2
+faster-whisper==1.2.1
+scipy==1.17.1
+scikit-image==0.25.2
+librosa==0.11.0
+soundfile==0.13.1
+opencv-python-headless==4.11.0.*
+# node: remotion==4.0.231 + @remotion/cli (package.json in production/kits/airplane-remotion-kit)

@@ -1,0 +1,3 @@
+# REMOTE COMPUTE — conditional Stage 9 only (governance §6 authorization required to deploy)
+# railway CLI 5.81.x (present at ~/.railway; credentials operator-injected, never committed)
+# worker bundle deps = production.txt + rendering profiles; artifacts via Drive/bucket

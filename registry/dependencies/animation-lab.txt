@@ -1,0 +1,4 @@
+# ANIMATION LAB — R&D engines (extends production) — INSTALL ONLY AFTER LICENCE AUDIT
+# anidoodle engine (Apache-2.0): npm install in its engine dir (esbuild 0.25.x, three 0.170.x, playwright-core 1.63.x)
+# cinematic engine: pip install skia-python  (repo LICENSE to be recorded in registry/skills.md)
+# optional: numba (lemo pluck.py), uv (huashu scripts)

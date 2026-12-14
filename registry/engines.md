@@ -1,0 +1,20 @@
+# ENGINE REGISTRY — rendering/animation engines & their release status
+Release gates: Experimental → Benchmarked → Validated → Production Approved (governance §5). Only **Production Approved** engines may be used for delivered videos.
+
+| Engine | Version | Role | Environment tier | Release status |
+|---|---|---|---|---|
+| **Remotion** | 4.0.231 | PRIMARY scene host (2D/2.5D; frame-pure → shardable) | Production | **Production Approved** (Reels; 2,133-frame benchmark) |
+| **reelforge** | 7.4 | Production assembler (spec + VO-as-clock) | Production | **Production Approved** (Reels 01–08) |
+| **FFmpeg (imageio)** | v9.0.2 | mux/encode/grade/compositing | Production | **Production Approved** |
+| **Python bake (PIL/numpy/cv2)** | — | sprite/sub-anim baking; future frame-bake scene engine | Production (bakes) / Lab (frame-bake engine) | bakes **Production Approved**; frame-bake engine = [Untested] |
+| **faster-whisper** | 1.2.1 | VO word timings | Production | **Production Approved** |
+| Motion Kernel (TS on Remotion) | — | rigs/physics/deform/camera primitives | Lab → Production | **[Proposed]** (Stage 5 onward; per-primitive gates) |
+| anatomy mechanism kit | audited 2026-12-14 | mechanism figures (D2) | Animation Lab | Experimental (not yet run) |
+| anidoodle engine | 0.10.2 | painterly/mechanism sequences | Animation Lab | Experimental (not provisioned) |
+| cinematic Skia board | — | documentary boards (D4/D5) | Animation Lab | Experimental (dependency missing) |
+| Three.js (SwiftShader) | — | selective 3D segments (≤10%) | Selective 3D | [Untested] |
+| huashu parametric clips | 1.3.2 | explainer grammars (docs adopted) | reference | docs [Verified]; engine not adopted |
+| lemo pipeline patterns | — | frame pipeline/audio reference | reference | reference only |
+
+## Determinism requirements (ADR-0013)
+Every engine used in production must satisfy: same spec + same assets → identical frames across runs and across frame-shard splits. Verified by double-render diff at the Validated gate. Seeded randomness only; physics state deterministic per shard.

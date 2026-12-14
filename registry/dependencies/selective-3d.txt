@@ -1,0 +1,4 @@
+# SELECTIVE 3D — only when a demo justifies it (extends animation-lab)
+three==0.170.0
+# rendering via Chrome headless (SwiftShader, CPU) — budget segments ≤6s
+# optional offline bake: blender portable (Cycles CPU only; Grease Pencil/EEVEE need OpenGL — see FAILURE-ARCHIVE)

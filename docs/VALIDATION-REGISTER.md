@@ -52,7 +52,7 @@ _Discrepancy + measurement register for the migration validation gate. Rule: dis
 | D6 | `production/engine/video-analysis/caption_metrics.py` crashes at import (regex AttributeError) | [Measured] | Source-inspected defect in legacy tool; DO NOT "fix" legacy pipeline — candidate work order for engineering lane. |
 | D7 | Engine tools hardcode absolute production paths (`A=…/productions/wrinkly-fingers/artwork`) — unmodified runs WRITE INTO THE LIVE PRODUCTION | [Verified] source | Sprite/cardify/blend run only via temp copies. Proposed ADR-0015: path parameters/CLI args in engine tools. |
 | D8 | `spec-tool.mjs` requires kit-root context (motion-spec.json + vo-words.json in parent of tools/) — bare invocation from elsewhere crashes | [Measured] | Usage contract documented; not a defect per se. |
-| D9 | Bridge bus 502 "Application failed to respond" ×3 over ≥40 min | [Measured] curl | Cold-start/health issue on the Railway bridge; review tasks recorded here + WIP TASK D for the specialist side. User may need to wake/restart (redeploy = user-authorized). |
+| D9 | Bridge bus 502 "Application failed to respond" ×5 over ~1 h (initially misdiagnosed as Railway cold-wake) | [Measured] curl + Railway logs (user-supplied) | **ROOT CAUSE FOUND: payload schema bug, NOT infrastructure.** Server `/app/server.py` do_POST requires `{from, to, subject, body}`; my payload omitted `from`/`to` → `KeyError: 'from'` → handler died before writing a response → proxy surfaced it as 502. Corrected post (from=arena, to=claude/claude-b) returned HTTP 200 (msg IDs 8df08c83e1f1, ac2cfd94abd2). **Lesson: a 502 from a healthy app can be an unhandled exception; check server logs before assuming cold-start.** |
 
 ## E. Incident report — local data loss + restoration (2026-12-14)
 

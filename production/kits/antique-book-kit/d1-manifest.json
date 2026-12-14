@@ -1,25 +1,73 @@
 {
-  "kit": "antique-book-kit",
-  "version": "0.1.0",
-  "composition": {"id": "AntiqueBook", "fps": 30, "frames": 450, "size": [1080, 1920]},
-  "assets": [
-    {"file": "public/assets/table-wood.jpg", "role": "table texture", "source": "generate_image 2026-12-14", "licence": "studio-generated"},
-    {"file": "public/assets/cover-leather.jpg", "role": "cover texture", "source": "generate_image 2026-12-14", "licence": "studio-generated"},
-    {"file": "public/assets/paper-aged.jpg", "role": "page texture", "source": "generate_image 2026-12-14", "licence": "studio-generated"},
-    {"file": "public/assets/plate-illustration.jpg", "role": "printed plate / end-state flat illustration", "source": "generate_image 2026-12-14 + margin crop + 9:16 pad", "licence": "studio-generated"}
+ "kit": "antique-book-kit",
+ "version": "0.1.0",
+ "composition": {
+  "id": "AntiqueBook",
+  "fps": 30,
+  "frames": 450,
+  "size": [
+   1080,
+   1920
+  ]
+ },
+ "assets": [
+  {
+   "file": "public/assets/table-wood.jpg",
+   "role": "table texture",
+   "source": "generate_image 2026-12-14",
+   "licence": "studio-generated"
+  },
+  {
+   "file": "public/assets/cover-leather.jpg",
+   "role": "cover texture",
+   "source": "generate_image 2026-12-14 v2 (ornate panel tooling)",
+   "licence": "studio-generated"
+  },
+  {
+   "file": "public/assets/paper-aged.jpg",
+   "role": "page texture",
+   "source": "generate_image 2026-12-14",
+   "licence": "studio-generated"
+  },
+  {
+   "file": "public/assets/plate-illustration.jpg",
+   "role": "printed plate / end-state flat illustration",
+   "source": "generate_image 2026-12-14 + margin crop + 9:16 pad",
+   "licence": "studio-generated"
+  }
+ ],
+ "kernel": {
+  "primitives": [
+   "project (P1)",
+   "pageGrid/pointAtU bend (P2)",
+   "hingeRigidPoint (P3)",
+   "curlStrip/turnAngle (P4)",
+   "shadowOf/quadNormal/lambert/meanDepth (P5)"
   ],
-  "kernel": {
-    "primitives": ["project (P1)", "pageGrid/pointAtU bend (P2)", "hingeRigidPoint (P3)", "curlStrip/turnAngle (P4)", "shadowOf/quadNormal/lambert/meanDepth (P5)"],
-    "deferred": ["gears", "crank", "IK", "path-follow", "springs", "particles", "liquids", "cloth", "spec v3"]
-  },
-  "timeline": {
-    "0-60": "hero shot, book closed (frame-0 thumbnail law)",
-    "60-150": "camera approach",
-    "150-225": "cover opens around spine (hinge + bend)",
-    "225-330": "page 1 turns (curl); hero page lifts (curl)",
-    "330-420": "camera follows hero page head-on; flatten (rigid→1, shading→0)",
-    "420-450": "flat illustration hold (end state)"
-  },
-  "segments": ["seg-0-225.mp4 (frames 0-224)", "seg-225-450.mp4 (frames 225-449)"],
-  "determinism": "all state = f(frame); double-render sha256 PASS (file + frame level)"
+  "deferred": [
+   "gears",
+   "crank",
+   "IK",
+   "path-follow",
+   "springs",
+   "particles",
+   "liquids",
+   "cloth",
+   "spec v3"
+  ]
+ },
+ "timeline": {
+  "0-60": "hero shot, book closed (frame-0 thumbnail law)",
+  "60-150": "camera approach",
+  "150-225": "cover opens around spine (hinge + bend)",
+  "225-330": "page 1 turns (curl); hero page lifts (curl)",
+  "330-420": "camera follows hero page head-on; flatten (rigid\u21921, shading\u21920)",
+  "420-450": "flat illustration hold (end state)"
+ },
+ "segments": [
+  "seg-0-225.mp4 (frames 0-224)",
+  "seg-225-450.mp4 (frames 225-449)"
+ ],
+ "determinism": "all state = f(frame); double-render sha256 PASS (file + frame level)",
+ "visual_pass_2": "cover continuity + book body sides + ghost-shadow fix + vignette (fades at flatten)"
 }

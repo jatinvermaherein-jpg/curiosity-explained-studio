@@ -1,6 +1,6 @@
 # D1 — ANTIQUE BOOK ANIMATION · TECHNICAL SPEC (Session-003)
 
-_Status: MILESTONE 1 COMPLETE — acceptance battery 7/7 + MK-5b assembled output PASS (VALIDATION-REGISTER §K). D1 demo renders + assembled output delivered 2026-12-14. Authorized 2026-12-14. Engine: Remotion (existing architecture) + Motion Kernel TS (ADR-0016). Dev home: `production/kits/antique-book-kit/` — isolated module; nothing in the stable pipeline imports it._
+_Status: MILESTONE 1 COMPLETE — acceptance battery 7/7 + MK-5b assembled output PASS (VALIDATION-REGISTER §K). D1 demo renders + assembled output delivered 2026-12-14; visual pass 2 (cover continuity + book body + shadow cleanup) same day — see VALIDATION-REGISTER §K.1. Authorized 2026-12-14. Engine: Remotion (existing architecture) + Motion Kernel TS (ADR-0016). Dev home: `production/kits/antique-book-kit/` — isolated module; nothing in the stable pipeline imports it._
 
 ## 1. Scene (what the demo shows)
 An antique book rests on a wooden table. The camera approaches in perspective. The cover opens physically around its spine. Pages lift, bend, curl and turn with real deformation. Shadows and occlusion respond. The camera follows one page until it fills the frame and flattens continuously into the flat illustration printed on it.

@@ -17,9 +17,9 @@ const sstep = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t *
 const seg = (f: number, a: number, b: number) => sstep((f - a) / (b - a));
 
 export const CAM_KEYS: CamKey[] = [
-  {f: 0,   pos: [0.12, 1.85, 3.05], target: [0.25, 0.08, 0.50], fov: 42},
-  {f: 60,  pos: [0.16, 1.72, 2.85], target: [0.27, 0.08, 0.50], fov: 41.5},
-  {f: 150, pos: [0.35, 1.35, 2.35], target: [0.28, 0.10, 0.50], fov: 41},
+  {f: 0,   pos: [0.72, 1.62, 2.42], target: [0.42, 0.05, 0.50], fov: 42},
+  {f: 60,  pos: [0.70, 1.55, 2.30], target: [0.42, 0.05, 0.50], fov: 41.5},
+  {f: 150, pos: [0.62, 1.30, 2.02], target: [0.42, 0.08, 0.50], fov: 41},
   {f: 330, pos: [-0.75, 1.15, 2.15], target: [0.25, 0.22, 0.50], fov: 40},
   {f: 420, pos: [-1.345, 0.425, 0.50], target: [0.0, 0.425, 0.50], fov: 36, up: [0, 0, -1]},
   {f: 450, pos: [-1.345, 0.425, 0.50], target: [0.0, 0.425, 0.50], fov: 36, up: [0, 0, -1]},
@@ -160,8 +160,8 @@ function drawSheet(ctx: CanvasRenderingContext2D, img: HTMLImageElement, st: Pag
       }
     }
   }
-  if (opts.shadow) {
-    // continuous silhouette shadow (perimeter polygon — no per-strip comb artifacts)
+  if (opts.shadow && (st.turn > 0.02 || st.bend > 0.02 || st.lift > 0.02)) {
+    // continuous silhouette shadow (moving sheets only — static sheets use the contact shadow) (perimeter polygon — no per-strip comb artifacts)
     const ring: Vec3[] = [];
     for (let i = 0; i <= nu; i++) ring.push(world[i][nv]);
     for (let j = nv - 1; j >= 0; j--) ring.push(world[nu][j]);
@@ -187,6 +187,25 @@ function drawSheet(ctx: CanvasRenderingContext2D, img: HTMLImageElement, st: Pag
   }
 }
 
+/* procedural page-edge texture (fore-edge/tail striations) */
+let edgeTex: HTMLCanvasElement | null = null;
+function pageEdge(): HTMLCanvasElement {
+  if (edgeTex) return edgeTex;
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#E4D6B8'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 3) {
+    g.fillStyle = `rgba(118,92,58,${(0.10 + 0.12 * Math.abs(Math.sin(y * 0.13))).toFixed(3)})`;
+    g.fillRect(0, y, 256, 1.5);
+  }
+  for (let y = 0; y < 256; y += 47) {
+    g.fillStyle = 'rgba(96,74,46,0.22)'; g.fillRect(0, y, 256, 3);
+  }
+  edgeTex = c;
+  return c;
+}
+
 /* ---------- main draw ---------- */
 export function drawScene(ctx: CanvasRenderingContext2D, f: number, imgs: Imgs) {
   const cam = cameraAt(CAM_KEYS, f);
@@ -210,12 +229,33 @@ export function drawScene(ctx: CanvasRenderingContext2D, f: number, imgs: Imgs) 
   const items: Item[] = [];
   const flatState = {w: BW, h: BH, turn: 0, bend: 0, lift: 0, rigid: 1} as PageState;
 
-  // base cover (closed back)
+  // base cover (closed back) — slightly smaller, plain leather interior (no double border)
   items.push({
     d: meanDepth([[0, 0.002, BZ0], [BW, 0.002, BZ0 + BH]], cam),
-    draw: () => drawSheet(ctx, imgs.cover, {...flatState, w: BW + 0.06, h: BH + 0.06} as PageState, cam, BZ0 - 0.03,
-      {yBase: 0.002, shade: 0.35, shadow: false}),
+    draw: () => drawSheet(ctx, imgs.cover, {...flatState, w: BW + 0.02, h: BH + 0.02} as PageState, cam, BZ0 - 0.012,
+      {yBase: 0.002, shade: 0.35, shadow: false, uFrac: [0.12, 0.88], vFrac: [0.12, 0.88], uv: [0.12, 0.12, 0.88, 0.88]}),
   });
+
+  // page-block sides (fore-edge, tail, spine) — give the book real thickness
+  {
+    const ylo = 0.006, yhi = 0.041;
+    const sides: [string, [Vec3, Vec3, Vec3, Vec3], number][] = [
+      ['fore', [[BW, ylo, BZ0], [BW, yhi, BZ0], [BW, yhi, BZ0 + BH], [BW, ylo, BZ0 + BH]], 0.55],
+      ['tail', [[0, ylo, BZ0 + BH], [BW, ylo, BZ0 + BH], [BW, yhi, BZ0 + BH], [0, yhi, BZ0 + BH]], 0.62],
+      ['spine', [[0, ylo, BZ0], [0, yhi, BZ0], [0, yhi, BZ0 + BH], [0, ylo, BZ0 + BH]], 0.68],
+    ];
+    for (const [name, quad, dark] of sides) {
+      items.push({
+        d: meanDepth(quad, cam) - 0.001,
+        draw: () => {
+          const tex = name === 'spine' ? imgs.cover : pageEdge();
+          texQuadW(ctx, tex as HTMLImageElement, quad, 0, 0, 1, 1, cam);
+          const pr = quad.map((q) => project(q, cam, W, H)) as P2[];
+          poly(ctx, pr, `rgba(28,18,10,${dark})`);
+        },
+      });
+    }
+  }
   // static page stack
   for (let k = 0; k < 3; k++) {
     const y = 0.012 + k * 0.006;
@@ -245,15 +285,22 @@ export function drawScene(ctx: CanvasRenderingContext2D, f: number, imgs: Imgs) 
     draw: () => drawSheet(ctx, imgs.plate, hs, cam, BZ0,
       {yBase: yStack, faceOff: 0.0016 * (1 - flat), shade: 0.6 * (1 - flat), shadow: false, uFrac: [MX, 1 - MX], vFrac: [MZ, 1 - MZ]}),
   });
-  // front cover — opens first
-  if (f < 232) {
+  // front cover — opens first; stays visible once open (no pop-out)
+  {
     const cs = coverState(f);
     items.push({
       d: meanDepth(pageGrid(cs, 4, 2).flat(), cam),
-      draw: () => drawSheet(ctx, imgs.cover, cs, cam, BZ0 - 0.03, {yBase: 0.042, shade: 0.6, shadow: true}),
+      draw: () => drawSheet(ctx, imgs.cover, cs, cam, BZ0 - 0.028, {yBase: 0.042, shade: 0.6, shadow: true}),
     });
   }
 
   items.sort((a, b) => b.d - a.d);
   for (const it of items) it.draw();
+
+  // subtle warm vignette (presentation finish)
+  const vg = ctx.createRadialGradient(W * 0.46, H * 0.42, H * 0.22, W * 0.5, H * 0.5, H * 0.72);
+  vg.addColorStop(0, 'rgba(24,14,8,0)');
+  vg.addColorStop(1, `rgba(24,14,8,${(0.16 * (1 - flat)).toFixed(3)})`); // fade out for exact end-state match
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
 }

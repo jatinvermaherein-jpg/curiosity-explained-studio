@@ -167,3 +167,12 @@ D1 remains **NOT STARTED** until this gate is formally accepted.
 **Experiments status (honest labelling):** A (custom Remotion page deformation) = IMPLEMENTED + MEASURED (above) = **adopted path**. B (PixiJS mesh) = source-inspected (MeshPlane-class vertex curl; WebGL determinism = non-portable across GPUs vs our pure-math output; adds GPU dependency to CPU pipeline) — **numeric bench DEFERRED** (Stage 2, isolated). C (StPageFlip) = source-inspected via successor (X1 pixel-parity tests): rigid 2-triangle fold, DOM-only, cannot satisfy "page must deform" — **REFERENCE/UX benchmark only**. GSAP = orchestration candidate, proprietary licence verified — REFERENCE ONLY. Rapier = DEFERRED per order (D1 needs no mechanics).
 
 D1 fixes recorded (all in kit git history): draw-order depth fudges removed; plate geometry now sliced from ONE deformation law (pointAtU); shadow silhouette (no comb); near-plane-clipped texture mapping (table renders at all camera positions); yBase stack offsets fade with flatten (exact end-state fill); end-camera up (0,0,-1) (illustration upright); plate asset margin-cropped + 9:16 padded.
+
+### §K.1 — VISUAL PASS 2 (2026-12-14, user review: "cover continuity and visual bugs, starting 4-5s")
+Frame-by-frame sweep 0-185 (consecutive MAD mean 5.02, max 9.79 = no pops) + frame audits found and fixed:
+1. **Ghost shadow bands** on the table from flat hidden sheets → silhouette shadows now only cast by MOVING sheets (contact shadow handles rest).
+2. **Doubled gold border ("cover continuity")** = base cover's ornament parallaxing through the front cover → base cover now smaller (0.89×1.19) with plain-leather interior UV.
+3. **Flat card look** → real book body: page-block sides (fore-edge/tail = procedural page-striation texture; spine = leather), real thickness at the hero angle.
+4. **Cover pop-out at f232** (visibility gate) → removed; open cover stays in scene (continuity through the whole opening).
+5. Cover texture upgraded (ornate blind-stamped panel + filigree tooling); opening camera reframed (book centered/larger); subtle compositor vignette (fades out during flatten to preserve end-state pixel-match).
+Battery v2 on the reassembled output (53,408,608 B): thumbnail PASS · seam 8.23 PASS · end-state MAD **4.2** PASS · plate-visible f226 (std 55) PASS · leaks 0 PASS · determinism PASS · RSS ≤497 MB PASS. All fixes evidenced in kit git history.

@@ -1,6 +1,6 @@
 # PRODUCTION — building delivered videos (extends core)
-# ffmpeg: bundled via imageio-ffmpeg==0.8.2 (binary n9.0.2) + bin/ffmpeg symlink
-imageio-ffmpeg==0.8.2
+# ffmpeg: bundled via imageio-ffmpeg==3.1.2  # [Measured 2026-12-14] actual installed version (0.8.2 was wrong; lane-1 C13) (binary n9.0.2) + bin/ffmpeg symlink
+imageio-ffmpeg==3.1.2  # [Measured 2026-12-14] actual installed version (0.8.2 was wrong; lane-1 C13)
 faster-whisper==1.2.1
 scipy==1.17.1
 scikit-image==0.25.2

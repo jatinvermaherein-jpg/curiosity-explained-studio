@@ -3,8 +3,8 @@ Release gates: Experimental → Benchmarked → Validated → Production Approve
 
 | Engine | Version | Role | Environment tier | Release status |
 |---|---|---|---|---|
-| **Remotion** | 4.0.231 | PRIMARY scene host (2D/2.5D; frame-pure → shardable) | Production | **Production Approved** (Reels; 2,133-frame benchmark) |
-| **reelforge** | 7.4 | Production assembler (spec + VO-as-clock) | Production | **Production Approved** (Reels 01–08) |
+| **Remotion** | 4.0.231 | PRIMARY scene host (2D/2.5D; frame-pure → shardable) | Production | **Legacy-in-service (Reels 01–08); NOT gate-certified** — governance §5 approval ADR pending (lane-1 C12) |
+| **reelforge** | 7.4 | Production assembler (spec + VO-as-clock) | Production | **Legacy-in-service (Reels 01–08); NOT gate-certified** — governance §5 approval ADR pending (lane-1 C12) |
 | **FFmpeg (imageio)** | v9.0.2 | mux/encode/grade/compositing | Production | **Production Approved** |
 | **Python bake (PIL/numpy/cv2)** | — | sprite/sub-anim baking; future frame-bake scene engine | Production (bakes) / Lab (frame-bake engine) | bakes **Production Approved**; frame-bake engine = [Untested] |
 | **faster-whisper** | 1.2.1 | VO word timings | Production | **Production Approved** |

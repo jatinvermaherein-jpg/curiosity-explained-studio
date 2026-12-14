@@ -45,8 +45,8 @@ _Discrepancy + measurement register for the migration validation gate. Rule: dis
 | # | Discrepancy | Evidence | Disposition |
 |---|-------------|----------|-------------|
 | D1 | `gen-spec.py` regen output ≠ shipped `build-spec.json` (element counts 3v4/2v3/1v3; depth 0.22-canonical vs varied; sway/rot keys only in shipped; timing 0.3/0.35 vs 0.4; regen sha 6bc7f144… vs shipped 4da925d1…) | [Measured] json-walk, ~150 content diffs | Post-ship edits to generator expected; **shipped spec is the canonical production record**. Proposed ADR-0014: specs carry generator version + input hash. No files changed. |
-| D2 | MANIFEST audio MD5 `92916370558415019d41807d0c9a3de5` matches NO current artifact (all three archives + recon = `e0cf63e6…`; vo.wav file-md5 = `78edfdc4…`) | [Measured] | Value is stale or refers to a superseded/12.6 MB variant not on Drive. Chain of custody = byte-identical audio across archives + recon. Correct manifest only after user decision. |
-| D3 | MANIFEST DELIVERABLE size 12,656,751 B vs current Drive `wrinkle-short-v4.mp4` 73,807,000 B | [Measured] download | File replaced on Drive post-manifest (or manifest tracked a different encode). Register only. |
+| D2 | **CORRECTED 2026-12-14 (user decision "correct with backup").** Root cause revised: `92916370558415019d41807d0c9a3de5` lives in MEMORY-era records, NOT the current MANIFEST; it matches no hash of shipped v4.2/v4.3 audio under 4 methods (decoded-PCM `e0cf63e6…`, extracted-AAC `9f307283…`, raw-packets `e09d8faa…`, wav `efc1585f…`) [Measured]. v4.2 ≡ v4.3 audio identical (stream-copy law re-proven). `9291…` = earlier-build/method-era hash; memory clarified append-only. |
+| D3 | **CORRECTED 2026-12-14.** Current MANIFEST said 73.8MB for the SUPERSEDED v4.2 (the 12,656,751 B figure exists in no current artifact = older smaller-variant record). MANIFEST.md updated: DELIVERABLE line now = Reel 08 FINAL `1x5jCoBRfnFlUBL-wMPpnQfglG7xksttP` (74,096,464 B) + ERRATA preserves the original line; backup `MANIFEST.md.orig-2026-12-14`. |
 | D4 | Migrated kit incomplete as standalone runnable project: registry inventory listed `src/index.ts` + `src/Root.tsx` but they were ABSENT; `package.json`, `tsconfig.json`, `vo-words.json` also absent (spec-tool needs vo-words.json; Video.tsx imports assets-manifest.json which spec-tool generates) | [Verified] ls + failed spec-tool/still runs | **Logged fix applied 2026-12-14**: copied missing files from legacy kit into `production/kits/airplane-remotion-kit/` (commit accompanies this register); inventory corrected. node_modules + package-lock intentionally stay in legacy kit. |
 | D5 | Legacy python tools fail on default python3 (`import imageio_ffmpeg`); require `PYTHONPATH=/home/user/.pydeps` (+ `PATH=/home/user/bin` for bin/ffmpeg) | [Measured] | Recorded; ONBOARDING note amended (non-legal edit). Registry dependency profile documents it. |
 | D6 | `production/engine/video-analysis/caption_metrics.py` crashes at import (regex AttributeError) | [Measured] | Source-inspected defect in legacy tool; DO NOT "fix" legacy pipeline — candidate work order for engineering lane. |
@@ -97,3 +97,32 @@ _Discrepancy + measurement register for the migration validation gate. Rule: dis
 - Render: reelforge wall 309 s ≈ 5.2 fps for 1,617 frames @1080×1920 (budget: ~260 frames/300 s sequential ≈ 0.87 fps/M-pass conservative → full Shorts ≈ 8 min/m-pass at this class).
 - RAM classes [Measured unless noted]: reelforge ≈ 1.9 GB · Remotion 1080×1920 peak ≈ 1.16 GB (T3 bench) · image-gen peak 472 MB · Skia/cinematic ≈ 800 MB–1.4 GB [E] · anidoodle+Chrome ≈ 600 MB–1.2 GB [E] · SwiftShader glTF ≤1.3 GB [E] · Blender Cycles CPU 700 MB–1.2 GB [E].
 - /tmp sequential ≈ 1.9 GB/s; network FS 18.9 MB/s (T3-era bench).
+
+
+## I. Critical-findings triage from the two reviews (2026-12-14) — RECONCILED
+
+Reports: `docs/reports/SESSION-002-CLAUDE-1-ARCHITECTURE-REVIEW.md` (21 findings) · `docs/reports/SESSION-002-CLAUDE-2-SKILL-AUDIT.md` · bonus `docs/reports/REMOTION-KIT-V1-MOTION-REVIEW.md` (answers bus 1c68233c73d9). Lane-1 verdict: "foundation docs good; Remotion kit + validator NOT fit to carry the Motion Kernel yet — fix items 1-4 before D1."
+
+### Blockers before D1 (work orders MK-1..MK-9; Session-003 pre-work)
+| # | Finding (source) | Disposition |
+|---|---|---|
+| MK-1 | L1-A1: frame 0 renders blank paper (fade 0 still ramps 0.15 s; title/caption not settled) + seam flash on zoom_through/push | MUST FIX before D1 (thumbnail law). Owner: Arena, Session-003 pre-work |
+| MK-2 | L1-A2: spec-tool validates almost nothing (accepts transition "nonsense", bounce_elastic, barrel_roll; 9 missing assets pass) | MUST FIX: validator hardening + negative tests before D1 |
+| MK-3 | L1-A3: spec declares 15+ motion fields the renderer never reads | MUST FIX: implement-or-delete list agreed before D1 (no ghost grammar) |
+| MK-4 | L1-A4: silent degradation (missing sprite renders nothing; generic plates; swallowed font errors) | MUST FIX: fail loudly, `--allow-placeholders` opt-in (align with reelforge SpecError) |
+| MK-5 | L1-B7: NO reelforge↔Remotion integration contract ("assembler" has no written contract) | MUST FIX: write segment-handoff contract (Remotion silent segments + sidecar; one mux of untouched VO) before D1 |
+| MK-6 | L1-B9: reelforge audio_mix not VO-untouched (mono downmix, requantise, loudnorm default ON) | Queue: loudnorm opt-in + WAV passthrough when no foley. Note: register §B audio claims = reproducibility + cross-archive identity, re-scoped accordingly |
+| MK-7 | L1-B11: pipeline.sh discards build_check exit code, calls LEGACY engine paths, build_check hard-1080×1920 | Queue: gate honouring + profiles (short/long) before Stage 10 |
+| MK-8 | L1-E19: gen-spec writes build-spec.json in-place (can overwrite canonical) | Queue: `--out` + version/input-hash stamps (ties to ADR-0014) |
+| MK-9 | L1-E21 + fix-order-8: determinism harness (double-render + shard-split frame hashes; lockfile + font hashes) | Queue: cheapest next proof after MK-1..5 |
+
+### Doc/registry sync (done today, this commit)
+- L1-C12: registry engines labelled "Production Approved" without governance §5 approvals → rows relabelled "legacy in service, not gate-certified; approval ADR pending" (user decision at Stage 4).
+- L1-C13: CURRENT_STATE.md + MASTER-ROADMAP stage 3 synced to validated status; dependency pin corrected (imageio-ffmpeg 3.1.2 [Measured], was 0.8.2).
+- L1-D16: three conflicting D1 scopes → settled in **ADR-0016** (user's ordered list + L1-D17 minimal design).
+- L1-E20: external inputs now inventoried in `docs/EXTERNAL-INPUTS.md`.
+
+### Lane-2 dispositions (skill & dependency audit)
+- **Licence blockers:** lemo-opuscar docs/prompts = CC BY-NC → read-only reference; NEVER into parts registry; verbatim adoption = user commercial-licence decision. `rawgithubusercontent.com` lookalike host (get_fonts.py, curl|bash install) = BAN until upstream-confirmed; use local hash-checked fonts. [Both VERIFIED in source]
+- **REJECT list (recorded in registry):** algorithmic-art (vapourware [Verified]), stick-scene (aesthetic), anatomy-as-pipeline (publish.mjs force-push + wrong look), cinematic mix_soundtrack/build_narration on VO (VO law), huashu voice-clone (cloud+creds), any TTS narration, huashu reference_films (unlicensed), lemo Clawd/Edge-TTS assets, named-look recipes (character law).
+- **INTEGRATE candidates (Stage 4, conditions in report):** huashu film_gate/subzone_gate (retention + caption-zone QC), anidoodle motionscan/deadair (complement seam-gate), cinematic make_map/fetch_commons (WW1 atlas plates, licence-tracked), poster-frame idea (port to reelforge), camera model as design reference. All [Proposed]; installs need user OK.

@@ -1,0 +1,34 @@
+# SESSION-003 PREP — D1 Antique Book Animation (2026-12-14)
+
+_Prepared per user order after Session-002 acceptance. Session-002 formally closes when the user confirms; this doc = the opening plan for Session-003._
+
+## Objective
+D1 Antique Book demo (`labs/animation-lab/DEMOS.md` spec) on Remotion, using ONLY the ADR-0016 minimal primitive set: `project()` · page/cover geometry struct · cover hinge (bend-0 rotation) · page deformation + page-turn (strip-mesh curl on the geometry) · camera approach/follow (target function) · perspective via `project()` · shadows+occlusion (one pass on the same geometry). **No gears, crank, IK, path-follow, springs, particles, liquids.**
+
+## Binding constraints (carry over)
+- Frame 0 = complete thumbnail (law) — MK-1 must land first.
+- Determinism law: double-render + shard-split frame-hash comparison (MK-9) on the demo.
+- Measured-RAM law: Remotion class ≈1.16 GB peak [Measured]; 2 GB host → shard renders; record actuals.
+- Flatten test: the page-to-screen end state must equal the flat illustration within a stated tolerance (lane-1 finding 18 — one projection model, never mix matrix3d/canvas/projection).
+- Frame-pure functions (shardable) per the accepted PROPOSAL architecture; reelforge = assembler only after MK-5 contract exists.
+- All builds in /tmp; originals untouched; provenance labels on every claim.
+
+## Pre-D1 work orders (from lane-1 fix order; each = its own commit)
+1. **MK-1** frame-0 + seam-flash fix in kit Video.tsx (fade 0 ⇒ opacity 1; title/caption settled at beat 0; verify frames 0 + each seam on a render).
+2. **MK-2** spec-tool hardening: real newline split, reject unknown types/keys, asset existence, overscan assertion (`|layerX%| <= (layerScale-1)*50`), negative tests.
+3. **MK-3** implement-or-delete the unread spec fields (punch_in_word, title_draw, stamp, …) — agree the list before coding.
+4. **MK-4** loud failures for missing sprite/plate/font (`--allow-placeholders` opt-in).
+5. **MK-5** segment-handoff contract doc: Remotion emits silent fixed-format segments + sidecar (frame range, spec hash); ONE assembler concatenates + muxes the untouched VO once.
+Then D1 build. MK-6..MK-9 (audio passthrough, gate profiles, gen-spec --out + stamps, determinism harness) interleave as scheduled.
+
+## Session-003 acceptance (draft)
+- Demo renders end-to-end from a documented recipe; frame 0 shows the full cover (thumbnail law).
+- Flatten tolerance stated and met; no plate-edge bleed (overscan assertion passes).
+- Double-render byte/frame-hash comparison passes; RAM + wall-clock recorded [Measured].
+- Lane-1 review of the D1 result (small scope, one pass).
+- No locked law violated; no installs without licence+dependency audit (lane-2 conditions) and user OK.
+
+## Lane-2 intel to use in Session-003/04
+- Camera model + captions.py (cinematic-skill) = design reference for parallax spec (finding: current kit parallax is inverted for sprites — fix in MK-1 pass or D1 camera work).
+- Poster-frame idea (anidoodle): frame 0 = thumbnail, dissolve into opening by frame 6 — port into reelforge/kit as part of MK-1.
+- Reject list + licence blockers recorded in VALIDATION-REGISTER §I — enforced.

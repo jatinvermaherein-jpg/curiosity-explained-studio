@@ -1,8 +1,8 @@
 # CURRENT STATE — Curiosity Explained Studio
-**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (kickoff milestone, Stage 0→1).
+**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (Session-002: migration validation ACCEPTED; reviews received; reconciled).
 
 ## Phase
-**Studio development.** Stage 0 CLOSED (architecture frozen, source preserved, inventory drafted). Stage 1 IN PROGRESS (this repository). Video uploading PAUSED — checkpoint-only per `PROJECT-GOVERNANCE.md` §9.
+**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14 — register `docs/VALIDATION-REGISTER.md`, reviews `docs/reports/`. Stage 4 next (provisioning audits + engine assessment), then Stage 5 (D1 book demo). Video uploading PAUSED — checkpoint-only per `PROJECT-GOVERNANCE.md` §9.
 
 ## What exists and works right now
 | Item | Status | Evidence |

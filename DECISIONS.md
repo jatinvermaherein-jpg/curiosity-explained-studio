@@ -39,3 +39,14 @@ Owned code/doctrine/reports are copied into the repo; legacy originals remain in
 
 ## ADR-0013 · Deterministic rendering requirement · 2026-12-14 · Accepted (tooling = Proposed, Stage 7)
 Scene and frame rendering must be deterministic; frame splitting (for workers) must not change simulations/interactions/results. Implication for Motion Kernel design: seeded randomness only; physics state derived from frame index or carried deterministically per shard; verified by double-render diff tests at the Validated gate.
+
+
+## ADR-0016 (2026-12-14) — D1 Antique Book: the ONE primitive list (settles lane-1 D16)
+Three conflicting D1 scopes existed (proposal MVP incl. gears; SESSION-002 handoff; DEMOS.md). DECISION — D1 implements exactly this minimal set (user's ordered list, aligned with lane-1 D17):
+1. `project(x,y,z,camera)` — ONE projection for all vertices AND shadows (anti-fragmentation; flatten end-state must match the flat illustration within a stated tolerance).
+2. Page/cover geometry struct (vertices + bend parameter).
+3. Cover hinge = the geometry rotated at bend 0 around the spine.
+4. Page deformation + page-turn = strip-mesh curl on the same geometry struct (the bend parameter does deformation; curl path does the turn).
+5. Camera approach/follow = a target function, NOT a standalone primitive.
+6. Shadows + occlusion = one pass reading the same geometry.
+DEFER (do not build in D1): gears, crank-slider, 2-bone IK, path-follow, springs (use eases until a shot demands a spring), particles, layered liquids, spec v3, budget governor, distribution validator. Binding law for D1 renders: frame 0 = complete thumbnail (MK-1 fixes the kit first).

@@ -24,3 +24,10 @@
 - NEXT: ACK poll → reviews in → reconcile findings → Session-002 CLOSE → Session-003 prep (D1 Antique Book, minimal Motion Kernel).
 - RELAY: claude reports WW1 v2 pack ready (ww1-pack.zip + WW1-V2-PRODUCTION-BIBLE.md, 73-beat plan) — user to place on Drive; script v2.5 (Belgium 4 Aug fix + Russia 30 Jul) = PROPOSAL awaiting user approval.
 - ACK CONFIRMED both lanes (claude `cef04f425b29` / claude-b `e21e6c0ed32b`). Lane 1 materials re-delivered as 24× bus text (MATERIALS: stream, done `1c1f0245a6f9`) — its connector couldn't pull the zip. Lane 2 audit started (licences first).
+
+## SESSION-002 CLOSURE STATE (2026-12-14 late)
+- **Both reviews RECEIVED + transcribed** (lane1 `docs/reports/SESSION-002-CLAUDE-1-ARCHITECTURE-REVIEW.md` 21 findings; lane2 `SESSION-002-CLAUDE-2-SKILL-AUDIT.md` 3 parts; bonus `REMOTION-KIT-V1-MOTION-REVIEW.md` answers bus 1c68233c73d9). One lane hit its session limit AFTER full delivery — nothing lost.
+- **Critical findings RECONCILED** = register §I (work orders MK-1..MK-9 + lane-2 rejects/blockers) + ADR-0016 (D1 primitive list settled) + doc sync (CURRENT_STATE, roadmap stage 3 ✅, engines relabelled not-gate-certified, dep pin 3.1.2).
+- **MANIFEST corrected** per user decision (backup MANIFEST.md.orig-2026-12-14; ERRATA preserves originals). D2 root cause REVISED after 4-method hash test: 9291… = era/method hash, not the shipped audio (e0cf63e6…). MEMORY clarified append-only.
+- **Security remediation recorded**; rotation FLIP held by user ("soon") — runbook ready.
+- Session-002 = ready for formal CLOSE on user word. Session-003 prep ready: `HANDOFFS/SESSION-003-PREP-D1-ANTIQUE-BOOK.md`.

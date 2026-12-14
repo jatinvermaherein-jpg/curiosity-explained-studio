@@ -1,6 +1,6 @@
 # SECURITY INCIDENT — Bridge Secret Exposure (2026-12-14) + ROTATION RUNBOOK
 
-**Classification:** credential exposure in conversation transcript · **Status:** REMEDIATION STAGED, FLIP PENDING USER (service restart required) · **Secret value must never appear in any document, chat, or log — this file intentionally contains none.**
+**Classification:** credential exposure in conversation transcript · **Status:** REMEDIATION STAGED — FLIP HELD BY USER 2026-12-14 ("for now resist, we will do it soon"); secret remains compromised-but-contained under the no-echo rule until then · **Secret value must never appear in any document, chat, or log — this file intentionally contains none.**
 
 ## Incident record (retained per user order)
 

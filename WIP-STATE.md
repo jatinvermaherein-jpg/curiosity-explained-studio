@@ -23,3 +23,4 @@
 - Security: bridge-secret incident + rotation runbook `docs/SECURITY-INCIDENT-2026-12-14.md`; new secret staged at `.bridge-secret.next`; FLIP = user (30s restart) — do not restart Railway until user schedules it.
 - NEXT: ACK poll → reviews in → reconcile findings → Session-002 CLOSE → Session-003 prep (D1 Antique Book, minimal Motion Kernel).
 - RELAY: claude reports WW1 v2 pack ready (ww1-pack.zip + WW1-V2-PRODUCTION-BIBLE.md, 73-beat plan) — user to place on Drive; script v2.5 (Belgium 4 Aug fix + Russia 30 Jul) = PROPOSAL awaiting user approval.
+- ACK CONFIRMED both lanes (claude `cef04f425b29` / claude-b `e21e6c0ed32b`). Lane 1 materials re-delivered as 24× bus text (MATERIALS: stream, done `1c1f0245a6f9`) — its connector couldn't pull the zip. Lane 2 audit started (licences first).

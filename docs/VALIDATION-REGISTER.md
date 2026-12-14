@@ -89,7 +89,7 @@ _Discrepancy + measurement register for the migration validation gate. Rule: dis
 | Production segment reconstructed + QC gates + comparison | ✅ full 53.9 s reconstructed; gate 16/0/1 reproduced; audio byte-identical; frames corr 0.985 [Measured] |
 | Doctrines reconciled | ✅ 31/31 + laws present [Verified] |
 | Discrepancies registered | ✅ D1–D9 + Incident E |
-| Both Claude reviews recorded | ⛔ PENDING — bridge 502; tasks posted to register + WIP TASK D. Gate remains open ONLY on this item. |
+| Both Claude reviews recorded | 🔄 IN PROGRESS — assignments delivered + **ACKs RECEIVED** (lane 1 ACK `cef04f425b29`, lane 2 ACK `e21e6c0ed32b`); lane 1 materials re-delivered as 24 bus text messages (`MATERIALS:` stream, done marker `1c1f0245a6f9`) after its connector couldn't pull the zip `1WbQWVe25AUaZ_7whB7-toNb7qyAbbpba`. Reports pending. Security remediation staged (`docs/SECURITY-INCIDENT-2026-12-14.md`). |
 
 ## G. Measurement appendix
 

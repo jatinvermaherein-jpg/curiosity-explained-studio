@@ -126,3 +126,21 @@ Reports: `docs/reports/SESSION-002-CLAUDE-1-ARCHITECTURE-REVIEW.md` (21 findings
 - **Licence blockers:** lemo-opuscar docs/prompts = CC BY-NC → read-only reference; NEVER into parts registry; verbatim adoption = user commercial-licence decision. `rawgithubusercontent.com` lookalike host (get_fonts.py, curl|bash install) = BAN until upstream-confirmed; use local hash-checked fonts. [Both VERIFIED in source]
 - **REJECT list (recorded in registry):** algorithmic-art (vapourware [Verified]), stick-scene (aesthetic), anatomy-as-pipeline (publish.mjs force-push + wrong look), cinematic mix_soundtrack/build_narration on VO (VO law), huashu voice-clone (cloud+creds), any TTS narration, huashu reference_films (unlicensed), lemo Clawd/Edge-TTS assets, named-look recipes (character law).
 - **INTEGRATE candidates (Stage 4, conditions in report):** huashu film_gate/subzone_gate (retention + caption-zone QC), anidoodle motionscan/deadair (complement seam-gate), cinematic make_map/fetch_commons (WW1 atlas plates, licence-tracked), poster-frame idea (port to reelforge), camera model as design reference. All [Proposed]; installs need user OK.
+
+## J. SESSION-003 ENGINEERING PRE-WORK EVIDENCE (2026-12-14)
+
+**Gate rule:** D1 Antique Book starts ONLY after MK-1..MK-5 pass their tests. Status per work order:
+
+| MK | Scope | Evidence | Verdict |
+|----|-------|----------|---------|
+| MK-1 | Frame-0 correctness + seam flash | Video.tsx fixes (parked fade-0 ⇒ settled; beat-0 TitlePair/Caption `settle`; zoom_through/push `opacity: p`). Renders /tmp/kit-recon t0/t99/t100/t300 + pixel stats: frame-0 title-region 24,219 dark px + caption 62,772 (was 0 = blank); seam ink ratio 1.000 (was paper flash). tools/motion-laws.test.mjs | **PASS** |
+| MK-2 | Strict spec validation | spec-tool.mjs rewritten: closed transition/enter/camera/beat/layer/text key sets, real newline split, caption ≤85c/2 lines, fam arrange law. tools/spec-negative-test.mjs 8/8 bad specs rejected + pristine clean | **PASS** |
+| MK-3 | Delete ghost grammar | 94 ghost keys + 2 `dir` deleted from motion-spec.json; validator now REJECTS them (negative tests). ADR-0017 | **PASS** |
+| MK-4 | Loud missing assets/fonts | Missing asset = throw (opt-out `meta.allowPlaceholders`); missing fonts = ERROR + loud font-load logging; overscan law enforced as ERROR | **PASS** |
+| MK-5 | Reelforge–Remotion contract | docs/REELFORGE-REMOTION-CONTRACT.md v1 (segment/sidecar/assembler duties/parity rules/fail-loud). Sidecar emitter + verifying assembler = MK-5b with D1 build-out | **PASS (contract)** |
+| MK-6 | VO preservation + verification | reelforge audio_mix byte-identical passthrough w/o foley (test: sha256 match), channels preserved, loudnorm opt-IN (default False; --no-loudnorm legacy no-op). production/engine/audio-verify.py (passthrough + stream-copy + fidelity). Recon pair: stream-copy law PASS (e0cf63e6…) | **PASS** |
+| MK-1..MK-6 combined | parallax depth direction | motion-laws.test.mjs 9/9: FG |layerX| > plate, monotonic depth, frame-referenced sprite transform, fade-0 settled, overscan reserves ≥ repaired beats | **PASS** |
+
+**Motion review A2 (sprite parallax inverted)** = fixed (frame-referenced AbsoluteFill wrapper); proof = motion-laws 9/9 + rule cited in ADR-0017.6. **T3 spec repairs** (beats 2/13 camera, ghost keys) = the review's computed defects; T3 spec is legacy-in-service and now validates CLEAN (0 errors) under the honest grammar.
+
+D1 remains **NOT STARTED** until this gate is formally accepted.

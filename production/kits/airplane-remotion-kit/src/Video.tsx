@@ -22,11 +22,11 @@ import vo from '../vo-words.json';
 import manifest from '../assets-manifest.json';
 import {CURVES, camera, parallax, ramp, storyLoop} from './motion';
 
-loadFont({family: 'Anton', url: staticFile('fonts/Anton-Regular.ttf')}).catch(() => {});
-loadFont({family: 'DM Serif Display', url: staticFile('fonts/DMSerifDisplay-Regular.ttf')}).catch(() => {});
-loadFont({family: 'DM Serif Display Italic', url: staticFile('fonts/DMSerifDisplay-Italic.ttf')}).catch(() => {});
-loadFont({family: 'Caveat', url: staticFile('fonts/Caveat.ttf')}).catch(() => {});
-loadFont({family: 'STIX Two Math', url: staticFile('fonts/STIXTwoMath-Regular.ttf')}).catch(() => {});
+loadFont({family: 'Anton', url: staticFile('fonts/Anton-Regular.ttf')}).catch((e) => { console.error('MK-4 FONT LOAD FAILED', e); });
+loadFont({family: 'DM Serif Display', url: staticFile('fonts/DMSerifDisplay-Regular.ttf')}).catch((e) => { console.error('MK-4 FONT LOAD FAILED', e); });
+loadFont({family: 'DM Serif Display Italic', url: staticFile('fonts/DMSerifDisplay-Italic.ttf')}).catch((e) => { console.error('MK-4 FONT LOAD FAILED', e); });
+loadFont({family: 'Caveat', url: staticFile('fonts/Caveat.ttf')}).catch((e) => { console.error('MK-4 FONT LOAD FAILED', e); });
+loadFont({family: 'STIX Two Math', url: staticFile('fonts/STIXTwoMath-Regular.ttf')}).catch((e) => { console.error('MK-4 FONT LOAD FAILED', e); });
 
 const PAPER = spec.meta.palette.PAPER;
 const INK = spec.meta.palette.INK;
@@ -98,8 +98,9 @@ const LayerView: React.FC<{layer: Layer; camScale: number; camX: number; lt: num
 
   if (e.type === 'parked') {
     const t0 = e.t ? e.t[0] : 0;
-    const t1 = e.t ? e.t[1] : Math.max(0.15, e.fade ?? 0.3);
-    opacity = ramp(lt, t0, t1, CURVES.entry);
+    const t1 = e.t ? e.t[1] : (e.fade ?? 0.3) <= 0 ? 0 : Math.max(0.15, e.fade ?? 0.3);
+    // MK-1: fade 0 (or zero-length window) = fully settled at frame 0 — the thumbnail law.
+    opacity = t1 <= t0 ? 1 : ramp(lt, t0, t1, CURVES.entry);
   } else if (e.type === 'story_loop') {
     if (e.rot_deg) rot = storyLoop(lt, e.period_s ?? 2, e.rot_deg[0], e.rot_deg[1]);
     if (e.scale) scale = storyLoop(lt, e.period_s ?? 2, e.scale[0], e.scale[1]);
@@ -133,10 +134,12 @@ const LayerView: React.FC<{layer: Layer; camScale: number; camX: number; lt: num
     return null; // handled at beat level
   }
 
-  // skip drop-in sprite slots that are not filled yet (manifest from spec-tool).
-  // plate-* assets ALWAYS render (they fall back to the 3 real plates in assetSrc).
+  // MK-4: missing sprite slots fail loudly; meta.allowPlaceholders=true is the explicit opt-out.
   const missing: string[] = (manifest as any).missingDropIns ?? [];
-  if (!layer.asset.startsWith('plate-') && missing.includes(layer.asset)) return null;
+  if (!layer.asset.startsWith('plate-') && missing.includes(layer.asset)) {
+    if ((spec.meta as any).allowPlaceholders) return null;
+    throw new Error(`MK-4 MISSING ASSET: ${layer.asset} (set meta.allowPlaceholders=true to skip explicitly)`);
+  }
 
   const src = assetSrc(layer.asset);
   const isPlate = layer.asset.startsWith('plate-');
@@ -158,29 +161,33 @@ const LayerView: React.FC<{layer: Layer; camScale: number; camX: number; lt: num
     );
   }
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: `${posX * 100}%`,
-        top: `${posY * 100}%`,
-        width: `${sizePct(layer.asset)}%`,
-        transform: `translate(-50%, -50%) translateX(${layerX}%) scale(${layerScale * scale}) rotate(${rot}deg)`,
-        transformOrigin: 'center center',
-        opacity,
-      }}
-    >
-      {src ? (
-        <Img
-          src={src}
-          style={{width: '100%', height: 'auto', objectFit: 'contain', display: 'block'}}
-        />
-      ) : null}
-    </div>
+    // Parallax fix (T3 motion review A1): translateX%/scale must reference the FRAME, not the
+    // sprite's own box — otherwise FG sprites drift slower than the plate (inverted depth).
+    <AbsoluteFill style={{transform: `translateX(${layerX}%) scale(${layerScale})`}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: `${posX * 100}%`,
+          top: `${posY * 100}%`,
+          width: `${sizePct(layer.asset)}%`,
+          transform: `translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`,
+          transformOrigin: 'center center',
+          opacity,
+        }}
+      >
+        {src ? (
+          <Img
+            src={src}
+            style={{width: '100%', height: 'auto', objectFit: 'contain', display: 'block'}}
+          />
+        ) : null}
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const TitlePair: React.FC<{title: string[]; lt: number}> = ({title, lt}) => {
-  const p = ramp(lt, 0.15, 0.55, CURVES.entry);
+const TitlePair: React.FC<{title: string[]; lt: number; settle?: boolean}> = ({title, lt, settle}) => {
+  const p = settle ? 1 : ramp(lt, 0.15, 0.55, CURVES.entry); // MK-1: beat-0 text settled at frame 0 (thumbnail law)
   const dy = 8 * (1 - p);
   return (
     <div style={{position: 'absolute', top: 92, left: 70, right: 70, opacity: p, transform: `translateY(${dy}px)`}}>
@@ -194,8 +201,8 @@ const TitlePair: React.FC<{title: string[]; lt: number}> = ({title, lt}) => {
   );
 };
 
-const Caption: React.FC<{text: string; lt: number}> = ({text, lt}) => {
-  const p = ramp(lt, 0, 0.25, CURVES.entry);
+const Caption: React.FC<{text: string; lt: number; settle?: boolean}> = ({text, lt, settle}) => {
+  const p = settle ? 1 : ramp(lt, 0, 0.25, CURVES.entry); // MK-1: beat-0 caption settled at frame 0
   return (
     <div
       style={{
@@ -229,9 +236,10 @@ const BeatView: React.FC<{beat: Beat; index: number}> = ({beat, index}) => {
     const p = ramp(lt, 0, d, CURVES.camFast);
     if (tr.type === 'zoom_through') {
       const dir = tr.inverse_bookend ? -1 : 1;
-      entryStyle = {transform: `scale(${dir > 0 ? 1.35 - 0.35 * p : 0.72 + 0.28 * p})`, opacity: 1};
+      // MK-1: blend in with the zoom — an opaque paper frame at p=0 was the seam flash.
+      entryStyle = {transform: `scale(${dir > 0 ? 1.35 - 0.35 * p : 0.72 + 0.28 * p})`, opacity: p};
     } else if (tr.type === 'push') {
-      entryStyle = {transform: `translateX(${(1 - p) * 3.2}%) scale(${1 + 0.02 * (1 - p)})`};
+      entryStyle = {transform: `translateX(${(1 - p) * 3.2}%) scale(${1 + 0.02 * (1 - p)})`, opacity: p};
     } else if (tr.type === 'slide') {
       entryStyle = {clipPath: `inset(0 ${(1 - p) * 100}% 0 0)`};
     } else if (tr.type === 'ink_bleed') {
@@ -256,8 +264,8 @@ const BeatView: React.FC<{beat: Beat; index: number}> = ({beat, index}) => {
         .map((l, i) => (
           <StagedText key={`st${i}`} layer={l} lt={lt} baseTime={beat.t[0]} />
         ))}
-      <TitlePair title={title} lt={lt} />
-      <Caption text={caption} lt={lt} />
+      <TitlePair title={title} lt={lt} settle={index === 0} />
+      <Caption text={caption} lt={lt} settle={index === 0} />
     </AbsoluteFill>
   );
 };

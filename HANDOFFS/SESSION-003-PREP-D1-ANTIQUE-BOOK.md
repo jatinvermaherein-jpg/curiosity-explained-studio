@@ -32,3 +32,13 @@ Then D1 build. MK-6..MK-9 (audio passthrough, gate profiles, gen-spec --out + st
 - Camera model + captions.py (cinematic-skill) = design reference for parallax spec (finding: current kit parallax is inverted for sprites — fix in MK-1 pass or D1 camera work).
 - Poster-frame idea (anidoodle): frame 0 = thumbnail, dissolve into opening by frame 6 — port into reelforge/kit as part of MK-1.
 - Reject list + licence blockers recorded in VALIDATION-REGISTER §I — enforced.
+
+---
+## PRE-WORK EXECUTED (2026-12-14, same session) — MK gate status: MK-1..MK-6 ALL PASS (see VALIDATION-REGISTER §J)
+- MK-1 frame-0/thumbnail + seam flash: FIXED + rendered proof (frame-0 text settled, seam ink ratio 1.000).
+- MK-2/3/4: spec-tool.mjs REWRITTEN (closed grammar, overscan law, loud assets/fonts); ghost grammar DELETED (94 keys + dir) per ADR-0017; negative tests 8/8 reject; pristine spec 0 errors.
+- MK-5: docs/REELFORGE-REMOTION-CONTRACT.md v1 written (MK-5b = sidecar emitter + verifying assembler, with D1 build-out).
+- MK-6: reelforge audio passthrough (byte-identical no-foley), loudnorm opt-IN, audio-verify.py; tests PASS.
+- T3 spec repaired per review-computed defects (beats 2/13 camera; arrange law defined = one arrival cluster).
+- Tools: production/kits/airplane-remotion-kit/tools/{spec-tool.mjs, spec-negative-test.mjs, motion-laws.test.mjs}; production/engine/audio-verify.py.
+- NEXT: formal gate acceptance → D1 Antique Book (six ADR-0016 primitives ONLY).

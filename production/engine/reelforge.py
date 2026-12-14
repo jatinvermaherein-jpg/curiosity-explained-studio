@@ -888,8 +888,12 @@ def build_timeline(spec: dict, vo_dur: float) -> list[dict]:
 # Audio: build the mix from the supplied VO (never a missing input)
 # ─────────────────────────────────────────────────────────────────────────────
 def audio_mix(vo: Path, out: Path, foley: list[dict] | None = None) -> Path:
-    """Copy the VO untouched; optionally add short procedural foley stings.
-    foley = [{'t': 35.1, 'gain': 0.9}, ...]"""
+    """MK-6 (2026-12-14): with no foley, the VO is copied through BYTE-IDENTICAL (the
+    VO-untouched law). With foley, the mix preserves the source channel count and never
+    soft-clips; int16 clamps only on genuine overflow. foley = [{'t': 35.1, 'gain': 0.9}, ...]"""
+    if not foley:
+        Path(out).write_bytes(Path(vo).read_bytes())
+        return Path(out)
     with wave.open(str(vo)) as w:
         sr, ch, sw, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
         raw = w.readframes(n)
@@ -897,19 +901,21 @@ def audio_mix(vo: Path, out: Path, foley: list[dict] | None = None) -> Path:
         raise SpecError(f"VO must be 16-bit PCM, got {sw*8}-bit. Convert first.")
     a = np.frombuffer(raw, np.int16).astype(float) / 32768
     if ch > 1:
-        a = a.reshape(-1, ch).mean(axis=1)
-    if foley:
-        rng = np.random.default_rng(4)
-        for ev in foley:
-            st = round(ev['t'] * sr); m = round(sr * ev.get('len', 0.1))
-            if st + m >= len(a): continue
-            z = np.arange(m)/sr
-            fx = (0.024*rng.normal(size=m)*np.exp(-z*55)
-                  + 0.014*np.sin(2*np.pi*420*z)*np.exp(-z*50)) * ev.get('gain', 1.0)
+        a = a.reshape(-1, ch)  # keep channels (MK-6: no mono downmix of the user VO)
+    rng = np.random.default_rng(4)
+    for ev in foley:
+        st = round(ev['t'] * sr); m = round(sr * ev.get('len', 0.1))
+        if st + m >= len(a): continue
+        z = np.arange(m)/sr
+        fx = (0.024*rng.normal(size=m)*np.exp(-z*55)
+              + 0.014*np.sin(2*np.pi*420*z)*np.exp(-z*50)) * ev.get('gain', 1.0)
+        if ch > 1:
+            a[st:st+m, :] += fx[:, None]
+        else:
             a[st:st+m] += fx
     with wave.open(str(out), 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-        w.writeframes((np.clip(a, -0.97, 0.97) * 32767).astype(np.int16).tobytes())
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(a, -1.0, 1.0) * 32767).astype(np.int16).tobytes())
     return out
 
 
@@ -1002,7 +1008,7 @@ def mist_layer(m, frame, t, cfg=None):
 # ─────────────────────────────────────────────────────────────────────────────
 # Render
 # ─────────────────────────────────────────────────────────────────────────────
-def render(spec_path, vo_path, out_path, *, stills=False, fps=30, loudnorm=True):
+def render(spec_path, vo_path, out_path, *, stills=False, fps=30, loudnorm=False):
     spec_path, vo_path, out_path = Path(spec_path), Path(vo_path), Path(out_path)
     spec = json.loads(spec_path.read_text(encoding='utf-8'))
     root = spec_path.parent
@@ -1087,6 +1093,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('spec'); ap.add_argument('vo'); ap.add_argument('out')
     ap.add_argument('--stills', action='store_true')
-    ap.add_argument('--no-loudnorm', action='store_true')
+    ap.add_argument('--no-loudnorm', action='store_true', help='(legacy no-op: loudnorm is now opt-IN, MK-6)')
+    ap.add_argument('--loudnorm', action='store_true', help='opt IN to -14 LUFS normalisation')
     a = ap.parse_args()
-    sys.exit(render(a.spec, a.vo, a.out, stills=a.stills, loudnorm=not a.no_loudnorm))
+    sys.exit(render(a.spec, a.vo, a.out, stills=a.stills, loudnorm=a.loudnorm))

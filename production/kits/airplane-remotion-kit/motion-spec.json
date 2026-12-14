@@ -1,6 +1,6 @@
 {
  "meta": {
-  "title": "Aeroplane ka Round Window \u2014 REMOTION MOTION SPEC v1",
+  "title": "Aeroplane ka Round Window — REMOTION MOTION SPEC v1",
   "reel": "Reel 05 rebuild (motion-layer kit demo)",
   "fps": 30,
   "size": [
@@ -18,10 +18,10 @@
   },
   "laws": {
    "scene": "ONE combined 2.5D/3D scene per beat: elements PARKED at composed positions; camera carries the motion; at most ONE arrange-settle per beat; zero decorative roaming; zero continuous sway (except story-caused loops).",
-   "curves": "entries = power4.out <=0.4s settle \u00b7 camera = power2.inOut or power4.inOut \u00b7 caused travel = linear \u00b7 bounce/elastic BANNED",
-   "depths": "plate 0.85-0.9 \u00b7 mid props 1.0 \u00b7 FG props 1.25 \u00b7 macro FG 1.6 (focal-layer parallax; settled arrange sets share one depth)",
+   "curves": "entries = power4.out <=0.4s settle · camera = power2.inOut or power4.inOut · caused travel = linear · bounce/elastic BANNED",
+   "depths": "plate 0.85-0.9 · mid props 1.0 · FG props 1.25 · macro FG 1.6 (focal-layer parallax; settled arrange sets share one depth)",
    "vector_ledger": "current = LEFT; beat 16 entrance = inverse bookend of beat 1; stillness 0.3-0.75s before every climax (beats 5, 8, 12, 16)",
-   "text": "title pair = poster+editorial, draw-in 8px power4.out <=0.4s \u00b7 captions <=85 chars <=2 lines, word-synced to line start \u00b7 formula = FULL-TEXT lockup with deliberate stillness \u00b7 no UI pills/scrim/badges",
+   "text": "title pair = poster+editorial, draw-in 8px power4.out <=0.4s · captions <=85 chars <=2 lines, word-synced to line start · formula = FULL-TEXT lockup with deliberate stillness · no UI pills/scrim/badges",
    "micro_motion": "story-caused only (crack growth, cabin breathing, balloon burst, break-up, light sweep). Frame-1 of beat 0 = final composition (thumbnail law).",
    "audio": "user VO untouched (stream copy). foley = [{t:28.5,g:0.8},{t:46.2,g:0.9},{t:52.9,g:0.6},{t:65.29,g:1.0}]; bell ding on sub click 65.29."
   }
@@ -40,8 +40,7 @@
     "scale": [
      1.0,
      1.06
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -74,18 +73,7 @@
      "Round window.",
      "kyun?"
     ],
-    "title_draw": [
-     0.15,
-     0.55
-    ],
     "caption": "Aeroplane ka window round kyun hota hai?"
-   },
-   "micro": "crack line flickers 2 frames on word 'kyun' (question landing)",
-   "transition_out": {
-    "type": "zoom_through",
-    "dur": 0.5,
-    "ease": "power4.inOut",
-    "note": "dive INTO the round window"
    }
   },
   {
@@ -104,8 +92,7 @@
     "scale": [
      1.04,
      1.12
-    ],
-    "ease": "power1.inOut"
+    ]
    },
    "layers": [
     {
@@ -130,14 +117,7 @@
      "Zinda rehne",
      "ke liye."
     ],
-    "tricolon_word_sync": true,
     "caption": "Style ke liye nahi. Fashion ke liye nahi. Zinda rehne ke liye."
-   },
-   "micro": "none \u2014 deadpan stillness IS the joke",
-   "transition_out": {
-    "type": "push",
-    "dur": 0.35,
-    "ease": "power4.inOut"
    }
   },
   {
@@ -156,9 +136,8 @@
     "x_pct": 2,
     "scale": [
      1.0,
-     1.03
-    ],
-    "ease": "power1.inOut"
+     1.07
+    ]
    },
    "layers": [
     {
@@ -183,22 +162,7 @@
      "1954.",
      "Jet age shuru."
     ],
-    "stamp": {
-     "text": "1954.",
-     "slam_at_word": true,
-     "dur": 0.22,
-     "scale": [
-      1.06,
-      1.0
-     ]
-    },
     "caption": "1954. Jet age shuru hi hua tha."
-   },
-   "micro": "none",
-   "transition_out": {
-    "type": "push",
-    "dur": 0.35,
-    "ease": "power4.inOut"
    }
   },
   {
@@ -218,9 +182,7 @@
     "scale": [
      1.0,
      1.08
-    ],
-    "ease": "power4.inOut",
-    "push_at_word": "toot gaye"
+    ]
    },
    "layers": [
     {
@@ -255,8 +217,7 @@
       "t": [
        13.9,
        14.4
-      ],
-      "ease": "linear"
+      ]
      }
     },
     {
@@ -267,8 +228,7 @@
       "t": [
        14.05,
        14.55
-      ],
-      "ease": "linear"
+      ]
      }
     }
    ],
@@ -277,14 +237,7 @@
      "Comets.",
      "Hawa me toot gaye."
     ],
-    "chip": "illustration",
-    "caption": "Do planes \u2014 Comets \u2014 hawa me hi toot gaye."
-   },
-   "micro": "break halves separate 3% + debris falls on 'toot gaye' (ONE caused action)",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.4,
-    "ease": "power2.inOut"
+    "caption": "Do planes — Comets — hawa me hi toot gaye."
    }
   },
   {
@@ -336,15 +289,7 @@
      "Koi toofan",
      "nahi."
     ],
-    "punch_in_word": "nahi",
-    "punch_scale": 1.02,
     "caption": "Koi toofan nahi."
-   },
-   "micro": "clouds drift RIGHT 1.5% linear (wind = caused)",
-   "transition_out": {
-    "type": "zoom_through",
-    "dur": 0.5,
-    "ease": "power4.inOut"
    }
   },
   {
@@ -363,8 +308,7 @@
     "scale": [
      1.0,
      1.14
-    ],
-    "ease": "power4.inOut"
+    ]
    },
    "layers": [
     {
@@ -383,8 +327,7 @@
       "t": [
        0.35,
        0.7
-      ],
-      "ease": "power4.out"
+      ]
      }
     }
    ],
@@ -393,14 +336,7 @@
      "Wajah thi.",
      "square windows."
     ],
-    "caption": "Wajah thi \u2014 square windows."
-   },
-   "micro": "ink circle draws around the corner on 'square windows' (anidoodle staged)",
-   "stillness_before_out": 0.35,
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.4,
-    "ease": "power2.inOut"
+    "caption": "Wajah thi — square windows."
    }
   },
   {
@@ -419,8 +355,7 @@
     "scale": [
      1.0,
      1.02
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -482,12 +417,6 @@
      "stress."
     ],
     "caption": "Corners pe stress concentrate hota hai."
-   },
-   "micro": "arrow tips pulse 2px once on 'stress'",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.35,
-    "ease": "power2.inOut"
    }
   },
   {
@@ -506,8 +435,7 @@
     "scale": [
      1.0,
      1.05
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -526,8 +454,7 @@
       "t": [
        0.3,
        0.8
-      ],
-      "ease": "power2.inOut"
+      ]
      }
     }
    ],
@@ -537,13 +464,6 @@
      "aata hai."
     ],
     "caption": "Ab formula aata hai."
-   },
-   "micro": "nib writes the underline path on 'formula'",
-   "transition_out": {
-    "type": "slide",
-    "dir": "left",
-    "dur": 0.35,
-    "ease": "power4.inOut"
    }
   },
   {
@@ -555,7 +475,6 @@
    ],
    "transition_in": {
     "type": "slide",
-    "dir": "left",
     "dur": 0.35
    },
    "camera": {
@@ -563,8 +482,7 @@
     "scale": [
      1.02,
      1.0
-    ],
-    "ease": "power2.out"
+    ]
    },
    "layers": [
     {
@@ -586,7 +504,7 @@
         27.3
        ],
        [
-        "Force \u00f7 Area",
+        "Force ÷ Area",
         28.1
        ]
       ],
@@ -596,15 +514,7 @@
    ],
    "text": {
     "title": [],
-    "caption": "Stress equals \u2014 force divided by area.",
-    "clean_zone": true,
-    "deliberate_stillness": true
-   },
-   "micro": "foley pen-tap at 28.5; nothing else moves (formula stillness law)",
-   "transition_out": {
-    "type": "push",
-    "dur": 0.35,
-    "ease": "power4.inOut"
+    "caption": "Stress equals — force divided by area."
    }
   },
   {
@@ -623,8 +533,7 @@
     "scale": [
      1.0,
      1.18
-    ],
-    "ease": "power4.inOut"
+    ]
    },
    "layers": [
     {
@@ -647,8 +556,7 @@
       "scale": [
        1.0,
        0.94
-      ],
-      "ease": "linear"
+      ]
      }
     },
     {
@@ -669,14 +577,7 @@
      "Corner area",
      "chhota."
     ],
-    "tag": "chhota area, bada stress.",
-    "caption": "Corner ka area chhota \u2014 stress bahut zyada."
-   },
-   "micro": "area box contracts 6% (the word 'chhota' made physical)",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.4,
-    "ease": "power2.inOut"
+    "caption": "Corner ka area chhota — stress bahut zyada."
    }
   },
   {
@@ -696,7 +597,6 @@
      1.0,
      1.1
     ],
-    "ease": "power1.inOut",
     "dur_s": 7.0
    },
    "layers": [
@@ -717,8 +617,7 @@
        -14,
        14
       ],
-      "period_s": 2.0,
-      "ease": "sine.inOut"
+      "period_s": 2.0
      }
     },
     {
@@ -751,13 +650,7 @@
      "Pressure",
      "upar-neeche."
     ],
-    "caption": "Cabin pressure upar-neeche \u2014 skin par har baar naya khinchav."
-   },
-   "micro": "gauge tick 2 frames at each needle extreme (cabin cycling = the cause)",
-   "transition_out": {
-    "type": "zoom_through",
-    "dur": 0.5,
-    "ease": "power4.inOut"
+    "caption": "Cabin pressure upar-neeche — skin par har baar naya khinchav."
    }
   },
   {
@@ -777,8 +670,7 @@
     "scale": [
      1.0,
      1.03
-    ],
-    "ease": "power4.in"
+    ]
    },
    "layers": [
     {
@@ -797,8 +689,7 @@
       "t": [
        0.3,
        1.1
-      ],
-      "ease": "linear"
+      ]
      }
     },
     {
@@ -809,8 +700,7 @@
       "t": [
        1.0,
        1.4
-      ],
-      "ease": "linear"
+      ]
      }
     }
    ],
@@ -820,12 +710,6 @@
      "nikla."
     ],
     "caption": "Ek corner pe crack nikla."
-   },
-   "micro": "crack path grows with the narration (the reel's ONE drift element \u2014 story-caused)",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.35,
-    "ease": "power2.inOut"
    }
   },
   {
@@ -877,8 +761,7 @@
       "t": [
        0.8,
        1.1
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -889,8 +772,7 @@
       "t": [
        0.82,
        1.12
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -901,8 +783,7 @@
       "t": [
        0.84,
        1.14
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -913,8 +794,7 @@
       "t": [
        0.86,
        1.16
-      ],
-      "ease": "power4.out"
+      ]
      }
     }
    ],
@@ -923,16 +803,7 @@
      "Balloon ki tarah",
      "phat gaya."
     ],
-    "punch_in_word": "phat",
-    "punch_scale": 1.03,
-    "punch_frames": 1,
     "caption": "Balloon ki tarah phat gaya."
-   },
-   "micro": "foley pop at 46.2 \u2014 ONE action: inflate \u2192 burst \u2192 fragments (stick-scene logic)",
-   "transition_out": {
-    "type": "push",
-    "dur": 0.35,
-    "ease": "power4.inOut"
    }
   },
   {
@@ -949,7 +820,10 @@
    "camera": {
     "move": "truck_left",
     "x_pct": 4,
-    "ease": "power2.inOut"
+    "scale": [
+     1.02,
+     1.14
+    ]
    },
    "layers": [
     {
@@ -976,8 +850,7 @@
       "t": [
        0.5,
        1.0
-      ],
-      "ease": "power2.inOut"
+      ]
      }
     }
    ],
@@ -986,14 +859,7 @@
      "Investigation",
      "ne pakdi."
     ],
-    "caption": "Investigation ne wajah pakdi \u2014 square corners."
-   },
-   "micro": "red thread draws between two pins on 'pakdi'; foley 52.9",
-   "transition_out": {
-    "type": "slide",
-    "dir": "left",
-    "dur": 0.35,
-    "ease": "power4.inOut"
+    "caption": "Investigation ne wajah pakdi — square corners."
    }
   },
   {
@@ -1005,7 +871,6 @@
    ],
    "transition_in": {
     "type": "slide",
-    "dir": "left",
     "dur": 0.35
    },
    "camera": {
@@ -1013,8 +878,7 @@
     "scale": [
      1.0,
      1.02
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -1033,8 +897,7 @@
       "t": [
        0.35,
        0.7
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -1045,8 +908,7 @@
       "t": [
        0.42,
        0.77
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -1057,8 +919,7 @@
       "t": [
        0.49,
        0.84
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -1069,8 +930,7 @@
       "t": [
        0.56,
        0.91
-      ],
-      "ease": "power4.out"
+      ]
      }
     },
     {
@@ -1081,8 +941,7 @@
       "t": [
        0.5,
        0.9
-      ],
-      "ease": "power4.out"
+      ]
      }
     }
    ],
@@ -1091,13 +950,7 @@
      "Corners hatao,",
      "gol karo."
     ],
-    "caption": "Solution simple tha \u2014 corners hatao, gol karo."
-   },
-   "micro": "THE ARRANGE (the reel's one pizza-slice): square corners slide out staggered, round frame settles \u2014 one scene, one action",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.35,
-    "ease": "power2.inOut"
+    "caption": "Solution simple tha — corners hatao, gol karo."
    }
   },
   {
@@ -1116,8 +969,7 @@
     "scale": [
      1.0,
      1.03
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -1200,15 +1052,7 @@
      "Curve me stress",
      "failta hai."
     ],
-    "caption": "Curve me stress failta hai \u2014 koi corner hi nahi."
-   },
-   "micro": "arrows radiate around the round edge (stagger 0.06s)",
-   "stillness_before_out": 0.4,
-   "transition_out": {
-    "type": "zoom_through",
-    "dur": 0.5,
-    "ease": "power4.inOut",
-    "note": "INVERSE bookend of beat 0-1 (release, not dive)"
+    "caption": "Curve me stress failta hai — koi corner hi nahi."
    }
   },
   {
@@ -1228,8 +1072,7 @@
     "scale": [
      1.1,
      1.0
-    ],
-    "ease": "power4.inOut"
+    ]
    },
    "layers": [
     {
@@ -1248,8 +1091,7 @@
       "t": [
        0.5,
        1.7
-      ],
-      "ease": "linear"
+      ]
      }
     }
    ],
@@ -1258,15 +1100,7 @@
      "Us haadse ka",
      "tohfa hai."
     ],
-    "chip": "modern jet",
-    "caption": "Aaj ki har round window \u2014 us haadse ka tohfa hai."
-   },
-   "micro": "one warm light sweep crosses the frame (sunset = caused)",
-   "stillness_before_out": 0.5,
-   "transition_out": {
-    "type": "crossfade",
-    "dur": 0.4,
-    "ease": "power1.inOut"
+    "caption": "Aaj ki har round window — us haadse ka tohfa hai."
    }
   },
   {
@@ -1302,7 +1136,6 @@
        65.0,
        66.9
       ],
-      "pos": "extreme-bottom",
       "note": "shared-kit sub-anim.mp4, IN-SCENE card treatment (blend rule)"
      }
     },
@@ -1319,13 +1152,7 @@
     "title": [
      "Subscribe kar do."
     ],
-    "caption": "Subscribe kar do \u2014 warna window seat kisi aur ko mil jayegi."
-   },
-   "micro": "bell shake 2\u00b0 0.2s + foley ding at 65.29 (the click)",
-   "transition_out": {
-    "type": "ink_bleed",
-    "dur": 0.35,
-    "ease": "power2.inOut"
+    "caption": "Subscribe kar do — warna window seat kisi aur ko mil jayegi."
    }
   },
   {
@@ -1344,8 +1171,7 @@
     "scale": [
      1.05,
      1.0
-    ],
-    "ease": "power2.inOut"
+    ]
    },
    "layers": [
     {
@@ -1364,10 +1190,6 @@
       "t": [
        0.35,
        0.7
-      ],
-      "pos": [
-       270,
-       905
       ]
      }
     },
@@ -1382,7 +1204,7 @@
         68.5
        ],
        [
-        "Force \u00f7 Area",
+        "Force ÷ Area",
         68.9
        ]
       ],
@@ -1395,15 +1217,8 @@
     "title": [
      "Window ya aisle?"
     ],
-    "tag": "comment me batao!",
-    "tail_formula": [
-     "Stress =",
-     "Force \u00f7 Area"
-    ],
     "caption": "Window ya aisle? Comment me batao."
-   },
-   "micro": "final frame = composed POV settling (loop-close to beat 0's question); tail: 0 dead time",
-   "transition_out": null
+   }
   }
  ]
 }

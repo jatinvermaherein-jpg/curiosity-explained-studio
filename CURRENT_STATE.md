@@ -1,4 +1,6 @@
-# CURRENT STATE — Curiosity Explained Studio
+# CURRENT STATE
+
+> **Where we are:** Session-002 CLOSED (formal acceptance 2026-12-14). Session-003 engineering pre-work MK-1..MK-6 PASS with tests (VALIDATION-REGISTER §J). D1 Antique Book NOT STARTED — awaiting gate acceptance. — Curiosity Explained Studio
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (Session-002: migration validation ACCEPTED; reviews received; reconciled).
 
 ## Phase

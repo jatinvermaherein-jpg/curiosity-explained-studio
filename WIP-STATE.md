@@ -31,3 +31,8 @@
 - **MANIFEST corrected** per user decision (backup MANIFEST.md.orig-2026-12-14; ERRATA preserves originals). D2 root cause REVISED after 4-method hash test: 9291… = era/method hash, not the shipped audio (e0cf63e6…). MEMORY clarified append-only.
 - **Security remediation recorded**; rotation FLIP held by user ("soon") — runbook ready.
 - Session-002 = ready for formal CLOSE on user word. Session-003 prep ready: `HANDOFFS/SESSION-003-PREP-D1-ANTIQUE-BOOK.md`.
+
+## 2026-12-14 — SESSION 002 CLOSED / SESSION 003 OPEN
+**SESSION 002: CLOSED — migration validation and independent audit accepted.**
+**SESSION 003: OPEN — Animation Lab engineering pre-work (MK-1..MK-5 + VO-audio + parallax emphases).**
+**D1: NOT STARTED — awaiting MK-1 through MK-5 acceptance.**

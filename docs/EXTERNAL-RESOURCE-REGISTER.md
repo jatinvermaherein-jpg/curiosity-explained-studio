@@ -1,0 +1,59 @@
+# EXTERNAL RESOURCE EVALUATION REGISTER (permanent)
+
+_Audit date: 2026-12-14 (Session-003 D1 kickoff). Rule: public ≠ open source; every entry records licence + maintenance + inspection status + decision. Adding a candidate does NOT authorize installation. Columns: # · Source · What it does · Why us · Licence/commercial · Maintenance · Dependencies · Env fit · Limits · Inspection · Decision._
+
+## A. Official AI-agent skills
+
+**A1. Remotion Skills** — https://github.com/remotion-dev/remotion/tree/main/packages/skills
+Official Remotion agent skills (code generation, composition construction, rendering, project validation). Relevant to kit authoring + validation workflows. Licence: Remotion repo licence (remotion licence — free ≤3 company size; NOT permissive OSS for larger use; our studio = 1-person → free tier applies, but note the trigger terms). Maintenance: active (Remotion 4.x, frequent releases). Deps: Node 18+, Remotion project. Env fit: HIGH (our stack). Inspected: repo path documented this audit; skill files not yet read → **Benchmark/adopt-on-use**: install into D1 dev only when authoring help needed; never into stable pipeline unprompted. **Status: BENCHMARK.**
+
+**A2. GSAP Skills** — https://github.com/greensock/gsap-skills — _licence VERIFIED 2026-12-14 (gsap.com/community/standard-license, effective 2025-04-30, last modified 2025-05-30): proprietary "Standard No-Charge GSAP License" — NOT open source. All ex-Club plugins (SplitText, MorphSVG, DrawSVG, MotionPath…) free incl. commercial use. Prohibited: use in visual no-code animation builders competing with Webflow; reverse engineering for competitors; removing branding. AI-generated GSAP code explicitly permitted. Webflow may amend terms unilaterally. Status unchanged: REFERENCE ONLY — any future adoption requires a written decision + fresh terms review._
+Agent skills for GSAP timelines, SVG animation, MorphSVG, MotionPath, choreography. GSAP itself: since Webflow acquisition (Oct 2024) all plugins free incl. former Club plugins — BUT licence = GSAP Standard ("no charge" terms, **not OSI-open-source**; trademark rules; no redistribution-as-library in competing products). Must verify current text (grep LICENSE in repo — pending). For us: orchestration layer candidate (timeline authoring), NOT a renderer (canvas scene = our kernel). MorphSVG/MotionPath could later serve diagram motion. Env fit: MEDIUM (web DOM/timeline; our output is frame-pure canvas — GSAP would be a dev-side choreography tool only). Inspected: documented; licence text fetch pending → **Status: REFERENCE ONLY** (revisit if diagram-motion workload appears; licence review mandatory before any adoption).
+
+**A3. PixiJS Skills** — https://github.com/pixijs/pixijs-skills
+Agent skills for PixiJS scene/mesh/sprite work. Pairs with B4. Maintenance: follows PixiJS v8. Licence: MIT (repo). Env fit: MEDIUM (needs WebGL; headless = software GL). **Status: BENCHMARK** (with Experiment B).
+
+## B. Animation & deformation engines
+
+**B4. PixiJS** — https://github.com/pixijs/pixijs — **MIT** (commercial OK).
+WebGL/WebGPU 2D renderer. Relevant: MeshSimple (custom vertex buffers), MeshPlane (image mesh w/ perspective subdivision), PerspectiveMesh (in pixi-projection? verify), texture-based deformed quads. Why us: Experiment B candidate for textured page deformation; could power a future canvas replacement. Deps: browser/WebGL context (headless via software GL possible; CPU fallback absent). Limits: WebGL requirement in our headless pipeline; determinism = WebGL raster is implementation-defined across GPUs (same-binary same-machine OK). Maintenance: very active (v8.x). Env fit: MEDIUM (Remotion renders in headless Chrome w/ SwiftShader — workable but slower). Inspection plan: MeshPlane source + vertex math benchmark (Exp B). **Status: BENCHMARK.**
+
+**B5. Rapier** — https://github.com/dimforge/rapier — **Apache-2.0** (commercial OK, patent grant).
+2D/3D physics (rigid + joints; soft-body NOT native — via rapier's node/rope or external). Why us: mechanisms (cranks/gears — DEFERRED by ADR-0016 until a D1-expressed need). User order: "Rapier belongs in later … unless D1 demonstrates a specific requirement" → D1 needs none. **Status: DEFER.**
+
+**B6. StPageFlip** — https://github.com/Nodlik/StPageFlip — **MIT**.
+HTML/Canvas book page-flip (2-triangle fold w/ CSS transforms + gradients). Why us: Experiment C reference/benchmark for page-folding UX; its deformation model = rigid fold (NOT continuous curl) → our strip-mesh curl is strictly richer; still useful for timing/UX comparison + API ideas. Maintenance: low activity (stable, small). Deps: none (vanilla). Env fit: HIGH for reference (TS/JS). **Status: REFERENCE ONLY** (+ Exp C benchmark).
+
+**B7. Manim Community** — https://github.com/ManimCommunity/manim — **MIT**.
+Math diagram animation (Python; Cairo/ffmpeg). Why us: scientific-explanation scenes (diagrams/derivations) — complementary to our Remotion scene engine; NOT for book/deformation. Deps: Python 3.11+, Cairo, ffmpeg, LaTeX optional. Env fit: MEDIUM (CPU render fine; adds Python stack to production env → keep isolated). Maintenance: active. **Status: DEFER** (candidate for diagram-show pipeline; needs own bake/test run before adoption).
+
+**B8. Motion Canvas** — https://github.com/motion-canvas/motion-canvas — **MIT**.
+TypeScript canvas animation + VO sync. Previously evaluated (Session-002 landscape): core dormant (~2y), ecosystem forking (Revideo MIT w/ telemetry). Why us: would duplicate Remotion's role. **Status: REJECT** (redundant with locked stack; no unique capability for D1).
+
+## C. Specialist tools
+
+**C9. OpenToonz** — https://github.com/opentoonz/opentoonz — BSD-3 (core) BUT bundles third-party (GPL/LGPL parts incl. some TIFF/scan libs — audit needed per component).
+Traditional 2D animation (raster, bones, effects). Why us: optional raster-animation workflow (e.g. hand-drawn effects). Limits: GUI app; headless pipeline awkward; licence thicket. **Status: DEFER** (component-licence audit required before any use).
+
+**C10. Rive** — https://github.com/rive-app/rive — runtime **MIT**; **editor = proprietary SaaS with its own terms**.
+State-machine vector animation runtime. Why us: interactive/UI vector motion; .riv assets require the closed editor → asset pipeline lock-in. Our frame-pure deterministic pipeline dislikes authoring-format lock-in. **Status: REJECT** (runtime OSS but content creation path is closed/proprietary — contradicts source-custody doctrine).
+
+## D. Public-domain visual resources
+
+**D11. Met Open Access** — https://www.metmuseum.org/hubs/open-access — **CC0** (per-object verified via API `isPublicDomain`).
+Why us: historical objects (books, instruments, engravings) as reference/artwork for documentary scenes. API free, no key for search. Limits: image rights = CC0 only for flagged objects; must record object ID + rights field per asset (custody rule). Env fit: HIGH (stills). **Status: ADOPT** (asset source; every asset recorded in EXTERNAL-INPUTS + per-item rights).
+
+**D12. Smithsonian Open Access** — https://www.si.edu/openaccess — **CC0** (2D/3D via Smithsonian Open Access API; per-item rights check mandatory).
+Why us: natural-history/scientific specimens, historical photos. 3D models (glTF) available = future Asset Foundry input. **Status: ADOPT** (same per-item custody rule).
+
+## Open-ended discovery (live list — quality over quantity)
+| # | Source | What | Why us | Licence | Maintenance | Deps | Env fit | Limits | Inspection | Decision |
+|---|--------|------|--------|---------|-------------|------|---------|--------|------------|----------|
+| X1 | github.com/benhonda/openpageflip | Maintained successor to StPageFlip/react-pageflip; DOM page-fold with FlipCalculation geometry + pixel-parity tests vs StPageFlip | Fold-geometry benchmark + API ideas for D1 page timing | MIT | active (v0.7.0, release 2026-09-23; pre-1.0) | none (vanilla TS) | HIGH (TS/JS) | DOM renderer only — canvas/WebGL explicitly out of 1.0 scope; cannot do continuous curl | source/issue-SPEC inspected | BENCHMARK |
+| X2 | github.com/oguzhanT/turngl | WebGL (Three.js) PDF flipbook; subdivided plane + cylindrical vertex curl (LEAD factor, 32 segments) | Cross-checks D1's cylindrical-strip curl parameterisation | MIT | recent (2026) | three + PDF.js (CDN) | MEDIUM (WebGL headless = swiftshader) | PDF pipeline coupled; vertex-shader curl on GPU = non-portable determinism | README+API inspected | REFERENCE |
+| X3 | github.com/xissburg/XBPageCurl | iOS OpenGL ES vertex-shader cylinder curl (position/axis/radius params) | THE canonical cylinder-curl model (iBooks-class) | MIT | dormant (Obj-C, last ~2021) | OpenGL ES 2 | LOW (iOS) | platform-bound; dormant | README+design inspected | REFERENCE |
+| X4 | github.com/hdn-james/react-flipbook | Three.js/WebGL flipbook component (v1.1.12, 2025-12) | WebGL page-flip comparison point | MIT | maintained | three, WebGL | MEDIUM | WebGL determinism concern as X2 | package metadata + release inspected | REFERENCE |
+| X5 | github.com/tuunanet/tuxbooks issue #292 | Engineering research: optimal 3D page-curl algorithm for book mode | Validates D1 approach: parametric cylindrical curl > mass-spring for reader transitions; stable bounded params; clamp radius | (issue text; repo Apache-2.0 per repo) | 2026-10 | n/a (method) | HIGH | guidance, not code | full issue text inspected | METHOD REFERENCE (adopted principles) |
+| X6 | github.com/sivakanagapriyanv2145/3D-BOOK-READ | Three.js subdivided-mesh page curl w/ canvas textures | — | NONE VISIBLE (public repo ≠ licensed; default all-rights-reserved) | student project | three | — | unlicensed = legally unusable | README inspected | REJECT (licence law) |
+
+_Entries above were discovered during D1 research (2026-12-14) and connect directly to page-turn/deformation requirements. Do not inflate the list._

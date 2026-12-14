@@ -43,15 +43,52 @@ def main():
         print(f"[{'PASS' if ok else 'FAIL'}] WAV passthrough: mix sha256 {sha256(mix)[:16]}…")
         fails += not ok
     if base and final:
-        b, f = pcm_md5(base), pcm_md5(final)
-        ok = b == f
-        print(f"[{'PASS' if ok else 'FAIL'}] stream-copy law: base {b[:16]}… vs final {f[:16]}…")
-        fails += not ok
+        # stream-copy law applies only when base actually carries audio
+        import imageio_ffmpeg, subprocess as sp, re
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        raw = sp.run([ff, '-i', str(base)], capture_output=True, text=True).stderr
+        base_has_real_audio = False
+        if 'Audio:' in raw:
+            # treat a near-silent track (Remotion embeds one) as no audio
+            wv = '/tmp/_av_base.wav'
+            sp.run([ff, '-y', '-i', str(base), '-map', '0:a', '-ar', '24000', '-ac', '1', wv], capture_output=True)
+            try:
+                import wave as _w, numpy as _np
+                with _w.open(wv) as w:
+                    arr = _np.frombuffer(w.readframes(w.getnframes()), _np.int16).astype(float)
+                base_has_real_audio = float(abs(arr).max()) > 100
+            except Exception:
+                base_has_real_audio = True
+        if base_has_real_audio:
+            b, f = pcm_md5(base), pcm_md5(final)
+            ok = b == f
+            print(f"[{'PASS' if ok else 'FAIL'}] stream-copy law: base {b[:16]}… vs final {f[:16]}…")
+            fails += not ok
+        else:
+            print('[INFO] stream-copy law: base is silent (single encode at mux) — not applicable')
     if base or final:
         src = pcm_md5(vo)
         tgt = pcm_md5(final or base)
         ok = src == tgt
         print(f"[{'PASS' if ok else 'INFO'}] source fidelity: vo-pcm {src[:16]}… vs mp4-pcm {tgt[:16]}…")
+        # fidelity through the single AAC encode: decoded RMS/peak close to source
+        import imageio_ffmpeg, subprocess as sp, wave, struct
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        wav = '/tmp/_av_decode.wav'
+        sp.run([ff, '-y', '-i', str(final or base), '-map', '0:a', '-ar', '24000', '-ac', '1', wav], capture_output=True)
+        try:
+            with wave.open(wav) as w:
+                import numpy as np
+                a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
+            dur_m, rms_m, pk_m = len(a) / 24000, float(np.sqrt((a ** 2).mean())), float(abs(a).max())
+            dur_s, rms_s, pk_s = stats(vo)
+            okd = abs(dur_m - dur_s) < 0.15
+            okr = abs(rms_m - rms_s) / max(rms_s, 1) < 0.15 and pk_m > 0.8 * pk_s
+            print(f"[{'PASS' if okd else 'FAIL'}] duration preserved: {dur_m:.2f}s vs {dur_s:.2f}s")
+            print(f"[{'PASS' if okr else 'FAIL'}] fidelity through single encode: RMS {rms_m:.0f}/{rms_s:.0f} PEAK {pk_m:.0f}/{pk_s:.0f}")
+            fails += not (okd and okr)
+        except Exception as e:
+            print(f'[FAIL] fidelity check error: {e}'); fails += 1
     sys.exit(1 if fails else 0)
 
 if __name__ == '__main__':

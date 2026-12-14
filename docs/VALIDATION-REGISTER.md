@@ -144,3 +144,26 @@ Reports: `docs/reports/SESSION-002-CLAUDE-1-ARCHITECTURE-REVIEW.md` (21 findings
 **Motion review A2 (sprite parallax inverted)** = fixed (frame-referenced AbsoluteFill wrapper); proof = motion-laws 9/9 + rule cited in ADR-0017.6. **T3 spec repairs** (beats 2/13 camera, ghost keys) = the review's computed defects; T3 spec is legacy-in-service and now validates CLEAN (0 errors) under the honest grammar.
 
 D1 remains **NOT STARTED** until this gate is formally accepted.
+
+## K. D1 ANTIQUE BOOK — ACCEPTANCE EVIDENCE (2026-12-14)
+
+**Deliverable:** `production/kits/antique-book-kit/` (isolated module; Motion Kernel TS + Remotion + canvas-2D compositor). Assembled output: d1-assembled.mp4 (48,429,624 B, 450f@30, 1080×1920).
+
+| # | Requirement | Evidence | Verdict |
+|---|-------------|----------|---------|
+| 1 | Actual page deformation/turning | strip-mesh curl (P4): curl spread 1.507 rad mid-turn, angles monotonic (kernel.test 9/9); flat rotation/crossfade structurally impossible (geometry module only path) | **PASS [Measured]** |
+| 2 | Hinge/pivot correctness | P3: bend 0 + turn 0/1 = rigid rotation about spine within 1e-9 (tests) | **PASS [Measured]** |
+| 3 | Continuous camera | cameraAt keys: max per-frame Δpos 0.0119 (test); up-vector roll interpolated (fix applied) | **PASS [Measured]** |
+| 4 | Perspective consistency | single project() for vertices+shadows (P1); near-plane-clipped mapping; horizon sanity test | **PASS [Code+Measured]** |
+| 5 | Natural shadows/occlusion | silhouette shadow polygons on same geometry (P5), painter's order by meanDepth; shadow-comb artifact fixed | **PASS [Visual+Code]** |
+| 6 | No clipping/plate-edge leaks | ring-std test across 7 sampled pre-flatten frames: 0 leaks; end-frame border = illustration bg (Δ1.5) | **PASS [Measured]** |
+| 7 | Continuous transition into illustration | end-state frame 449 vs plate asset MAD **4.2** ≤ 28 (upright — end-camera up (0,0,-1) fix) | **PASS [Measured]** |
+| 8 | Deterministic rendering | double render frames 100-139: sha256 identical (file + extracted frame) | **PASS [Measured]** |
+| 9 | Frame-zero thumbnail | frame 0 hero ink px 334,928 in book region (book closed, leather cover) | **PASS [Measured]** |
+| 10 | Stable memory | peak RSS 500/502/507 MB across 3 full-segment renders (< 1.9 GB) | **PASS [Measured]** |
+
+**MK-5b (integration path) — assembled output PASSED its tests (integration = operational):** sidecar validated (2 seg, 450f, hashes/ranges/formats) · concat stream-copy + silent-track normalization · VO passthrough byte-identical + sidecar voSha256 match · duration 53.90s preserved · fidelity RMS 2579/2581, PEAK 25389/25387 through single AAC encode · **tamper negative test: HASH MISMATCH loud reject (exit 1)**. Tools: `tools/emit-sidecar.mjs`, `production/engine/assemble.py`, `production/engine/audio-verify.py` (base-silence semantics fixed).
+
+**Experiments status (honest labelling):** A (custom Remotion page deformation) = IMPLEMENTED + MEASURED (above) = **adopted path**. B (PixiJS mesh) = source-inspected (MeshPlane-class vertex curl; WebGL determinism = non-portable across GPUs vs our pure-math output; adds GPU dependency to CPU pipeline) — **numeric bench DEFERRED** (Stage 2, isolated). C (StPageFlip) = source-inspected via successor (X1 pixel-parity tests): rigid 2-triangle fold, DOM-only, cannot satisfy "page must deform" — **REFERENCE/UX benchmark only**. GSAP = orchestration candidate, proprietary licence verified — REFERENCE ONLY. Rapier = DEFERRED per order (D1 needs no mechanics).
+
+D1 fixes recorded (all in kit git history): draw-order depth fudges removed; plate geometry now sliced from ONE deformation law (pointAtU); shadow silhouette (no comb); near-plane-clipped texture mapping (table renders at all camera positions); yBase stack offsets fade with flatten (exact end-state fill); end-camera up (0,0,-1) (illustration upright); plate asset margin-cropped + 9:16 padded.

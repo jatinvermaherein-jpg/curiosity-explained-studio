@@ -42,3 +42,12 @@ Then D1 build. MK-6..MK-9 (audio passthrough, gate profiles, gen-spec --out + st
 - T3 spec repaired per review-computed defects (beats 2/13 camera; arrange law defined = one arrival cluster).
 - Tools: production/kits/airplane-remotion-kit/tools/{spec-tool.mjs, spec-negative-test.mjs, motion-laws.test.mjs}; production/engine/audio-verify.py.
 - NEXT: formal gate acceptance → D1 Antique Book (six ADR-0016 primitives ONLY).
+
+---
+## D1 MILESTONE 1 EXECUTED (2026-12-14) — ACCEPTANCE 7/7 + MK-5b PASS (VALIDATION-REGISTER §K)
+- Six ADR-0016 primitives implemented in `production/kits/antique-book-kit/src/kernel/motion-kernel.ts` (project P1, pageGrid/pointAtU bend P2, hinge P3, strip-mesh curl P4, shadow/shade P5; camera = target fn). Kernel tests 9/9.
+- D1 demo rendered: 450f@30, 1080×1920; segments seg-0-225 + seg-225-450; **assembled d1-assembled.mp4 (48.4 MB) via MK-5b chain** (emit-sidecar → assemble.py → audio-verify; VO byte-passthrough; tamper test loud-rejects).
+- End-state pixel-match MAD 4.2 vs plate asset; determinism sha256-identical; peak RSS ≤507 MB.
+- Experiments: A adopted (implemented+measured); B (PixiJS) numeric bench DEFERRED (source-inspected: WebGL determinism non-portable); C (StPageFlip) REFERENCE (rigid fold cannot deform); GSAP REFERENCE (proprietary no-charge licence VERIFIED 2026-04-30 terms); Rapier DEFERRED per order. Discovery adds X1-X6 in EXTERNAL-RESOURCE-REGISTER (openpageflip, turngl, XBPageCurl, react-flipbook, tuxbooks method, 3D-BOOK-READ rejected-unlicensed).
+- Deploy key: ~/.ssh/deploy_ed25519.pub staged for GitHub repo jatinvermaherein-jpg/curiosity-explained-studio (write access) — pending user paste; private key never leaves sandbox.
+- NEXT: Stage 2 candidates (PixiJS numeric bench, chapter 2 scene, sidecar emitter automation in Remotion render script), plus continued discovery.

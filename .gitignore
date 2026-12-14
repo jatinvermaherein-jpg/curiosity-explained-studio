@@ -1,0 +1,41 @@
+# Curiosity Explained Studio — never commit these
+# Credentials & secret configuration (see docs/EXTERNAL-SERVICES.md)
+.bridge-secret
+.bridge-endpoint
+.acct-protocol.md
+google_drive/
+.railway/
+.netrc
+.git-credentials
+*.pem
+*.key
+.env
+.env.*
+
+# Dependencies & builds (restored via registry/dependency profiles)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.cache/
+.pydeps/
+dist/
+out/
+build/
+
+# Large production artifacts live on Google Drive (see manifests), not in Git
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.zip
+*.psd
+renders/
+media/
+
+# Scratch
+tmp/
+/tmp/
+*.log
+.DS_Store

@@ -1,0 +1,45 @@
+# MASTER ROADMAP — Curiosity Explained Studio
+**Status authority:** this file + `CURRENT_STATE.md`. Update after every milestone. Owners: **Arena** = Studio Builder/Lead · **M1** = Animation & Motion Specialist · **M2** = Independent Specialist Reviewer · **User** = Owner/approvals.
+Provenance: statuses are [Verified] only when a gate's evidence exists; otherwise [Proposed]/[Untested].
+
+## Stage table (locked per kickoff §11)
+| Stage | Objective | Owner | Depends on | Deliverables | Acceptance gate | Status |
+|---|---|---|---|---|---|---|
+| **0** | Architecture freeze, source preservation, migration inventory | Arena | — | This roadmap, DECISIONS.md ADR-0001…, `docs/MIGRATION-INVENTORY.md`, preserved reports/proposal in `docs/reports/` | User-approved kickoff recorded; inventory complete; nothing lost | ✅ CLOSED 2026-12-14 |
+| **1** | Private studio repository + operating foundation | Arena | 0 | This monorepo: charter, governance, memory architecture, registries, Environment Doctor, tests, lab location | `tests/smoke_test.py` green; env doctor produces a report; git history exists | 🔄 IN PROGRESS |
+| **2** | Structured memory, agents, onboarding foundation | Arena | 1 | ONBOARDING.md v1, AGENT-INSTRUCTIONS, handoff procedure exercised once | A new session can resume from repo state alone (desk-check) | ⬜ |
+| **3** | Existing production ecosystem migration | Arena | 1,2 | Owned engine code migrated + validated (reelforge, build_check, gen-spec, kits), doctrine copied, migration validation report | Migrated code passes its own gates vs legacy originals; originals preserved | ⬜ |
+| **4** | Animation Lab integration + engine assessment | Arena + M1 + M2 | 1–3 | Lab operating docs, engine registry assessed at source, provisioning audits (anidoodle npm, skia-python) | Each engine classified Verified/Untested/Unavailable with evidence; audits clean | ⬜ |
+| **5** | **D1 book + D2 mechanical demos** | Arena (build) · M1 (motion review) · M2 (independent review) | 4 | D1+D2 complete demo packages (code, assets, spec, render cmd, video, measurements, evaluation, reusable components, limitations) | Genuine-animation criteria (no slideshow); measured render time/RAM; components registered | ⬜ |
+| **6** | D3 phenomena + D4 environment + D5 transformation | same as 5 | 5 | D3+D4+D5 demo packages | same as 5 | ⬜ |
+| **7** | Unified animation + production engine | Arena + M1 | 5,6 | Motion Kernel release v1 (only primitives proven by demos), spec v3 + class tags + budget governor, distribution validator, QA extensions (behaviour/interaction/continuity/occlusion) | One full Short-spec assembles from approved components; all gates green | ⬜ |
+| **8** | First complete new-system animated Short | Arena + User | 7 | Full Short at target distribution (50–55/25–35/≤10), checkpoint procedure used | User-approved publishable video | ⬜ |
+| **9** | **Conditional** Railway Compute Manager | Arena | 8 + measured evidence | Only if profiling proves need: manager + workers per `infrastructure/compute-manager/STRUCTURE.md` | One scene rendered end-to-end on a worker; cost report; secrets law §8.0 respected | ⬜ conditional |
+| **10** | Long-form documentary production | Arena + User | 7,8 | WW1 (or chosen) long-form in the new system | User-approved long-form | ⬜ |
+| **11** | Fresh-agent restoration + new-video acceptance test | User + fresh agent (Arena observes) | 8–10 | ONBOARDING executed by a genuinely fresh agent: (a) environment restoration test (b) NEW video production test | Both tests pass with minimal repeated assistance | ⬜ |
+| **12** | Studio release + role transition | User | 11 | Release tag, role transition executed: fresh agent = Production Operator; Arena = Animation Lab Lead | User approval of transition | ⬜ |
+| **13** | Permanent Animation Lab evolution | Lab Lead | 12 | Ongoing: research, kernel improvements, benchmarks, efficiency, feedback loop from real videos | Continuous; per-release gates | ⬜ |
+
+## Phase rules (kickoff §6, §9)
+- Studio OS, Production infrastructure and Animation Lab develop **together** — no months of infrastructure without validating actual animation.
+- Existing production pipeline stays functional throughout.
+- Video uploading is PAUSED during development; checkpoint videos are user-initiated only and follow the 11-step procedure in `PROJECT-GOVERNANCE.md`.
+- Remote compute enters on **measured** performance evidence only (Stage 9 conditional).
+- Stable production / development / experimental environments stay separate.
+
+## Near-term task breakdown (Stage 1–2, current sprint)
+| Task | Owner | Deliverable | Gate |
+|---|---|---|---|
+| A. Canonical source-of-truth plan | Arena | docs/SOURCE-OF-TRUTH.md + ADRs + migration inventory | done at kickoff milestone |
+| B. Repository foundation | Arena | charter, departments, workflows, memory architecture, schemas | smoke test green |
+| C. Ecosystem protection | Arena | migrated engine code + doctrine + reports; originals preserved | migration inventory updated |
+| D. Operating infrastructure | Arena | env doctor, capability manifest, dependency profiles, registries, tests | doctor runs clean; tests green |
+| E. Animation Lab integration | Arena | lab location, engine/skill registration, D1–D5 specs | lab state doc current |
+| F. GitHub private remote | **User** | remote created + deploy key/token authorized | clone test from fresh path |
+| G. Provisioning audits (anidoodle engine npm deps; skia-python install) | Arena (audit first) | audited install + smoke render | recorded in ANIMATION-LAB-STATE |
+
+## Role transition (kickoff §10 — permanent roadmap item)
+After Stage 11–12 pass and the user approves: a fresh **Production Operator** agent produces videos with approved stable capabilities; Arena formally becomes **Animation Lab Lead** (research, Motion Kernel, components, benchmarks, efficiency, feedback). Not automatic — gated on the acceptance tests.
+
+## Future slots (named, unscheduled)
+Mary Celeste long-form (reelpack `18Ro1Amc7Jk7axug3MINXF2RYiFPY1use`, READY-FOR-VO) · typo-painting Short · additional pillar concepts from `docs/doctrine` idea engines.

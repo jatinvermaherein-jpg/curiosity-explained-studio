@@ -1,0 +1,1409 @@
+{
+ "meta": {
+  "title": "Aeroplane ka Round Window \u2014 REMOTION MOTION SPEC v1",
+  "reel": "Reel 05 rebuild (motion-layer kit demo)",
+  "fps": 30,
+  "size": [
+   1080,
+   1920
+  ],
+  "duration_s": 71.09,
+  "duration_frames": 2133,
+  "style": "STYLE 2.0 + RULE #0 + REEL-08 2.5D COMBINED-SCENE LAW",
+  "palette": {
+   "PAPER": "#F5EAD4",
+   "INK": "#302B26",
+   "RED": "#AD4032",
+   "SAGE": "#566C5B"
+  },
+  "laws": {
+   "scene": "ONE combined 2.5D/3D scene per beat: elements PARKED at composed positions; camera carries the motion; at most ONE arrange-settle per beat; zero decorative roaming; zero continuous sway (except story-caused loops).",
+   "curves": "entries = power4.out <=0.4s settle \u00b7 camera = power2.inOut or power4.inOut \u00b7 caused travel = linear \u00b7 bounce/elastic BANNED",
+   "depths": "plate 0.85-0.9 \u00b7 mid props 1.0 \u00b7 FG props 1.25 \u00b7 macro FG 1.6 (focal-layer parallax; settled arrange sets share one depth)",
+   "vector_ledger": "current = LEFT; beat 16 entrance = inverse bookend of beat 1; stillness 0.3-0.75s before every climax (beats 5, 8, 12, 16)",
+   "text": "title pair = poster+editorial, draw-in 8px power4.out <=0.4s \u00b7 captions <=85 chars <=2 lines, word-synced to line start \u00b7 formula = FULL-TEXT lockup with deliberate stillness \u00b7 no UI pills/scrim/badges",
+   "micro_motion": "story-caused only (crack growth, cabin breathing, balloon burst, break-up, light sweep). Frame-1 of beat 0 = final composition (thumbnail law).",
+   "audio": "user VO untouched (stream copy). foley = [{t:28.5,g:0.8},{t:46.2,g:0.9},{t:52.9,g:0.6},{t:65.29,g:1.0}]; bell ding on sub click 65.29."
+  }
+ },
+ "beats": [
+  {
+   "i": 0,
+   "id": "A01-split",
+   "t": [
+    0.008,
+    3.348
+   ],
+   "transition_in": null,
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.06
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-01-split-hook",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "square-crack",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "round-window",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Round window.",
+     "kyun?"
+    ],
+    "title_draw": [
+     0.15,
+     0.55
+    ],
+    "caption": "Aeroplane ka window round kyun hota hai?"
+   },
+   "micro": "crack line flickers 2 frames on word 'kyun' (question landing)",
+   "transition_out": {
+    "type": "zoom_through",
+    "dur": 0.5,
+    "ease": "power4.inOut",
+    "note": "dive INTO the round window"
+   }
+  },
+  {
+   "i": 1,
+   "id": "A02-round",
+   "t": [
+    3.348,
+    8.047
+   ],
+   "transition_in": {
+    "type": "zoom_through",
+    "dur": 0.5
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.04,
+     1.12
+    ],
+    "ease": "power1.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A02",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "round-window-hero",
+     "depth": 1.1,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Zinda rehne",
+     "ke liye."
+    ],
+    "tricolon_word_sync": true,
+    "caption": "Style ke liye nahi. Fashion ke liye nahi. Zinda rehne ke liye."
+   },
+   "micro": "none \u2014 deadpan stillness IS the joke",
+   "transition_out": {
+    "type": "push",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 2,
+   "id": "A03-1954",
+   "t": [
+    8.047,
+    11.917
+   ],
+   "transition_in": {
+    "type": "push",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "truck_left",
+    "x_pct": 2,
+    "scale": [
+     1.0,
+     1.03
+    ],
+    "ease": "power1.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A03-vintage",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "comet-silhouette",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.3
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "1954.",
+     "Jet age shuru."
+    ],
+    "stamp": {
+     "text": "1954.",
+     "slam_at_word": true,
+     "dur": 0.22,
+     "scale": [
+      1.06,
+      1.0
+     ]
+    },
+    "caption": "1954. Jet age shuru hi hua tha."
+   },
+   "micro": "none",
+   "transition_out": {
+    "type": "push",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 3,
+   "id": "A04-breakup",
+   "t": [
+    11.917,
+    16.858
+   ],
+   "transition_in": {
+    "type": "push",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "hold_then_push",
+    "hold_s": 0.4,
+    "scale": [
+     1.0,
+     1.08
+    ],
+    "ease": "power4.inOut",
+    "push_at_word": "toot gaye"
+   },
+   "layers": [
+    {
+     "asset": "plate-A04",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "comet-break-L",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "comet-break-R",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "debris-chip-1",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fall",
+      "t": [
+       13.9,
+       14.4
+      ],
+      "ease": "linear"
+     }
+    },
+    {
+     "asset": "debris-chip-2",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fall",
+      "t": [
+       14.05,
+       14.55
+      ],
+      "ease": "linear"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Comets.",
+     "Hawa me toot gaye."
+    ],
+    "chip": "illustration",
+    "caption": "Do planes \u2014 Comets \u2014 hawa me hi toot gaye."
+   },
+   "micro": "break halves separate 3% + debris falls on 'toot gaye' (ONE caused action)",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.4,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 4,
+   "id": "A05-calm",
+   "t": [
+    16.858,
+    19.738
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.4
+   },
+   "camera": {
+    "move": "static",
+    "scale": [
+     1.0,
+     1.0
+    ]
+   },
+   "layers": [
+    {
+     "asset": "plate-A05-sky",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "cloud-1",
+     "depth": 1.0,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "cloud-2",
+     "depth": 1.0,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Koi toofan",
+     "nahi."
+    ],
+    "punch_in_word": "nahi",
+    "punch_scale": 1.02,
+    "caption": "Koi toofan nahi."
+   },
+   "micro": "clouds drift RIGHT 1.5% linear (wind = caused)",
+   "transition_out": {
+    "type": "zoom_through",
+    "dur": 0.5,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 5,
+   "id": "A06-square",
+   "t": [
+    19.738,
+    21.788
+   ],
+   "transition_in": {
+    "type": "zoom_through",
+    "dur": 0.5
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.14
+    ],
+    "ease": "power4.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A06-square",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "corner-highlight-ink",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.35,
+       0.7
+      ],
+      "ease": "power4.out"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Wajah thi.",
+     "square windows."
+    ],
+    "caption": "Wajah thi \u2014 square windows."
+   },
+   "micro": "ink circle draws around the corner on 'square windows' (anidoodle staged)",
+   "stillness_before_out": 0.35,
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.4,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 6,
+   "id": "A07-stress",
+   "t": [
+    21.788,
+    24.628
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.4
+   },
+   "camera": {
+    "move": "static",
+    "scale": [
+     1.0,
+     1.02
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A07-diagram",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "stress-arrow-1",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.05,
+       0.35
+      ]
+     }
+    },
+    {
+     "asset": "stress-arrow-2",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.15,
+       0.45
+      ]
+     }
+    },
+    {
+     "asset": "stress-arrow-3",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.25,
+       0.55
+      ]
+     }
+    },
+    {
+     "asset": "stress-arrow-4",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.35,
+       0.65
+      ]
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Corners pe",
+     "stress."
+    ],
+    "caption": "Corners pe stress concentrate hota hai."
+   },
+   "micro": "arrow tips pulse 2px once on 'stress'",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.35,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 7,
+   "id": "A08-quill",
+   "t": [
+    24.628,
+    27.118
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.05
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A08-quill",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "quill-nib",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.3,
+       0.8
+      ],
+      "ease": "power2.inOut"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Ab formula",
+     "aata hai."
+    ],
+    "caption": "Ab formula aata hai."
+   },
+   "micro": "nib writes the underline path on 'formula'",
+   "transition_out": {
+    "type": "slide",
+    "dir": "left",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 8,
+   "id": "A09-formula",
+   "t": [
+    27.118,
+    30.738
+   ],
+   "transition_in": {
+    "type": "slide",
+    "dir": "left",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "still",
+    "scale": [
+     1.02,
+     1.0
+    ],
+    "ease": "power2.out"
+   },
+   "layers": [
+    {
+     "asset": "plate-A09-formula",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "formula-lockup",
+     "depth": 1.0,
+     "enter": {
+      "type": "staged_text",
+      "steps": [
+       [
+        "Stress =",
+        27.3
+       ],
+       [
+        "Force \u00f7 Area",
+        28.1
+       ]
+      ],
+      "dur": 0.35
+     }
+    }
+   ],
+   "text": {
+    "title": [],
+    "caption": "Stress equals \u2014 force divided by area.",
+    "clean_zone": true,
+    "deliberate_stillness": true
+   },
+   "micro": "foley pen-tap at 28.5; nothing else moves (formula stillness law)",
+   "transition_out": {
+    "type": "push",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 9,
+   "id": "A10-corner",
+   "t": [
+    30.738,
+    34.137
+   ],
+   "transition_in": {
+    "type": "push",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.18
+    ],
+    "ease": "power4.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A10-corner",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "area-box",
+     "depth": 1.25,
+     "enter": {
+      "type": "caused_shrink",
+      "t": [
+       0.4,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       0.94
+      ],
+      "ease": "linear"
+     }
+    },
+    {
+     "asset": "tag-chota-area",
+     "depth": 1.1,
+     "enter": {
+      "type": "parked",
+      "fade": 0.3,
+      "t": [
+       0.55,
+       0.85
+      ]
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Corner area",
+     "chhota."
+    ],
+    "tag": "chhota area, bada stress.",
+    "caption": "Corner ka area chhota \u2014 stress bahut zyada."
+   },
+   "micro": "area box contracts 6% (the word 'chhota' made physical)",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.4,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 10,
+   "id": "A11-cabin",
+   "t": [
+    34.137,
+    41.658
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.4
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.1
+    ],
+    "ease": "power1.inOut",
+    "dur_s": 7.0
+   },
+   "layers": [
+    {
+     "asset": "plate-A11-cabin",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "gauge-needle",
+     "depth": 1.25,
+     "enter": {
+      "type": "story_loop",
+      "rot_deg": [
+       -14,
+       14
+      ],
+      "period_s": 2.0,
+      "ease": "sine.inOut"
+     }
+    },
+    {
+     "asset": "breath-arrow-up",
+     "depth": 1.0,
+     "enter": {
+      "type": "story_loop",
+      "scale": [
+       1.0,
+       1.05
+      ],
+      "period_s": 2.0
+     }
+    },
+    {
+     "asset": "breath-arrow-down",
+     "depth": 1.0,
+     "enter": {
+      "type": "story_loop",
+      "scale": [
+       1.05,
+       1.0
+      ],
+      "period_s": 2.0
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Pressure",
+     "upar-neeche."
+    ],
+    "caption": "Cabin pressure upar-neeche \u2014 skin par har baar naya khinchav."
+   },
+   "micro": "gauge tick 2 frames at each needle extreme (cabin cycling = the cause)",
+   "transition_out": {
+    "type": "zoom_through",
+    "dur": 0.5,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 11,
+   "id": "A12-crack",
+   "t": [
+    41.658,
+    44.357
+   ],
+   "transition_in": {
+    "type": "zoom_through",
+    "dur": 0.5
+   },
+   "camera": {
+    "move": "hold_then_push",
+    "hold_s": 0.3,
+    "scale": [
+     1.0,
+     1.03
+    ],
+    "ease": "power4.in"
+   },
+   "layers": [
+    {
+     "asset": "plate-A12-metal",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "crack-line",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_grow",
+      "t": [
+       0.3,
+       1.1
+      ],
+      "ease": "linear"
+     }
+    },
+    {
+     "asset": "spark-chip-1",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fall",
+      "t": [
+       1.0,
+       1.4
+      ],
+      "ease": "linear"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Crack",
+     "nikla."
+    ],
+    "caption": "Ek corner pe crack nikla."
+   },
+   "micro": "crack path grows with the narration (the reel's ONE drift element \u2014 story-caused)",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.35,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 12,
+   "id": "A13-balloon",
+   "t": [
+    44.357,
+    48.207
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "static"
+   },
+   "layers": [
+    {
+     "asset": "plate-A13-balloon",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "balloon",
+     "depth": 1.25,
+     "enter": {
+      "type": "caused_inflate_burst",
+      "inflate_t": [
+       0.2,
+       0.8
+      ],
+      "inflate_scale": [
+       1.0,
+       1.08
+      ],
+      "burst_t": 0.8,
+      "burst_scale": 1.16,
+      "burst_fade": 0.12
+     }
+    },
+    {
+     "asset": "balloon-frag-1",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fly",
+      "t": [
+       0.8,
+       1.1
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "balloon-frag-2",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fly",
+      "t": [
+       0.82,
+       1.12
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "balloon-frag-3",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fly",
+      "t": [
+       0.84,
+       1.14
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "balloon-frag-4",
+     "depth": 1.6,
+     "enter": {
+      "type": "caused_fly",
+      "t": [
+       0.86,
+       1.16
+      ],
+      "ease": "power4.out"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Balloon ki tarah",
+     "phat gaya."
+    ],
+    "punch_in_word": "phat",
+    "punch_scale": 1.03,
+    "punch_frames": 1,
+    "caption": "Balloon ki tarah phat gaya."
+   },
+   "micro": "foley pop at 46.2 \u2014 ONE action: inflate \u2192 burst \u2192 fragments (stick-scene logic)",
+   "transition_out": {
+    "type": "push",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 13,
+   "id": "A14-invest",
+   "t": [
+    48.207,
+    52.588
+   ],
+   "transition_in": {
+    "type": "push",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "truck_left",
+    "x_pct": 4,
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A14-desk",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "compass",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.3
+     }
+    },
+    {
+     "asset": "red-thread",
+     "depth": 1.1,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.5,
+       1.0
+      ],
+      "ease": "power2.inOut"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Investigation",
+     "ne pakdi."
+    ],
+    "caption": "Investigation ne wajah pakdi \u2014 square corners."
+   },
+   "micro": "red thread draws between two pins on 'pakdi'; foley 52.9",
+   "transition_out": {
+    "type": "slide",
+    "dir": "left",
+    "dur": 0.35,
+    "ease": "power4.inOut"
+   }
+  },
+  {
+   "i": 14,
+   "id": "A15-rounding",
+   "t": [
+    52.588,
+    56.118
+   ],
+   "transition_in": {
+    "type": "slide",
+    "dir": "left",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "static",
+    "scale": [
+     1.0,
+     1.02
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A15",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "corner-sq-1",
+     "depth": 1.25,
+     "enter": {
+      "type": "arrange_out",
+      "t": [
+       0.35,
+       0.7
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "corner-sq-2",
+     "depth": 1.25,
+     "enter": {
+      "type": "arrange_out",
+      "t": [
+       0.42,
+       0.77
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "corner-sq-3",
+     "depth": 1.25,
+     "enter": {
+      "type": "arrange_out",
+      "t": [
+       0.49,
+       0.84
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "corner-sq-4",
+     "depth": 1.25,
+     "enter": {
+      "type": "arrange_out",
+      "t": [
+       0.56,
+       0.91
+      ],
+      "ease": "power4.out"
+     }
+    },
+    {
+     "asset": "round-frame",
+     "depth": 1.25,
+     "enter": {
+      "type": "arrange_in",
+      "t": [
+       0.5,
+       0.9
+      ],
+      "ease": "power4.out"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Corners hatao,",
+     "gol karo."
+    ],
+    "caption": "Solution simple tha \u2014 corners hatao, gol karo."
+   },
+   "micro": "THE ARRANGE (the reel's one pizza-slice): square corners slide out staggered, round frame settles \u2014 one scene, one action",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.35,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 15,
+   "id": "A16-flow",
+   "t": [
+    56.118,
+    59.628
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "push",
+    "scale": [
+     1.0,
+     1.03
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A16-flow",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "flow-arrow-1",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.1,
+       0.35
+      ]
+     }
+    },
+    {
+     "asset": "flow-arrow-2",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.16,
+       0.41
+      ]
+     }
+    },
+    {
+     "asset": "flow-arrow-3",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.22,
+       0.47
+      ]
+     }
+    },
+    {
+     "asset": "flow-arrow-4",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.28,
+       0.53
+      ]
+     }
+    },
+    {
+     "asset": "flow-arrow-5",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.34,
+       0.59
+      ]
+     }
+    },
+    {
+     "asset": "flow-arrow-6",
+     "depth": 1.25,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.4,
+       0.65
+      ]
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Curve me stress",
+     "failta hai."
+    ],
+    "caption": "Curve me stress failta hai \u2014 koi corner hi nahi."
+   },
+   "micro": "arrows radiate around the round edge (stagger 0.06s)",
+   "stillness_before_out": 0.4,
+   "transition_out": {
+    "type": "zoom_through",
+    "dur": 0.5,
+    "ease": "power4.inOut",
+    "note": "INVERSE bookend of beat 0-1 (release, not dive)"
+   }
+  },
+  {
+   "i": 16,
+   "id": "A17-oval",
+   "t": [
+    59.628,
+    64.538
+   ],
+   "transition_in": {
+    "type": "zoom_through",
+    "dur": 0.5,
+    "inverse_bookend": true
+   },
+   "camera": {
+    "move": "pull",
+    "scale": [
+     1.1,
+     1.0
+    ],
+    "ease": "power4.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-03-oval",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "sunset-sweep",
+     "depth": 1.25,
+     "enter": {
+      "type": "caused_light_sweep",
+      "t": [
+       0.5,
+       1.7
+      ],
+      "ease": "linear"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Us haadse ka",
+     "tohfa hai."
+    ],
+    "chip": "modern jet",
+    "caption": "Aaj ki har round window \u2014 us haadse ka tohfa hai."
+   },
+   "micro": "one warm light sweep crosses the frame (sunset = caused)",
+   "stillness_before_out": 0.5,
+   "transition_out": {
+    "type": "crossfade",
+    "dur": 0.4,
+    "ease": "power1.inOut"
+   }
+  },
+  {
+   "i": 17,
+   "id": "A18-cta",
+   "t": [
+    64.538,
+    67.628
+   ],
+   "transition_in": {
+    "type": "crossfade",
+    "dur": 0.4
+   },
+   "camera": {
+    "move": "static"
+   },
+   "layers": [
+    {
+     "asset": "plate-02-cabin",
+     "depth": 0.9,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     },
+     "note": "CTA reuse plate (doc pattern: reuse beats may re-crop)"
+    },
+    {
+     "asset": "sub-anim-overlay",
+     "depth": 1.0,
+     "enter": {
+      "type": "overlay_window",
+      "t": [
+       65.0,
+       66.9
+      ],
+      "pos": "extreme-bottom",
+      "note": "shared-kit sub-anim.mp4, IN-SCENE card treatment (blend rule)"
+     }
+    },
+    {
+     "asset": "bell",
+     "depth": 1.25,
+     "enter": {
+      "type": "parked",
+      "fade": 0.3
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Subscribe kar do."
+    ],
+    "caption": "Subscribe kar do \u2014 warna window seat kisi aur ko mil jayegi."
+   },
+   "micro": "bell shake 2\u00b0 0.2s + foley ding at 65.29 (the click)",
+   "transition_out": {
+    "type": "ink_bleed",
+    "dur": 0.35,
+    "ease": "power2.inOut"
+   }
+  },
+  {
+   "i": 18,
+   "id": "A19-aisle",
+   "t": [
+    67.628,
+    71.09
+   ],
+   "transition_in": {
+    "type": "ink_bleed",
+    "dur": 0.35
+   },
+   "camera": {
+    "move": "pull",
+    "scale": [
+     1.05,
+     1.0
+    ],
+    "ease": "power2.inOut"
+   },
+   "layers": [
+    {
+     "asset": "plate-A19-seat-pov",
+     "depth": 0.85,
+     "enter": {
+      "type": "parked",
+      "fade": 0.0
+     }
+    },
+    {
+     "asset": "tag-window-ya-aisle",
+     "depth": 1.1,
+     "enter": {
+      "type": "draw_on",
+      "t": [
+       0.35,
+       0.7
+      ],
+      "pos": [
+       270,
+       905
+      ]
+     }
+    },
+    {
+     "asset": "formula-lockup-tail",
+     "depth": 1.0,
+     "enter": {
+      "type": "staged_text",
+      "steps": [
+       [
+        "Stress =",
+        68.5
+       ],
+       [
+        "Force \u00f7 Area",
+        68.9
+       ]
+      ],
+      "dur": 0.4,
+      "note": "loop-close echo of beat 8"
+     }
+    }
+   ],
+   "text": {
+    "title": [
+     "Window ya aisle?"
+    ],
+    "tag": "comment me batao!",
+    "tail_formula": [
+     "Stress =",
+     "Force \u00f7 Area"
+    ],
+    "caption": "Window ya aisle? Comment me batao."
+   },
+   "micro": "final frame = composed POV settling (loop-close to beat 0's question); tail: 0 dead time",
+   "transition_out": null
+  }
+ ]
+}

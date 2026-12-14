@@ -15,3 +15,11 @@
 - **OPEN:** Claude-1 architecture review + Claude-2 skill audit (bridge 502 ×3; tasks recorded in register D9 + this file TASK D). Gate formally closes when both reviews are recorded or user waives.
 - **INCIDENT:** connector archive_file emptied wrinkly-fingers subdirs; restored from Drive zips; qc/* still sets lost (rebuildable). RULE: no connector archiving tools on local dirs. See register §E.
 - **NEXT:** reviews in → close gate → D1 Antique Book (minimal Motion Kernel).
+
+## SESSION-002 STATUS (2026-12-14, post user-ACCEPTANCE)
+- **Migration-validation milestone ACCEPTED by user.** Baseline FROZEN at tag `session-002-baseline` (commit 91f2759) — do not rewrite history before it.
+- Review assignments DELIVERED via bus as full text (lanes could not reach the workspace — that was their blocker): lane 1 `53c4c3ccafd4` + Drive materials `1WbQWVe25AUaZ_7whB7-toNb7qyAbbpba`; lane 2 `eed2b3020ed1`. **ACKs + reports pending** (delivery ≠ receipt — confirm on bus).
+- Discrepancies reconciled in VALIDATION-REGISTER §H (no tests rerun). OPEN residue: D6 work order, D2/D3 MANIFEST corrections pending user OK, reviews pending.
+- Security: bridge-secret incident + rotation runbook `docs/SECURITY-INCIDENT-2026-12-14.md`; new secret staged at `.bridge-secret.next`; FLIP = user (30s restart) — do not restart Railway until user schedules it.
+- NEXT: ACK poll → reviews in → reconcile findings → Session-002 CLOSE → Session-003 prep (D1 Antique Book, minimal Motion Kernel).
+- RELAY: claude reports WW1 v2 pack ready (ww1-pack.zip + WW1-V2-PRODUCTION-BIBLE.md, 73-beat plan) — user to place on Drive; script v2.5 (Belgium 4 Aug fix + Russia 30 Jul) = PROPOSAL awaiting user approval.

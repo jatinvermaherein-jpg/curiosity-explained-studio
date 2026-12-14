@@ -62,6 +62,23 @@ _Discrepancy + measurement register for the migration validation gate. Rule: dis
 
 **Rules derived (binding):** (1) never invoke connector archiving tools on local directories; (2) never-delete set must live on Drive zips as the recovery layer (this saved everything); (3) before any future deletion-risk operation on originals, snapshot hashes first.
 
+## H. Discrepancy reconciliation (2026-12-14, post-acceptance — no successful tests rerun)
+
+| # | Disposition | Action taken / owner |
+|---|-------------|----------------------|
+| D1 | **RECONCILED (documented decision)** | Shipped build-spec.json = canonical production record; regen drift = post-ship generator edits. Proposed ADR-0014 (specs carry generator version + input hash) → Claude-1 review lane to comment. No files changed. |
+| D2 | **RECONCILED (explained) / correction pending user OK** | Manifest MD5 matches no current artifact; chain of custody = byte-identical audio across archives + recon (`e0cf63e6…`). Correcting the original MANIFEST touches the original production → user decision queued. |
+| D3 | **RECONCILED (explained) / correction pending user OK** | Deliverable size drift = file replaced on Drive post-manifest. Same user-decision queue as D2. |
+| D4 | **RESOLVED** | Missing kit companions copied from legacy kit (commit 5981a87); spec-tool + Remotion still then ran clean. Registry inventory corrected. |
+| D5 | **RESOLVED** | Documented: ONBOARDING §7b + registry dependency profiles (`PYTHONPATH=/home/user/.pydeps`, `PATH=/home/user/bin:$PATH`). |
+| D6 | **OPEN — work order (engine lane)** | caption_metrics.py import crash (regex AttributeError). Legacy pipeline must not be modified to force a pass; candidate studio-engine fix copy post-review. Not blocking any gate. |
+| D7 | **PARTIAL — mitigated** | Interim rule enforced (temp copies with redirected paths only — rule in ONBOARDING §7b + FAILURE-ARCHIVE). Proposed ADR-0015 (path parameters) → Claude-1 review lane to comment. |
+| D8 | **RESOLVED** | spec-tool usage contract documented (kit-root context; generates assets-manifest.json + frame-ranges.json). |
+| D9 | **RESOLVED** | Root cause = my payload schema (missing `from`/`to`), verified against server logs; infra healthy. Corrected posts delivered (200 OK). Lesson logged in FAILURE-ARCHIVE. |
+| §E incident | **REMEDIATION STAGED** | Artifacts restored + verified; qc/* still sets = bounded loss (rebuildable). Connector-archive-on-local-dirs ban in force. |
+
+**Security remediation (parallel track, user order item 5):** bridge-secret exposure incident + rotation runbook = `docs/SECURITY-INCIDENT-2026-12-14.md`. New secret staged file-held; flip requires a ~30 s service restart → user-executed, scheduled outside sessions.
+
 ## F. Gate status
 
 | Gate | Status |

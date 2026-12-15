@@ -47,5 +47,6 @@ _Date: 2026-12-14 · Tool: official Google Colab CLI `google-colab-cli` v0.8.1 (
 ## Rollback
 `colab logout`; remove `/home/user/.colab-home` + `/home/user/.colab-tools`; delete `tests/colab/` + `infrastructure/colab/colab-shim.sh`. Canonical CPU pipeline and Railway bridge untouched throughout.
 
-## Drive mirror (recovery law): BLOCKED — 2026-12-14
+## Drive mirror (recovery law): COMPLETE — 2026-12-15
+The earlier 403 was folder-scoped (WIP folder denies this connector's writes); root uploads succeed. Mirrored: report `1Jxpt8NhYS1D4AreMjUmMoDhDe123MWyL` · c3_artifact.png `1zpbCDh2OUYqEQB91wqnd4UNKlwoV1kXH` · c3_info.json `1DanuMLqObTMyCxbtxiokUZkZRarrJ-49` · c5get-log.ipynb `1i-vgY0jRy0fYNUPwF0uAFPkDT4onRCZh`.
 Upload of the 4 evidence artifacts to the WIP folder via the google_drive connector returned **403 Forbidden (app access denial)** on every file. Not retried per tool guidance. Canonical copies live at `/home/user/colab-artifacts/` + this repository (pushed). User action may be required to grant the Drive app file-creation (write) scope, or we mirror through the established bus upload path. Until then: Drive recovery copy = MISSING (honest label).

@@ -20,6 +20,9 @@ Provenance: statuses are [Verified] only when a gate's evidence exists; otherwis
 | **12** | Studio release + role transition | User | 11 | Release tag, role transition executed: fresh agent = Production Operator; Arena = Animation Lab Lead | User approval of transition | ⬜ |
 | **13** | Permanent Animation Lab evolution | Lab Lead | 12 | Ongoing: research, kernel improvements, benchmarks, efficiency, feedback loop from real videos | Continuous; per-release gates | ⬜ |
 
+## Direction update (2026-12-14, user order — see ADR-0018/0019)
+**Production concentrates on genuine 2D + 2.5D animation; full 3D is out of scope.** Initial runtime-share target 50% 2.5D / 50% 2D (by final video runtime; directional, never scene-degrading). Evaluate 80/20 after D1+D2. Parallel track: **HF migration preparation** (plan + portable scaffold + benchmark plan complete; switch only on evidence + written authorization). Stage 5's D2 = the 2.5D mechanical-system demo.
+
 ## Phase rules (kickoff §6, §9)
 - Studio OS, Production infrastructure and Animation Lab develop **together** — no months of infrastructure without validating actual animation.
 - Existing production pipeline stays functional throughout.

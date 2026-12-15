@@ -1,10 +1,10 @@
 # CURRENT STATE
 
 > **Where we are:** Session-002 CLOSED (accepted 2026-12-14). Session-003 OPEN — engineering pre-work MK-1..MK-6 PASS (register §J); **D1 Antique Book Milestone 1 COMPLETE + visual passes 2–3 USER-ACCEPTED** (register §K/K.1/K.2) — assembled demo live. Git pushed to GitHub (`0dcb054`).
-**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (D1 visual feedback rounds closed — user accepted).
+**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (state audit + HF migration preparation complete; direction ADR-0018).
 
 ## Phase
-**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). Next: Stage-2 candidates (PixiJS numeric bench, chapter-2 scene with captions/VO, sidecar automation), then D2+ demos.
+**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). **Direction (ADR-0018): genuine 2D + 2.5D only, 50/50 runtime-share target.** Next: **D2 mechanical-system demo (2.5D)** → HF migration decision + benchmark Tests A–D (`docs/HUGGINGFACE-MIGRATION-PLAN.md`) → chapter-2 captions/VO, MK-7..9, PixiJS bench.
 
 ## What exists and works right now
 | Item | Status | Evidence |
@@ -25,6 +25,7 @@
 - MK-7..MK-9 (gate profiles, gen-spec --out+stamps, determinism harness) — scheduled, not started.
 - Security: bridge-secret **rotation PENDING owner decision** (runbook ready; never claim rotated/remediated).
 - D6 caption_metrics.py legacy defect (work order, non-blocking).
+- HF migration: awaiting user option decision (PRO $9/mo vs free-only ZeroGPU vs hold) — scaffold + plans ready; Tests A–D not yet run.
 
 ## Pending authorizations / user actions
 1. Bridge-secret rotation scheduling (owner decision; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).

@@ -57,3 +57,13 @@ Why us: natural-history/scientific specimens, historical photos. 3D models (glTF
 | X6 | github.com/sivakanagapriyanv2145/3D-BOOK-READ | Three.js subdivided-mesh page curl w/ canvas textures | — | NONE VISIBLE (public repo ≠ licensed; default all-rights-reserved) | student project | three | — | unlicensed = legally unusable | README inspected | REJECT (licence law) |
 
 _Entries above were discovered during D1 research (2026-12-14) and connect directly to page-turn/deformation requirements. Do not inflate the list._
+
+## H. Compute & hosting platforms (migration survey, 2026-12-14)
+
+**H1. Hugging Face Spaces** — https://huggingface.co/docs/hub/en/spaces-overview — _verified 2026-12 (docs + trackers)._ Docker/Gradio compute hosting. CPU Basic = 2 vCPU / 16 GB RAM / 50 GB **ephemeral** disk; 48 h idle sleep with auto-wake; per-minute billing on paid hardware only; persistent-storage setting deprecated → **Storage Buckets** (S3-like volumes; 100 GB free / 1 TB PRO). **CRITICAL: creating Gradio/Docker Spaces on cpu-basic requires a paid plan (PRO $9/mo; HTTP 402 without)**; free accounts get Static Spaces + ≤2 ZeroGPU Gradio Spaces (5 GPU-min/day, account >30 days). Env secrets supported. **Status: MIGRATION TARGET (pending user decision Option A PRO / B free-only / C hold)** — plan `docs/HUGGINGFACE-MIGRATION-PLAN.md`, scaffold `infrastructure/portable/` (smoke-tested).
+
+**H2. Oracle Cloud Always Free** — https://docs.oracle.com/en-us/iaas/Content/FreeTier/ — _verified 2026-12._ Ampere A1 ARM VM allowance **halved 2026-06-15 to 2 OCPU/12 GB** (enforced 2026-08-18; PAYG-upgraded accounts reportedly keep 4/24); **no GPU in free tier**; 200 GB block + 20 GB object storage + 10 TB egress; idle-reclaim rules (7-day <20% CPU/net/mem); "Out of capacity" common for free accounts (PAYG workaround). **Status: DEFER** (capacity lottery + no GPU + ARM raster ≠ x86 determinism parity); surveyed, not adopted.
+
+**H3. Google Colab / Kaggle Notebooks** — GPU notebooks (Colab T4 16 GB free quota; L4 ≈ $0.17/hr paid CU; Kaggle ≈ 30 GPU-hrs/week free). Browser-UI driven — agent use requires a Drive-mailbox bridge cell. **Status: REFERENCE** (user side-tools; not studio infrastructure).
+
+_GSAP entry (A2) remains REFERENCE ONLY with verified proprietary licence. Compute entries connect to the HF-migration requirement; do not inflate._

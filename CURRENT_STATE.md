@@ -1,7 +1,7 @@
 # CURRENT STATE
 
-> **Where we are:** Session-002 CLOSED (accepted 2026-12-14). Session-003 OPEN — engineering pre-work MK-1..MK-6 PASS (register §J); **D1 Antique Book Milestone 1 COMPLETE + visual pass 2** (register §K/K.1) — assembled demo live. Git pushed to GitHub (`f85183b`).
-**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (D1 visual pass 2).
+> **Where we are:** Session-002 CLOSED (accepted 2026-12-14). Session-003 OPEN — engineering pre-work MK-1..MK-6 PASS (register §J); **D1 Antique Book Milestone 1 COMPLETE + visual passes 2–3 USER-ACCEPTED** (register §K/K.1/K.2) — assembled demo live. Git pushed to GitHub (`0dcb054`).
+**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (D1 visual feedback rounds closed — user accepted).
 
 ## Phase
 **Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). Next: Stage-2 candidates (PixiJS numeric bench, chapter-2 scene with captions/VO, sidecar automation), then D2+ demos.

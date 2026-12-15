@@ -184,3 +184,5 @@ Frame-by-frame audit of frames 0–150 + zoom crops + numeric projection forensi
 3. **Tone:** side-face dark overlays 0.55/0.62/0.68 → 0.34/0.38/0.42 (page edges now read as warm page block, not grey cardboard).
 4. **NEW acceptance check #8 (regression guard):** closed-book frames (0/45/90/135) must contain no pale band run (≥6 consecutive rows with mean > 62 in the book strip) — the old render FAILS this (band rows mean 77–83), the fix PASSES (max row-mean 58).
 Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,005 · seam 8.32 · end-state MAD **4.2** · plate visible f226 · leaks 0 · border Δ1.5 · determinism · RSS ≤500 MB · closed-book edges clean.
+
+**USER ACCEPTANCE (2026-12-14): visual pass 3 = ACCEPTED ("pass").** D1 visual feedback rounds CLOSED — cover continuity (§K.1) and first-page band (§K.2) both user-verified. Deliverable current: `/home/user/d1-assembled.mp4` (53,903,026 B, 450f@30, 1080×1920), commit `0dcb054` on GitHub `main`.

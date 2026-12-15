@@ -236,17 +236,22 @@ export function drawScene(ctx: CanvasRenderingContext2D, f: number, imgs: Imgs) 
       {yBase: 0.002, shade: 0.35, shadow: false, uFrac: [0.12, 0.88], vFrac: [0.12, 0.88], uv: [0.12, 0.12, 0.88, 0.88]}),
   });
 
-  // page-block sides (fore-edge, tail, spine) — give the book real thickness
+  // page-block sides (fore-edge, tail, spine) — give the book real thickness.
+  // Sort depth = the BLOCK's footprint depth, not the quad centroid: the sides are faces OF the
+  // block, so a cover lying over the block must occlude them. (Centroid depth put the near side
+  // faces ON TOP of the cover = the pale "page sticking out" band across the opening.)
+  // Point order = perimeter with texture-x ALONG the edge so page striations run edge-parallel.
   {
     const ylo = 0.006, yhi = 0.041;
+    const blockD = meanDepth([[0, ylo, BZ0], [BW, ylo, BZ0 + BH]], cam) - 0.002;
     const sides: [string, [Vec3, Vec3, Vec3, Vec3], number][] = [
-      ['fore', [[BW, ylo, BZ0], [BW, yhi, BZ0], [BW, yhi, BZ0 + BH], [BW, ylo, BZ0 + BH]], 0.55],
-      ['tail', [[0, ylo, BZ0 + BH], [BW, ylo, BZ0 + BH], [BW, yhi, BZ0 + BH], [0, yhi, BZ0 + BH]], 0.62],
-      ['spine', [[0, ylo, BZ0], [0, yhi, BZ0], [0, yhi, BZ0 + BH], [0, ylo, BZ0 + BH]], 0.68],
+      ['fore', [[BW, ylo, BZ0], [BW, ylo, BZ0 + BH], [BW, yhi, BZ0 + BH], [BW, yhi, BZ0]], 0.34],
+      ['tail', [[0, ylo, BZ0 + BH], [BW, ylo, BZ0 + BH], [BW, yhi, BZ0 + BH], [0, yhi, BZ0 + BH]], 0.38],
+      ['spine', [[0, ylo, BZ0], [0, ylo, BZ0 + BH], [0, yhi, BZ0 + BH], [0, yhi, BZ0]], 0.42],
     ];
     for (const [name, quad, dark] of sides) {
       items.push({
-        d: meanDepth(quad, cam) - 0.001,
+        d: blockD,
         draw: () => {
           const tex = name === 'spine' ? imgs.cover : pageEdge();
           texQuadW(ctx, tex as HTMLImageElement, quad, 0, 0, 1, 1, cam);

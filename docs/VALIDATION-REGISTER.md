@@ -176,3 +176,11 @@ Frame-by-frame sweep 0-185 (consecutive MAD mean 5.02, max 9.79 = no pops) + fra
 4. **Cover pop-out at f232** (visibility gate) → removed; open cover stays in scene (continuity through the whole opening).
 5. Cover texture upgraded (ornate blind-stamped panel + filigree tooling); opening camera reframed (book centered/larger); subtle compositor vignette (fades out during flatten to preserve end-state pixel-match).
 Battery v2 on the reassembled output (53,408,608 B): thumbnail PASS · seam 8.23 PASS · end-state MAD **4.2** PASS · plate-visible f226 (std 55) PASS · leaks 0 PASS · determinism PASS · RSS ≤497 MB PASS. All fixes evidenced in kit git history.
+
+### §K.2 — VISUAL PASS 3 (2026-12-14, user review: "the first page error is there")
+Frame-by-frame audit of frames 0–150 + zoom crops + numeric projection forensics identified the bug: the **page-block side quads (fore-edge + tail) painted OVER the cover's face** — the pale slab across the book's bottom edge that reads as "a page slipped out". Root cause: per-item sort uses centroid depth; the side faces' centroids are nearer than the cover sheet's centroid, so the descending depth sort drew them last — although sightline math shows the cover's face physically occludes them at the closed-book camera angles. Fixes:
+1. **Layering (geometry-correct):** side quads now sort at the page block's footprint depth (they are faces OF the block), so any cover over the block occludes them.
+2. **Texture axes:** fore/spine quads reordered so texture-x runs along the edge → page striations edge-parallel on all three faces (was perpendicular on fore/spine).
+3. **Tone:** side-face dark overlays 0.55/0.62/0.68 → 0.34/0.38/0.42 (page edges now read as warm page block, not grey cardboard).
+4. **NEW acceptance check #8 (regression guard):** closed-book frames (0/45/90/135) must contain no pale band run (≥6 consecutive rows with mean > 62 in the book strip) — the old render FAILS this (band rows mean 77–83), the fix PASSES (max row-mean 58).
+Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,005 · seam 8.32 · end-state MAD **4.2** · plate visible f226 · leaks 0 · border Δ1.5 · determinism · RSS ≤500 MB · closed-book edges clean.

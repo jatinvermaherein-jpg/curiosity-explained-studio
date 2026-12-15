@@ -53,3 +53,5 @@ Then D1 build. MK-6..MK-9 (audio passthrough, gate profiles, gen-spec --out + st
 - NEXT: Stage 2 candidates (PixiJS numeric bench, chapter 2 scene, sidecar emitter automation in Remotion render script), plus continued discovery.
 
 ### VISUAL PASS 2 (same day, per user review): ghost-shadow bands fixed (moving sheets only); base-cover double-border fixed; book body sides added (fore/tail/spine, procedural page-edge texture); cover pop-out at f232 removed; cover texture v2; camera reframed; vignette (fades at flatten). Battery v2 ALL PASS (§K.1). Assembled output 53,408,608 B. Pushed to GitHub (deploy key live).
+
+### VISUAL PASS 3 (same day): "first page" band bug = side quads painting over the cover (centroid-depth sort vs cover occlusion). Fixed via block-footprint sort depth + edge-parallel texture order + lighter face shading; NEW battery check #8 regression guard. Battery v3 8/8 PASS (§K.2). Assembled 53,903,026 B.

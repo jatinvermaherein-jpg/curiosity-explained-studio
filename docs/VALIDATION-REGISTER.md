@@ -186,3 +186,30 @@ Frame-by-frame audit of frames 0–150 + zoom crops + numeric projection forensi
 Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,005 · seam 8.32 · end-state MAD **4.2** · plate visible f226 · leaks 0 · border Δ1.5 · determinism · RSS ≤500 MB · closed-book edges clean.
 
 **USER ACCEPTANCE (2026-12-14): visual pass 3 = ACCEPTED ("pass").** D1 visual feedback rounds CLOSED — cover continuity (§K.1) and first-page band (§K.2) both user-verified. Deliverable current: `/home/user/d1-assembled.mp4` (53,903,026 B, 450f@30, 1080×1920), commit `0dcb054` on GitHub `main`.
+
+---
+
+## L. Mechanism-Kit (D2 Mechanical System) — 2026-12-15
+
+**Status: USER-ACCEPTED.** Spec: `docs/D2-MECHANICAL-SYSTEM-SPEC.md` (§4 battery). Scene v2 (cinematic) = production output; scene v1 (flat) superseded (git history `279e1f6`). Commits `279e1f6` (v1) → `d4b5e69` (v2 cinematic) → battery-close commit.
+
+**Acceptance record:** user reviewed rev-1 render — kinematics verdict "mechanism is perfect no bug" (mechanism/kinematics LOCKED at 279e1f6); visual directive "a bit cinematic" → rev-2 material/light/depth/grade system; user reviewed `/home/user/d2-cinematic.mp4` — **"pass"** = visual acceptance. Battery items 1–8 below = engineering evidence.
+
+### D2 battery (spec §4) — 8/8 PASS
+
+| # | Test | Evidence |
+|---|------|----------|
+| 1 | parts ≥15, pure fns of θ(t) | PARTS_REGISTER = 15 animated parts; all pose via meshA()/pure θ-fns; Δ/Ω tests cover |
+| 2 | coupling = kernel | `mech-kernel.test.mjs` 36/36 (5× ADR-0021 + 11× ADR-0016 + coupling sign tests) |
+| 3 | depth-order audit | `tools/depth-audit.mjs` rev-C (EXACT circle/box/segment geometry, no bbox approx): **114 strict-order OK, 34 declared physical assembly ties (each justified inline), 0 FAIL** + 4 pixel probes at projection-derived ground-truth coords (needle-over-face f420, gear-over-plate f0, dial-over-plate f0, piston-in-cylinder f0) = 4/4 PASS |
+| 4 | f200 = whole mechanism | f200 reviewed: all parts + orbit perspective, in frame |
+| 5 | determinism (fresh 450f ×2) | sha256 `36b4d9bed14b8aae09c5b9a14cf11d492a1471a35f23f5336a3ceca07e020b13` ×2 (final rev-2 code; rev-1 `7bb28ce3…`) |
+| 6 | f0 128px thumb + no leaks | thumbnail passes; exact-color leak probe 0 stray px |
+| 7 | memory ≤600 MB | peak RSS 498 MB / 450f (pre-strip; pure-canvas workArray ≤175 MB) |
+| 8 | MK-5b chain + tamper loud-reject | segmented render seg-0-150/150-300/300-450 (150f each) → `emit-sidecar` → `assemble.py`: sidecar validated 3 segs/450 frames · concat stream-copy · VO passthrough byte-identical + sidecar hash match · audio-verify duration+fidelity PASS · `d2-assembled.mp4` 16,914,736 B. **Tamper: 1 byte flipped at offset 500000 → `ASSEMBLE FAIL: HASH MISMATCH seg-150-300.mp4 (sidecar vs file)`, exit 1, no output written; restore → green again** |
+
+**Deliverables:** `/home/user/d2-cinematic.mp4` (19,054,135 B = accepted view copy; raw `d2-render-raw.mp4` = 450f@30 1080×1920 sha `36b4d9be…`) · `/home/user/d2-assembled.mp4` (MK-5b chain output, VO = wrinkly-fingers integration fixture per assemble.py's hard-coded test law) · segments `/home/user/productions/d2-segments/` + `segments.json` + `d2-manifest.json`.
+
+**D2 fixes recorded (kit git history):** CAM_KEYS v2 (portrait-framing law visible_w ≈ 2·d·tan(fov/2)·0.5625 — plate is 2.6 wide, not a 0.85 book; whole-mechanism beats hold d≈6) · flywheel = smooth rim disc at belt radius (drawGear r0.48 ≠ tangent r0.28) · rev-2 cinematic system (materials/cast shadows/DOF/grade) · `emit-sidecar.mjs` D1 hard-code generalized (`[manifest] [kit]` args, legacy defaults preserved) · empty-string outFile fix (`??`→`||`).
+
+**Performance:** D2 450f rev-2: 360–364 s / 498 MB (heavy materials path accepted; grain-cache optimisation = pixel-invisible, no speed win — ctx.filter/gradients dominate).

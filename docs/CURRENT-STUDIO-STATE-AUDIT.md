@@ -4,11 +4,11 @@ _Audit date: 2026-12-14 · Scope: repository + working environment inspection (c
 
 ## 1. Current session and roadmap stage
 - **Session:** Session-003 OPEN (Session-002 CLOSED 2026-12-14, formal acceptance recorded). D1 visual feedback rounds CLOSED by user ("pass").
-- **Roadmap (MASTER-ROADMAP.md stage table):** Stage 0 ✅ CLOSED · Stage 1 🔄 IN PROGRESS (foundation exists; formally remains open) · Stage 2 ⬜ · Stage 3 ✅ CLOSED (migration validation, register §A–I) · Stage 4 ⬜ (engine assessment) · **Stage 5 = D1 book + D2 mechanical demos — D1 Milestone 1 delivered, D2 not started** · Stages 6–13 ⬜ (Stage 9 conditional).
+- **Roadmap (MASTER-ROADMAP.md stage table):** Stage 0 ✅ CLOSED · Stage 1 🔄 IN PROGRESS (foundation exists; formally remains open) · Stage 2 ⬜ · Stage 3 ✅ CLOSED (migration validation, register §A–I) · Stage 4 ⬜ (engine assessment) · **Stage 5 = D1 book + D2 mechanical demos — D1 DELIVERED+ACCEPTED, D2 DELIVERED+ACCEPTED (battery 8/8, register §L)** · Stages 6–13 ⬜ (Stage 9 conditional).
 - Session-003 pre-work MK-1..MK-6 gates: ALL PASS with tests (register §J).
 
 ## 2. Latest commit and branch
-- Branch **`main`**, HEAD **`cf84cca`** ("D1 visual feedback rounds CLOSED — user acceptance recorded (pass)"), pushed to GitHub `jatinvermaherein-jpg/curiosity-explained-studio` (deploy key active). Previous: `0dcb054` (visual pass 3), `6cb1bfd`, `f85183b`, `71a7ada` (D1 milestone 1). Tag `session-002-baseline` → `91f2759` frozen.
+- Branch **`main`**, HEAD **`d4b5e69`**+ ("D2 rev-2 cinematic visual system" + battery close), pushed to GitHub `jatinvermaherein-jpg/curiosity-explained-studio` (deploy key active). Previous: `0dcb054` (visual pass 3), `6cb1bfd`, `f85183b`, `71a7ada` (D1 milestone 1). Tag `session-002-baseline` → `91f2759` frozen.
 
 ## 3. Working-tree status
 - `git status --short` → **clean** at inspection time. No uncommitted changes.
@@ -61,7 +61,7 @@ _Audit date: 2026-12-14 · Scope: repository + working environment inspection (c
 | HF-1 | **HF Docker/Gradio Spaces on cpu-basic now require a paid plan** (HTTP 402; verified 2026-12) — blocks the "free HF worker" premise | Decision required (plan §Options) |
 
 ## 11. Exact next development tasks (ordered)
-1. **D2 mechanical-system demo** (Stage 5 second half) — 2.5D: mechanism with genuine mesh deformation + camera choreography, ADR-0016 primitives only; feeds the "how machines work" content class (DEMOS.md).
+1. ~~D2 mechanical-system demo~~ **DONE 2026-12-15** (`production/kits/mechanism-kit/`, user-accepted, register §L). Open: A1 PixiJS bench (Claude 1), A2 skills integration report (Claude 2), HF Space deploy (user decision).
 2. **HF migration decision** (Option A PRO $9/mo vs Option B free-only ZeroGPU vs hold) → then execute Tests A–D per `HUGGINGFACE-MIGRATION-PLAN.md`.
 3. Chapter-2 creative layer on D1 (captions ≤85c + real VO) when requested.
 4. MK-7..MK-9 interleave.

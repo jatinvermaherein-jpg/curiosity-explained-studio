@@ -1,7 +1,7 @@
 # CURRENT STATE
 
 > **Where we are:** Session-002 CLOSED (accepted 2026-12-14). Session-003 OPEN — engineering pre-work MK-1..MK-6 PASS (register §J); **D1 Antique Book Milestone 1 COMPLETE + visual passes 2–3 USER-ACCEPTED** (register §K/K.1/K.2) — assembled demo live. Git pushed to GitHub (`0dcb054`).
-**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (state audit + HF migration preparation complete; direction ADR-0018).
+**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (Master Directive reconciled: Colab CLI v0.8.1 installed [C1 PASS], C2 OAuth awaiting user code; architecture report + ops docs landed).
 
 ## Phase
 **Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). **Direction (ADR-0018): genuine 2D + 2.5D only, 50/50 runtime-share target.** Next: **D2 mechanical-system demo (2.5D)** → provision free GPU lanes (HF ZeroGPU + Colab bridge) & run E1/E2 benchmarks → chapter-2 captions/VO, MK-7..9, PixiJS bench.

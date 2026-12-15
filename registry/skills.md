@@ -21,3 +21,14 @@ channel-claim-sheet · channel-motion-spec · channel-style · hyperframes (Thre
 
 ## Pinning
 Each repo above is used at the workspace state audited 2026-12-14. Before any adoption milestone, record here: exact version/commit hash, audit result, and the demo that validated it.
+
+## Installed 2026-12-15 (Workstream C — real discovery verified)
+| Skill pack | Source | Licence | Status | Discovery |
+|---|---|---|---|---|
+| explainer-video · animation-principles · chart-animation · animated-infographic · motion-art-direction · remotion-video · javascript-animation | iart-ai/motion-skills | MIT (LICENSE file) | [Installed] 7 packs | `.claude/skills/<pack>/SKILL.md` (Claude Code convention) — layout verified |
+| remotion-dev/skills (12+ SKILL.md) | remotion-dev | **NO LICENCE FOUND → all rights reserved** | [Reference ONLY — not copied] | browsed at source |
+| remotion-saas · maps techniques (MapTiler/Mapbox) | remotion-dev | n/a | [Quarantined] paid-service guidance — zero-spend | — |
+| talking-head-b-roll · repo-launch-video · lower-thirds | iart-ai (MIT) | MIT | [Reference] not relevant to current slate | — |
+| haidrrrry/claude-remotion-skill | community | PENDING check (A2) | [Pending A2] | — |
+| remotion-media-mcp (stephengpope) | MIT | MIT | [Pending A2 review] KIE API = paid = never called | — |
+| agent-video-toolkit (digitalsamba) | MIT | MIT | [Pending A2] selective QC/timing reuse | — |

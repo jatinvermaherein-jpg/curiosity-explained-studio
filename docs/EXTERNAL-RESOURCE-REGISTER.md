@@ -67,3 +67,6 @@ _Entries above were discovered during D1 research (2026-12-14) and connect direc
 **H3. Google Colab / Kaggle Notebooks** — GPU notebooks (Colab T4 16 GB free quota; L4 ≈ $0.17/hr paid CU; Kaggle ≈ 30 GPU-hrs/week free). Browser-UI driven — agent use requires a Drive-mailbox bridge cell. **Status: ADOPTED GPU LANE (2026-12-14)** — Colab free + T4 (user runtime selected) via Drive-mailbox bridge `infrastructure/colab/colab_bridge.py` (zero-secret). Kaggle remains REFERENCE. GCP Cloud Run/e2-micro discussed and **excluded by ADR-0020** (requires billing account).
 
 _GSAP entry (A2) remains REFERENCE ONLY with verified proprietary licence. Compute entries connect to the HF-migration requirement; do not inflate._
+
+### H4. HF Space (studio workspace) — user-created 2026-12-15
+`idk-who-iam/curiosity-motion-studio` (https://huggingface.co/spaces/idk-who-iam/curiosity-motion-studio) — **PRIVATE** Gradio/Space workspace created by the user. Status [Discovered/created-by-owner]; type + free-tier eligibility (Static vs ZeroGPU) UNVERIFIED; **nothing deployed yet** (candidate payload: `infrastructure/hf/zero-gpu-space/app.py`). Zero-spend rules apply (H1): no paid CPU/Docker Space, fail-closed quota. Deploy step needs the user's HF token/credentials decision — never assume.

@@ -35,13 +35,13 @@ Permitted & used: bounded, explicitly initiated `colab run`/`colab exec` jobs (t
 | Test | Status | Evidence |
 |---|---|---|
 | C1 CLI installation | **PASS** | v0.8.1 Apache-2.0 in isolated venv; pinned freeze; `colab --help` OK |
-| C2 Authentication | **IN PROGRESS** | OAuth2 PKCE URL issued (Google's official client); **awaiting user authorization code**; tokens land in isolated HOME; never logged |
-| C3 Runtime discovery | pending C2 | will verify free T4/CPU eligibility + actual hardware; stop on any paid-entitlement requirement |
-| C4 Direct script execution | pending C3 | bounded small script → artifact → SHA-256 |
-| C5 GPU asset op | pending C4 | small image op on free T4; cold-start/load/exec/memory recorded |
-| C6 Cleanup | pending C5 | `colab stop`; no session left; no paid credits consumed |
-| C7 Agent workflow | pending C6 | real bounded task through the tool |
-| C8 MCP fallback | conditional | only if CLI route incomplete |
+| C2 Authentication | **PASS** | OAuth2+PKCE, user-approved; tokens in isolated HOME; PKCE-cross-process failure mode documented |
+| C3 Runtime discovery | **PASS** | Tesla T4 free entitlement ×4; hardware recorded (x86_64, Py3.13.18, NVRM 580.82.07) |
+| C4 Direct script execution | **PASS** | 3× remote runs; artifact retrieved; SHA-256 `ee57e9e9…` identical VM/local/×3 |
+| C5 GPU asset op | **DEFERRED** | capacity refusal after provisioning burst (fail-closed); script ready; GPU hardware evidence secured |
+| C6 Cleanup | **PASS** | verified ×2 ("No active sessions on server", 0.00/0.00/0); orphan-kill = `stop -s <endpoint>` / `--all` |
+| C7 Agent workflow | **PASS** | full lifecycle as bounded Arena tool calls with real artifacts |
+| C8 MCP fallback | **N/A** | CLI route complete; colab-mcp in reserve |
 
 ## 5. HF / other lanes
 - HF ZeroGPU: secondary only, quota-aware fail-closed (existing `infrastructure/hf/zero-gpu-space/`), never an essential dependency. Docker CPU Basic = NOT provisioned (paid, ADR-0020).

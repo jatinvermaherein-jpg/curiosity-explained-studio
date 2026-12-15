@@ -14,7 +14,7 @@
 | Background processes | [Unavailable beyond turn] | turn-scoped lifetime; foreground segmentation required for long jobs |
 | GPU / CUDA | [Unavailable] | software WebGL (SwiftShader) only; heavy 3D impractical |
 | System ffmpeg/ffprobe/sox/docker | [Unavailable] | use bundled binary paths (env doctor reports them) |
-| GitHub connection | [Permission-required] | none exists (ADR-0011) |
+| GitHub connection | [Available] | deploy key live 2026-12-14; pushed to jatinvermaherein-jpg/curiosity-explained-studio (ADR-0011 resolved) |
 | Railway remote workers | [Permission-required]+[Conditional] | Stage 9 only, on measured evidence |
 | Live MCP tool surface (specialist side) | [Permission-required] per client | not observable from every lane; do not assume |
 | User VO files | [User-reported] process | supplied externally per production workflow |

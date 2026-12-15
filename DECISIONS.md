@@ -31,7 +31,7 @@ Every Lab component: Experimental → Benchmarked → Validated → Production A
 ## ADR-0010 · Animation distribution targets enforced by validator · 2026-12-14 · Accepted (validator = Proposed, Stage 7)
 Locked targets: 50–55% proper 2D · 25–35% genuine 2.5D · ≤10% selective 3D (flexible when justified) · remainder supporting visuals. Creative runtime targets, not scene quotas. Plan: spec-level animation-class tags + build-time distribution validator + budget governor (proposal Part 9.1). Visual identity = frozen identity core + controlled register variants (kickoff §3).
 
-## ADR-0011 · GitHub remote: pending user credential · 2026-12-14 · Proposed
+## ADR-0011 · GitHub remote: pending user credential · 2026-12-14 · Proposed → **RESOLVED 2026-12-14**: ed25519 deploy key (write) added by user to jatinvermaherein-jpg/curiosity-explained-studio; `main` pushed (`f85183b`)
 The kickoff authorizes private GitHub repository creation "if the existing authorized connection permits it." **[Verified] no GitHub connector or credential exists in the current environment** (only google_drive is connected; no git credentials present). Exact prepared action: user creates the private repo `curiosity-explained-studio` and provides a deploy key or fine-scoped token (contents:write only) — then Arena adds the remote and pushes. Until then local git + archive = portable canonical.
 
 ## ADR-0012 · Migration = copy, never cutover-until-validated · 2026-12-14 · Accepted

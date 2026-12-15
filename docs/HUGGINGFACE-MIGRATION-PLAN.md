@@ -1,6 +1,17 @@
 # HUGGING FACE MIGRATION PLAN (preparation only — no cutover authorized)
 
-_Plan date: 2026-12-14 · Status: PREPARED. Per user order: **no Railway cancellation, no bridge shutdown, no production replacement, no final migration until benchmark evidence supports it AND the user authorizes the switch.** The validated current environment remains the fallback until the replacement passes acceptance._
+_Plan date: 2026-12-14 · Status: **DECIDED 2026-12-14 — free-only (user).**_
+
+> **DECISION + STANDING POLICY (2026-12-14): NO BILLING, NO CREDIT CARDS — EVER.** Only free tiers are permitted. Consequences recorded below; options A (HF PRO) and D (GCP — requires a billing account) are **excluded by policy**, not by engineering. **Chosen: Option B (HF free-only) + Google Colab free T4 as the GPU lanes** (user has Colab T4 runtime selected). Zero-spend policy = ADR-0020.
+>
+> | Free lane | Provisioning | Capabilities | Limits to respect |
+> |---|---|---|---|
+> | HF ZeroGPU Gradio ×2 | HF account **in good standing (verified email + >30 days old)** | GPU bursts (diffusion/upscale/transcribe) via Gradio API; quota-aware wrapper `infrastructure/hf/zero-gpu-space/` | ~5 GPU-min/day total; Gradio SDK only; no Docker spaces (PRO-only) |
+> | Colab free + T4 | User's Google account (T4 selected in runtime dialog) | GPU/CPU batch jobs via Drive-mailbox bridge `infrastructure/colab/colab_bridge.py` | Sessions die (~90 min idle / 12 h); results must leave immediately |
+> | Arena sandbox (current env) | existing | **CPU rendering stays here — canonical host** | unchanged |
+> | Google Drive | existing connector | mailbox + durable storage + recovery layer | unchanged |
+>
+> **Revised benchmark plan:** Tests A–D stay defined (they run the moment any paid/persistent host is ever authorized — not expected). The zero-spend validation set = **E1** (Colab T4 batch: GPU asset job timed against quota) and **E2** (ZeroGPU job via Gradio API + quota behavior), both compared to `RENDER-BENCHMARK-BASELINE.md`. Infrastructure prep for a Docker host (`infrastructure/portable/`) remains in-repo, dormant. Per user order: **no Railway cancellation, no bridge shutdown, no production replacement, no final migration until benchmark evidence supports it AND the user authorizes the switch.** The validated current environment remains the fallback until the replacement passes acceptance._
 
 ## 1. Target verification (required before treating HF as confirmed)
 

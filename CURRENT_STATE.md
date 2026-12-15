@@ -4,7 +4,7 @@
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-14 (state audit + HF migration preparation complete; direction ADR-0018).
 
 ## Phase
-**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). **Direction (ADR-0018): genuine 2D + 2.5D only, 50/50 runtime-share target.** Next: **D2 mechanical-system demo (2.5D)** → HF migration decision + benchmark Tests A–D (`docs/HUGGINGFACE-MIGRATION-PLAN.md`) → chapter-2 captions/VO, MK-7..9, PixiJS bench.
+**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). **Direction (ADR-0018): genuine 2D + 2.5D only, 50/50 runtime-share target.** Next: **D2 mechanical-system demo (2.5D)** → provision free GPU lanes (HF ZeroGPU + Colab bridge) & run E1/E2 benchmarks → chapter-2 captions/VO, MK-7..9, PixiJS bench.
 
 ## What exists and works right now
 | Item | Status | Evidence |
@@ -25,7 +25,7 @@
 - MK-7..MK-9 (gate profiles, gen-spec --out+stamps, determinism harness) — scheduled, not started.
 - Security: bridge-secret **rotation PENDING owner decision** (runbook ready; never claim rotated/remediated).
 - D6 caption_metrics.py legacy defect (work order, non-blocking).
-- HF migration: awaiting user option decision (PRO $9/mo vs free-only ZeroGPU vs hold) — scaffold + plans ready; Tests A–D not yet run.
+- Infra: **zero-spend policy (ADR-0020)** — no billing/credit cards ever. Free stack decided: HF ZeroGPU ×2 + Colab T4 (bridge) + Drive glue; CPU renders stay canonical here. GPU lanes not yet provisioned (HF account good-standing >30 days check pending).
 
 ## Pending authorizations / user actions
 1. Bridge-secret rotation scheduling (owner decision; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).

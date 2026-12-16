@@ -47,3 +47,4 @@ Navigation map for agents. If you need knowledge, find it here first. Update thi
 
 ## Live services (see docs/EXTERNAL-SERVICES.md)
 MCP server (live, untouchable) · Arena⇄specialist message bridge · Google Drive connector · built-in image generation · Railway CLI (3 free workspaces, tokens = operator-injected) · user-recorded VO process.
+- **Governance & release framework (2026-12-16):** `docs/FUTURE-ORGANISATIONAL-TRANSITION.md` (transition plan) · `docs/INITIAL-STUDIO-COMPLETION-CHECKLIST.md` (evidence gates) · `docs/ANIMATION-LAB-CHARTER.md` (permanent Lab charter) · `docs/RELEASE-MANAGEMENT.md` + `VERSION` + `RELEASE_NOTES.md` + `docs/releases/` (release system, pre-1.0.0) · `docs/SKILL-UTILISATION-REGISTER.md` · `docs/ASSET-FOUNDRY-REGISTER.md` · `docs/reports/DOC-CONSISTENCY-REPORT-2026-12-16.md`. DECISIONS ADR-0024/0025.

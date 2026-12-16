@@ -70,3 +70,11 @@ _GSAP entry (A2) remains REFERENCE ONLY with verified proprietary licence. Compu
 
 ### H4. HF Space (studio workspace) — user-created 2026-12-15
 `idk-who-iam/curiosity-motion-studio` (https://huggingface.co/spaces/idk-who-iam/curiosity-motion-studio) — **PRIVATE** Gradio/Space workspace created by the user. Status [Discovered/created-by-owner]; type + free-tier eligibility (Static vs ZeroGPU) UNVERIFIED; **nothing deployed yet** (candidate payload: `infrastructure/hf/zero-gpu-space/app.py`). Zero-spend rules apply (H1): no paid CPU/Docker Space, fail-closed quota. Deploy step needs the user's HF token/credentials decision — never assume.
+
+---
+## Addendum 2026-12-16 — permanent register protocol (owner master update §3.1; append-only)
+**Stage vocabulary (use exactly):** DISCOVERED · SOURCE-INSPECTED · LICENCE-VERIFIED · SECURITY-REVIEWED · APPROVED · INSTALLED · INTEGRATED · RUNTIME-TESTED · PRODUCTION-VALIDATED · DEFERRED · REJECTED · PERMISSION-RESTRICTED. Older labels normalize as: BENCHMARK → DISCOVERED (or higher per evidence) · REFERENCE ONLY → DEFERRED · DEFER → DEFERRED · ADOPTED → keep + stage suffix. Never confuse stages. Success = new useful production capabilities, NOT repositories collected. Continuous discovery cycle: `docs/ANIMATION-LAB-CHARTER.md` §3 · skill utilisation: `docs/SKILL-UTILISATION-REGISTER.md` · asset foundry: `docs/ASSET-FOUNDRY-REGISTER.md`.
+
+**New-entry template:** Name · source URL · repository owner · description · actual capabilities · intended studio use · licence · commercial-use restrictions · dependency requirements · release/maintenance signals · security assessment · runtime compatibility · CPU/RAM needs · integration complexity · actual tested status · final adoption decision.
+
+**Corrections (append-only):** (a) A1 remotion-dev/skills — the skills package itself carries NO licence file; the earlier inference that the Remotion repo licence covers it is SUPERSEDED → **DEFERRED** (licence unverified) until verified at adoption time. (b) Verified-status notes: google-colab-cli 0.8.1 = RUNTIME-TESTED (C1–C4/C6/C7 PASS 2026-12-16, T4 ×4, artifact hash-checked) · ManimCE 0.22.1 = RUNTIME-TESTED (bench `d1349a6a` deterministic ×2) · PixiJS = DISCOVERED (A1 benchmark assigned to Claude 1) · GSAP = DEFERRED (Standard No-Charge licence terms) · Rapier = DEFERRED (ADR-0016).

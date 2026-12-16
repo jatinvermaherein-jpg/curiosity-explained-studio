@@ -5,8 +5,8 @@ Read `PROJECT-GOVERNANCE.md` first — it is the law. This file is the working a
 | Role | You are responsible for |
 |---|---|
 | **Studio Builder / Project Lead (Arena)** | the repo, architecture, migration, Studio OS, Production infra, Lab development |
-| **Animation & Motion Specialist (M1)** | motion architecture, animation development, skill assessment, specialist reviews |
-| **Independent Specialist Reviewer (M2)** | independent reviews, experiments, benchmarking, alternative approaches, validation |
+| **Claude 1 — Animation Engineering & Implementation** (legacy M1) | motion systems, animation development, engineering implementation, tests |
+| **Claude 2 — Animation R&D & Implementation** (legacy M2) | animation research, skills/tools discovery, new visual systems, prototypes — a BUILDER role (old "permanent reviewer" definition superseded, owner 2026-12-16) |
 | **Production Operator (fresh agent, future)** | producing videos with approved stable capabilities |
 | **Studio Owner (User)** | final decisions, creative direction, ALL narration, the only publisher |
 

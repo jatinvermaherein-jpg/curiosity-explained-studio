@@ -53,3 +53,4 @@ Each demo package requires: source · assets · spec · dependencies · render c
 
 ## Lab backlog (unordered)
 MK-7..MK-9 (gate profiles, gen-spec --out stamps, determinism harness) · double-render diff harness formalization · contact-sheet + motion-glitch QC adoption · geometry-audit adoption · foley synthesis module · spec v3 schema · PixiJS verdict integration (A1) · ManimCE component kit (A4) · component library extraction (A5).
+- **2026-12-16 — Lab permanent system established (framework):** charter `docs/ANIMATION-LAB-CHARTER.md` (discovery cycle §3, Asset Foundry §4) · registers: `docs/EXTERNAL-RESOURCE-REGISTER.md` (status vocabulary addendum), `docs/SKILL-UTILISATION-REGISTER.md`, `docs/ASSET-FOUNDRY-REGISTER.md`. Release discipline `docs/RELEASE-MANAGEMENT.md` (branch model activates at v1.0.0; current baseline pre-1.0.0 on main). Discovery success measure = new useful production capabilities, not repo count.

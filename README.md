@@ -2,7 +2,7 @@
 **Private monorepo · the permanent digital animation & documentary studio behind the Curiosity Explained YouTube channel.**
 
 > **Status:** Stage 0/1 — kickoff 2026-12-14 · implementation authorized · production uploading paused during studio development (checkpoint procedure in `PROJECT-GOVERNANCE.md`).
-> **Owner:** User · **Studio Builder / Project Lead:** Arena · **Specialists:** Animation & Motion Specialist · Independent Specialist Reviewer.
+> **Owner:** User · **Studio Builder / Project Lead:** Arena · **Collaborators:** Claude 1 (Animation Engineering & Implementation) · Claude 2 (Animation R&D & Implementation). Future structure (post-acceptance): Animation Lab Lead + separate Production Agent — see `docs/FUTURE-ORGANISATIONAL-TRANSITION.md`.
 
 ## What this is
 ONE studio with three integrated subsystems — not three projects:

@@ -49,3 +49,6 @@ _The same fresh agent must produce a genuinely NEW video to the locked standards
 
 ## After both tests pass
 The user approves the role transition (roadmap Stage 12): the fresh agent becomes Production Operator; Arena becomes Animation Lab Lead. Not automatic — user's word only.
+
+## Phase D — Future Production Agent release gate (docs/FUTURE-ORGANISATIONAL-TRANSITION.md §2-D)
+When the owner activates this phase, the fresh-agent production test is a **MANDATORY release gate**: receive production instructions → checkout the latest stable TAG (never `animation-lab`/`lab/*`) → discover approved skills via `docs/SKILL-UTILISATION-REGISTER.md` + `registry/skills.md` → restore the environment (<1h, Phase B above) → **produce a completely new Short** → pass production QC (`build_check` gates) → archive the deliverable (MANIFEST + Drive). The test must be genuine: Arena must not secretly perform the production work for the new agent.

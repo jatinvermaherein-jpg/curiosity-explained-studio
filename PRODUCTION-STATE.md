@@ -33,3 +33,6 @@ VO = user-recorded ONLY (never synthesized/resampled/loudnormed) · claim-sheet 
 ## Production events log
 - 2026-12-14 · Reel 08 FINAL shipped & approved. Studio kickoff: production pauses (checkpoint-only).
 - (full history: `memory/legacy/MEMORY-2026-12-06-to-14.md`)
+
+## Future operating model (approved 2026-12-16 — NOT YET ACTIVE)
+After initial studio acceptance a separate YouTube Production Agent (new conversation) will operate this pipeline from tagged stable releases only (`docs/FUTURE-ORGANISATIONAL-TRANSITION.md`). It never uses experimental Animation Lab code. Publishing remains owner-only in all scenarios. Release system: `docs/RELEASE-MANAGEMENT.md`; current version `pre-1.0.0` (no releases yet).

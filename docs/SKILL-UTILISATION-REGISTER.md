@@ -1,0 +1,31 @@
+# SKILL UTILISATION REGISTER (permanent)
+
+_Authorized by owner master governance update 2026-12-16 §3.3. One row per approved skill: name · source · version/commit · licence · which agents can discover it · intended use · **actual tasks used in** · implementations contributed · test evidence · status. Evidence law: "used in" rows require proof — empty = honestly "no recorded use yet". Install nothing irrelevant; never fabricate utilisation statistics._
+
+**Stage vocabulary (owner §3.1):** DISCOVERED · SOURCE-INSPECTED · LICENCE-VERIFIED · SECURITY-REVIEWED · APPROVED · INSTALLED · INTEGRATED · RUNTIME-TESTED · PRODUCTION-VALIDATED · DEFERRED · REJECTED · PERMISSION-RESTRICTED.
+
+## A. Installed agent skills — `.claude/skills/` (7 × iArt, MIT, commercial OK)
+
+| Skill | Source | Licence | Discoverable by | Intended use | Actual recorded use | Status |
+|---|---|---|---|---|---|---|
+| iArt skill set (7 files) | iArt public release (session install 2026-12-15) | MIT | Arena + Claude 1 + Claude 2 (`.claude/skills/`) | image/asset generation assist, art-direction consistency | visual QC pipelines of ASoIaF pack used the SKILL-DERIVED QC discipline (crumb lists) — skill files themselves consulted during ASoIaF kit authoring [User-directed install; per-file call logs not kept] | **INSTALLED** (per-file usage evidence to be logged from next task onward) |
+
+## B. Evaluated skills/tools — not installed
+
+| Skill/Tool | Source | Licence | Decision & reason | Status |
+|---|---|---|---|---|
+| remotion-dev/skills (agent skills) | github.com/remotion-dev/remotion packages/skills | **no licence found inside skills package** (append-only correction 2026-12-16: earlier register inference of repo-licence coverage superseded — skill files' licence UNVERIFIED) | reference-only reading for kit authoring patterns | **DEFERRED** (licence unverified) |
+| GSAP skills | github.com/greensock/gsap-skills | GSAP Standard No-Charge (not OSI; Webflow terms; AI-gen code permitted) | reference only; any adoption needs written decision + fresh terms review | **DEFERRED** |
+| pixijs-skills | github.com/pixijs/pixijs-skills | MIT | bundle with A1 PixiJS benchmark (Claude 1) | **DISCOVERED** |
+| Manim extensions/skills | (search ongoing per charter §3) | — | A4 manim-science-kit may surface candidates | **DISCOVERED** (register when found) |
+| news-documentary-video-skill | public repo | BY-NC-SA | **excluded** — non-commercial licence incompatible with commercial production | **REJECTED** |
+| video-talkcraft | public repo | PolyForm NC | **excluded** — non-commercial | **REJECTED** |
+| wstcpyt/manim-mcp | github | n/a | **excluded** — insecure MCP | **REJECTED** |
+| paulnegz/manim-mcp | github | n/a | **excluded** — insecure MCP | **REJECTED** |
+
+## C. Utilisation logging protocol (from this document's creation)
+
+1. Before using any approved skill in a task, the acting agent adds a "use" line to the row: task ID + what it contributed.
+2. After the task, add test evidence (file path / commit) or mark the contribution "no measurable effect".
+3. A2 (Claude 2) skill-integration report feeds this register — Arena commits its findings; rows update via append-only corrections.
+4. Reconciliation happens at each Lab checkpoint: rows with no use after N cycles are re-triaged (keep installed vs defer), never deleted silently.

@@ -4,7 +4,7 @@
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: **2026-12-16** (live audit — full detail in `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md`).
 
 ## Phase
-**Studio development.** Stages 0–1 CLOSED-in-fact (Stage 1 formally remains open) · Stage 3 CLOSED · **Stage 5 CLOSED 2026-12-15** (D1 Antique Book + D2 Mechanical System, both user-accepted with batteries 8/8) · **Stage 6 IN PROGRESS** (D3 Water Cycle = active build; D4/D5 queued). Direction: **ADR-0018 amended by ADR-0023 = 80% 2.5D / 20% 2D runtime-share** (approved 2026-12-15).
+**Studio development.** Stages 0–1 CLOSED-in-fact (Stage 1 formally remains open) · Stage 3 CLOSED · **Stage 5 CLOSED 2026-12-15** (D1 Antique Book + D2 Mechanical System, both user-accepted with batteries 8/8) · **Stage 6 IN PROGRESS** (D3 Water Cycle = active build; D4/D5 queued). Direction: **ADR-0018 as amended — operative target 50% 2.5D / 50% 2D runtime-share** (ADR-0023 amendment 2026-12-16: 80/20 = possible future option, NOT a mandatory quota).
 
 ## What exists and works right now
 | Item | Status | Evidence |
@@ -47,3 +47,4 @@
 
 ## Environment notes (current sandbox)
 2 vCPU / ~2 GB RAM / no GPU / Debian 13 / Python 3.13.18 / Node v20.20.2 / Remotion 4.0.537 (kits) + 4.0.231 (legacy) / ffmpeg n9.0.2 via `/home/user/bin` (no ffprobe, no -vsync) / ManimCE 0.22.1 `/home/user/.manim-tools` / google-colab-cli 0.8.1 `/home/user/.colab-tools`. `/tmp` wipes on restart: recompile kernel builds (`/tmp/kbuild`, `/tmp/mkbuild`, `/tmp/hydrobuild`) before test suites. Legacy python: `PYTHONPATH=/home/user/.pydeps` + `PATH=/home/user/bin`.
+- **2026-12-16 governance update (owner master directive):** future organisational framework + release system (pre-1.0.0) + registers established (ADR-0024/0025; `docs/FUTURE-ORGANISATIONAL-TRANSITION.md`, `docs/INITIAL-STUDIO-COMPLETION-CHECKLIST.md`, `docs/ANIMATION-LAB-CHARTER.md`, `docs/RELEASE-MANAGEMENT.md`). **Transition NOT executed** — Arena remains Studio Builder until owner acceptance; both Claude collaborators remain builders. D4 valley-kit in active build (render A done, B running) — development never paused.

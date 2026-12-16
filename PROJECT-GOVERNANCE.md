@@ -1,13 +1,15 @@
 # PROJECT GOVERNANCE — Curiosity Explained Studio
 The law of the studio. Every agent working in this repository follows this document. Locked laws below are **never silently changed** — changes require explicit user authorization recorded in `DECISIONS.md`.
 
-## 1. Roles (development phase, approved)
+## 1. Roles (development phase, operative 2026-12-16)
 | Role | Filled by | Responsibilities |
 |---|---|---|
 | Studio Owner | **User** | Final decisions, creative direction, approvals, ALL narration recording, the only publisher |
-| Studio Builder / Project Lead | **Arena** | Master repo, architecture, migration, Studio OS, Production infra, Animation Lab development |
-| Animation & Motion Specialist | **M1** | Motion architecture, animation development, skill assessment, technical implementation, specialist reviews |
-| Independent Specialist Reviewer | **M2** | Independent technical reviews, experiments, benchmarking, alternative approaches, validation |
+| Studio Builder / Project Lead | **Arena** | Master repo, architecture, migration, Studio OS, Production infra, animation studio development, integration & completion accountability |
+| Claude 1 — Animation Engineering & Implementation | **Claude 1** (legacy title M1) | motion systems, animation development, engineering implementation, tests, benchmarks |
+| Claude 2 — Animation R&D & Implementation | **Claude 2** (legacy title M2) | animation research, skill/tool discovery, new visual systems, prototypes, implementation |
+
+**Role-definition correction (owner 2026-12-16):** the earlier "M2 = Independent Specialist Reviewer" definition is SUPERSEDED — both Claude collaborators are permanent active builders, never idle reviewers. Future permanent roles (Animation Lab Lead / Engineering & Lab Maintenance / Animation R&D / separate Production Agent) are APPROVED as framework and activate only after initial studio acceptance (§12).
 
 **Agent Identity Neutrality (ADR-0007):** shared documents and the message bus use **role titles only**. Agents never disclose, confirm, or speculate about each other's underlying model identities. This preserves the standing dual-workspace secrecy law.
 
@@ -66,3 +68,6 @@ Never put credentials in Git. Do not put user/workspace/service information into
 
 ## 11. Acceptance tests (kickoff §6.7, Stage 11)
 Two mandatory tests before any role transition: **(a) fresh-agent environment restoration** and **(b) fresh-agent new-video production.** Both run per `ONBOARDING.md` checklists with the user observing. The second test is the supreme criterion: produce a genuinely new, standard-compliant video with minimal repeated assistance.
+
+## 12. Future permanent structure (approved 2026-12-16 — activates ONLY after initial studio acceptance)
+Owner master update 2026-12-16: after initial studio completion + formal owner acceptance, **Arena → Animation Lab Lead / Studio R&D Lead** (permanent animation technology), **Claude 1 → Animation Engineering & Lab Maintenance**, **Claude 2 → Animation Research & Development**, and a **separate YouTube Production Agent** (new conversation) runs YouTube production from tagged stable releases only. Owner retains creative direction, final release/video approval and publishing. Until the owner authorizes the transition, §1 governs and nothing transfers. Canonical: `docs/FUTURE-ORGANISATIONAL-TRANSITION.md` · gates `docs/INITIAL-STUDIO-COMPLETION-CHECKLIST.md` · Lab charter `docs/ANIMATION-LAB-CHARTER.md` · releases `docs/RELEASE-MANAGEMENT.md` (VERSION pre-1.0.0 — no releases yet).

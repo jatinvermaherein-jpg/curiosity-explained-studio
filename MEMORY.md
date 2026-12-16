@@ -4,8 +4,8 @@
 ## Right now (2026-12-16 late — synced by full doc audit)
 - **Phase:** Studio development. Stage 5 CLOSED (D1+D2 accepted) · Stage 6 demos D3/D4/D5 ALL built + batteried (D3 PASSED w/ quality-compromise caveat + corrected; D4 N9 + D5 P8 owner verdicts pending). MK-7/8/9 delivered. Colab runbook done + C5 GPU tested on real T4 (lane released by owner).
 - **2026-12-16 gates sweep:** owner "all gate of mine passed" → D1–D5 ALL ACCEPTED (D3 keeps the quality/detail-compromise caveat). Stage 6 CLOSED → Stage 7 engineering STARTED ("start engineering"). SEC-1 rotation = owner-scheduled at full stability.
-- **Active:** A1 PixiJS bench ✅ DONE (**ADR-0026 DEFER**: canvas-2D 2.3× faster, both lanes byte-deterministic on-host; `docs/reports/A1-PIXIJS-BENCH-REPORT.md`) → next A4 ManimCE kit + A5 components + ⑧⑨⑩ + Colab E1 batch.
-- **Awaiting user:** nothing blocking (HF token = optional lane). GitHub remote LIVE.
+- **Active:** A1 PixiJS bench ✅ DONE (**ADR-0026 DEFER**) · **A4 ManimCE kit + hybrid engine ✅ DONE** (3 deterministic segments sha ×2; fusion layer GSAP+Remotion+skills rendered `hybrid-s1-dress.mp4`; `docs/reports/A4-MANIM-SCIENCE-REPORT.md`) → next A5 components + ⑧⑨⑩ + Colab E1 batch.
+- **Awaiting user:** A4 owner acceptance · HF token (optional lane) · SEC-1 FLIP at full stability. GitHub remote LIVE.
 
 ## Authoritative live records
 | Record | Purpose |

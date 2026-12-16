@@ -1,0 +1,9 @@
+{
+  "name": "fusion-remotion-demo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hybrid engine demo: ManimCE segment + Remotion journal dressing + GSAP-eased choreo. GSAP = in-project dependency only, never redistributed.",
+  "scripts": {
+    "render": "remotion render src/index.ts journal-dressing-s1 out/hybrid-s1-dress.mp4 --crf=17"
+  }
+}

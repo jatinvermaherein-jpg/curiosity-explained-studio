@@ -42,3 +42,16 @@ _Authorized by owner master governance update 2026-12-16 §3.3. One row per appr
 | REJECTED | 4 | 2 × non-commercial + 2 × insecure MCP |
 | PENDING | 2 | pixijs-skills (bundles with A1 — now Arena's) · Manim extensions (A4 may surface) |
 Standing owner law holds: **do not claim every skill has been integrated.**
+
+## 2026-12-16 — A4 ManimCE kit + hybrid engine: 6 SKILLS APPLIED (techniques only)
+
+| Skill | What was borrowed | Where it landed | Depth |
+|---|---|---|---|
+| playwright (timing canon) + js-timing | entry 0.5–1.2 s · stagger 0.04–0.12 s | `fusion/gsap-choreo.mjs` CANON | full (timing law) |
+| remotion-advanced-animations | never-fully-stops loop law | S2 flow pulses | full |
+| remotion-quality | one focal action per beat | S1 spark sweep | full |
+| photoshop | 5-layer depth → 3-layer adapt | scenes + journal dressing | partial |
+| heygen (V2/day-timing) | ≤3-word labels, ≥1 s on screen | all 3 scenes | full |
+| digitalsamba (techniques) | still-strip QC every stage | `still/*` strips | partial — **`qc.py --fix` FORBIDDEN, never used** |
+
+External-skills integration count unchanged: 0 at PRODUCTION-VALIDATED (these are technique adoptions, not integrations).

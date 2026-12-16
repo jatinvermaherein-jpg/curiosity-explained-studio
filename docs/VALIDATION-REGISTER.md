@@ -337,3 +337,15 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | R3 | Determinism (mp4 sha ×2 + frames ×5) | **canvas `e7184874…` IDENTICAL · pixi `a4a268b5…` IDENTICAL** |
 | R4 | Cross-lane fidelity MAD | 0.005–1.65/255 (end-state 0.005) — seam rasterisation only |
 | R5 | Verdict | **DEFER (ADR-0026)** — canvas-2D 2.3× faster, no pixi advantage on canonical CPU host |
+
+## §S. A4 ManimCE kit + hybrid engine (2026-12-16) [Measured]
+
+| # | Check | Result |
+|---|---|---|
+| S1 | Segment spec (3 scenes) | **1080×1920 @30 fps · libx264 crf 17 · yuv420p · -an · +faststart — PASS** |
+| S2 | Determinism (double render, sha256) | **PASS ×2 per scene** — s1 `c601f8770b8b79a7`, s2 `d0539318812f828a`, s3 `dce8aa16bb55011b` |
+| S3 | Wall/RSS vs baseline | 16–21 ms/f warm (640/544/466 MB) — ~12–25× faster per frame than A1 web lanes |
+| S4 | Still-strip QC | 4 strips, 4 bugs caught + fixed (teeth, frame units, x264 jitter, badge collision) |
+| S5 | Hybrid engine demo | `fusion/remotion-demo/out/hybrid-s1-dress.mp4` 8.04 s 1080×1920@30 crf17 — Remotion OffthreadVideo + GSAP-eased dressing RENDERS |
+| S6 | x264 determinism lesson | frame-threaded encode NOT bit-stable (PSNR inf, bitstream jitter) → `threads=1` fix recorded |
+| S7 | GSAP compliance | kit-local vendor + alias, git-ignored, register row updated (never redistributed) |

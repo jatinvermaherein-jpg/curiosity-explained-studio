@@ -46,3 +46,13 @@ python3 production/engine/reelforge.py --spec <build-spec.json> --out /tmp/recon
 | — | Storage footprint | — | | | ≤50 GB w/ rotation |
 
 _Signed-off comparison goes into VALIDATION-REGISTER §L when the HF benchmark runs._
+
+## 4. ManimCE lane (2026-12-16, kit `production/kits/manim-science-kit`)
+
+| Scene | frames | wall cold → warm | RSS | warm ms/f |
+|---|---|---|---|---|
+| AntikytheraGears | 238 | 12.5 → 3.7 s | 640–660 MB | 16 |
+| ThreeHearts | 307 | 14.9 → 5.7 s | 544–551 MB | 19 |
+| HalfLife | 240 | 14.0 → 5.0 s | 466–487 MB | 21 |
+
+Context: A1 lanes = canvas-2D 242 ms/f, PixiJS 432 ms/f (90 f strips @1080×1920). ManimCE (vector mobjects, single-pass python) = 16–21 ms/f — fastest diagram lane proven; not a replacement for Remotion dressing/assembly. Determinism: sha ×2 PASS with `threads=1` encode. Repro: `python3 tools/render_scene.py <Class> <seg>` from kit root.

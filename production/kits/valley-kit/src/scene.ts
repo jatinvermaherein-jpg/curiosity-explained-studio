@@ -60,13 +60,13 @@ function lcg(seed: number): (i: number) => number {
 
 // feature positions (world-x) — exported for battery probes
 export const FEATS = {
-  sunWx: 4.2,
+  sunWx: 2.2,
   waterfallWx: -4.2,
   cottageWx: -1.5,
   windmillWx: 0.15,
   millWx: -1.2,
   bridgeWx: 1.35,
-  boatWx: (T: number) => -4.5 + 13.2 * T,
+  boatWx: (T: number) => -2.1 + 9.6 * T,
 };
 
 const PAR = {sky: 0.15, mtn: 0.30, hills: 0.55, river: 0.75, fg: 1.15};
@@ -160,31 +160,6 @@ export function drawValley(ctx: Ctx, frame: number, W: number, H: number) {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
 
-  // ── SUN (the one RED emphasis) + halo breathe ──
-  {
-    const x = sx(FEATS.sunWx, PAR.sky);
-    const y = sy(0.16, PAR.sky);
-    const breathe = 1 + 0.05 * Math.sin(TAU * 3 * T);
-    const r = 52 * cam.zoom;
-    const halo = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.6 * breathe);
-    halo.addColorStop(0, 'rgba(255,214,140,0.55)');
-    halo.addColorStop(1, 'rgba(255,214,140,0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath(); ctx.arc(x, y, r * 2.6 * breathe, 0, TAU); ctx.fill();
-    ctx.fillStyle = RED;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-    // rays (length shimmer)
-    ctx.strokeStyle = 'rgba(173,64,50,0.8)';
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * TAU + T * 0.35;
-      const len = r * (1.55 + 0.12 * Math.sin(TAU * 2 * T + i));
-      ctx.lineWidth = 3.4;
-      ctx.beginPath();
-      ctx.moveTo(x + Math.cos(a) * r * 1.18, y + Math.sin(a) * r * 1.18);
-      ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
-      ctx.stroke();
-    }
-  }
 
   // ── CLOUDS (drift + engraved) ──
   for (let i = 0; i < 5; i++) {
@@ -211,6 +186,32 @@ export function drawValley(ctx: Ctx, frame: number, W: number, H: number) {
       ctx.moveTo(x - 13, y - 7 * flap);
       ctx.lineTo(x, y + 2);
       ctx.lineTo(x + 13, y - 7 * flap);
+      ctx.stroke();
+    }
+  }
+
+  // ── SUN (the one RED emphasis) + halo breathe ──
+  {
+    const x = sx(FEATS.sunWx, PAR.sky);
+    const y = sy(0.16, PAR.sky);
+    const breathe = 1 + 0.05 * Math.sin(TAU * 3 * T);
+    const r = 52 * cam.zoom;
+    const halo = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.6 * breathe);
+    halo.addColorStop(0, 'rgba(255,214,140,0.55)');
+    halo.addColorStop(1, 'rgba(255,214,140,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(x, y, r * 2.6 * breathe, 0, TAU); ctx.fill();
+    ctx.fillStyle = RED;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    // rays (length shimmer)
+    ctx.strokeStyle = 'rgba(173,64,50,0.8)';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * TAU + T * 0.35;
+      const len = r * (1.55 + 0.12 * Math.sin(TAU * 2 * T + i));
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * r * 1.18, y + Math.sin(a) * r * 1.18);
+      ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
       ctx.stroke();
     }
   }

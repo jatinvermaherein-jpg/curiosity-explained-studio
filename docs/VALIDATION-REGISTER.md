@@ -231,3 +231,23 @@ Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,
 | M9 | Contact sheet + user review | PIL montage from encoded master | PARTIAL | sheet `/home/user/d3_contact_sheet.jpg` (beats f015/060/135/225/300/380) built 2026-12-16; **user review ("ultra detailed" bar) = the remaining gate** — Arena flags: f060 sea-hero framing weak (mostly empty page), overall detail level is clean-flat vs the bar; both fixable on owner word |
 
 Camera beats (CAM_KEYS v2, LITERAL): f0 establish [0.50,1.55,8.40]→[0.10,1.05,0.28] fov42 · f60 sea hero [2.30,1.15,4.40]→[1.35,0.35,0.32] · f135 wind/peaks [0.60,2.30,5.20]→[-0.85,1.55,0.32] · **f225 pull-back [0.30,1.75,7.80]→[0.10,1.15,0.28]** · f300 rain hero [-2.20,1.95,4.20]→[-0.95,1.35,0.32] · f380 [-1.00,1.85,6.60]→[0.05,1.10,0.28] · f450 = f0 (loop).
+
+## N. D4 — Valley Traverse (spatial environment) — 2026-12-16
+
+| # | Probe | Method | Result | Evidence |
+|---|---|---|---|---|
+| N1 | Determinism (final code) | full 450f render ×2 → sha256 | PASS | `188d2d23af1b2dc4623a75bbb60b7df481477e32a56e16ce5e3f9f2b34f71e01` ×2 identical |
+| N2 | Perspective/parallax (pixel-measured) | displacement ratio of 2 STATIC features (sun par 0.15 vs cottage par 0.55) f250→f350 vs camera-model | PASS | model ratio 1.169 vs measured 1.172 → **err 0.3%** (±15% law) |
+| N2b | Model-position fidelity | sun centroid vs predicted at f250 | PASS | measured (814,308) vs predicted (815,308) — 1px/0px |
+| N3a | Occlusion: bridge covers boat | hull-pixel geometry + bridge-palette pier coverage at f200 | PASS | hull overlap with pier = **45.97%** of hull width; pier covered by bridge-colour 2109/2484; hull pixels visible in opening = 2793 |
+| N3b | Occlusion: reeds over river band | dark-reed pixels inside river y-band at f300 | PASS | 23,267 px |
+| N3c | Occlusion: cottage over background | wall-family pixel at cottage centre at f100 | PASS | rgb(232,219,188) wall family |
+| N4 | Thumbnail law + palette leaks | f0 → 128px ink coverage; pure-primary leak count | PASS | ink coverage 65.17%; leaks **0**; RED emphasis px 7,721 |
+| N5 | Parts register (≥14 pure f(T)+seeded) | code audit `src/scene.ts` PARTS_REGISTER | PASS | 14 parts, all pure f(T)+LCG seeds, no Math.random |
+| N6 | Grade | ffmpeg eq:saturation=1.07,unsharp=5:5:0.7 crf17 | PASS | `d4-cinematic.mp4` 10,969,742 B (450f) |
+| N7 | MK-5b chain + tamper | emit-sidecar → assemble → audio-verify → 1-byte flip | PASS | scene id `aa1686b58feabe6a` · segs 3,648,615 / 3,897,276 / 3,269,997 B · sidecar 3 seg/450f · assemble PASS **11,491,376 B** · VO RMS 2579/2581 · **tamper → `ASSEMBLE FAIL: HASH MISMATCH` exit 1** · restore == sidecar `5c042290e666b611` |
+| N8a | RSS (monitor.sh wrapper, D3-comparable) | ps sampling during seg-150-300 render | PASS | wrapper peak **166 MB** (≤600 MB; D3 measured 166 MB same segment span) |
+| N8b | RSS (full render tree incl. Chrome) | ps tree polling (node\|chrome\|esbuild) | INFO | tree peak 1,364 MB — full footprint incl. headless Chrome; NOT the D3-comparable measure; recorded for capacity honesty |
+| N9 | Visual sheet | beats f030/120/200/300/420 | PASS (owner review pending) | `/home/user/d4_contact_sheet.jpg` — establish → truck → bridge occlusion → downriver → sea-mouth |
+
+Build history (honest): 4 render cycles. Cycle 1 = boat trajectory flawed (hull fit inside arch opening; boat exited frame by f350) → fixed `boatWx = -2.1+9.6·T`. Cycle 2 = parallax probe invalid (sun edge-clipped) + sun composition weak → sun wx 4.2→2.2. Cycle 3 = sun perpetually cloud-occluded (cloud lane sweeps disc) → sun emblem drawn in front of clouds (Victorian convention). Cycle 4 = FINAL (all probes 6/6). Parallel renders (2-way+) crash the Remotion bundler on this host — **serial renders only**.

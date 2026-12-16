@@ -29,7 +29,7 @@ _Status: AUTHORIZED 2026-12-16 (owner continuation directive). Owner: Arena. Dev
 ## 5. Acceptance battery (evidence → VALIDATION-REGISTER §N)
 1. parts ≥14, all pure f(T)+seeded (pose-snapshot determinism at T=0.25/0.5/0.75).
 2. **Occlusion proofs (pixel probes):** (a) bridge pixels cover boat pixels at f200±10 · (b) foreground reed pixels cover river-band pixels at f300±10 · (c) cottage occludes hill band at f100±10.
-3. **Perspective/parallax probe:** layer displacement ratios between f060→f100 match declared parallax constants (±15%).
+3. **Perspective/parallax probe (pixel-measured):** displacement ratio of two STATIC features (sun par 0.15 vs cottage par 0.55) between f250→f350 matches the camera-model prediction (±15%); centroid-vs-model positions within ±25px. (Earlier probe pairs f60→f100/f0→f30 rejected: sun edge-clipped / displacement too small.)
 4. f0 128px thumbnail readable + zero palette leaks (PAPER/INK/RED/SAGE/teal probe).
 5. determinism: full render ×2 → identical sha256.
 6. peak RSS ≤ 600 MB (monitor.sh tree sampler).

@@ -213,3 +213,22 @@ Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,
 **D2 fixes recorded (kit git history):** CAM_KEYS v2 (portrait-framing law visible_w ≈ 2·d·tan(fov/2)·0.5625 — plate is 2.6 wide, not a 0.85 book; whole-mechanism beats hold d≈6) · flywheel = smooth rim disc at belt radius (drawGear r0.48 ≠ tangent r0.28) · rev-2 cinematic system (materials/cast shadows/DOF/grade) · `emit-sidecar.mjs` D1 hard-code generalized (`[manifest] [kit]` args, legacy defaults preserved) · empty-string outFile fix (`??`→`||`).
 
 **Performance:** D2 450f rev-2: 360–364 s / 498 MB (heavy materials path accepted; grain-cache optimisation = pixel-invisible, no speed win — ctx.filter/gradients dominate).
+
+## M. D3 — Water Cycle (ULTRA DETAILED) — CHECKPOINT 2026-12-16 (mid-build)
+
+> Status: **IN PROGRESS → user-requested checkpoint.** Scene rev-7 + CAM_KEYS v2 landed; visuals verified.
+> Remaining battery items are listed at the end of this section.
+
+| # | Item | Method | Result | Evidence |
+|---|------|--------|--------|----------|
+| M1 | PARTS_REGISTER 18 parts | `production/kits/water-cycle-kit/src/scene.ts` (rev-7) | PASS | code + stills `d3-v7-f0.png`, `d3-v7-f280.png` |
+| M2 | hydro-kernel 28/28 | `src/kernel/hydro-kernel.test.mjs` (tsc strict → run) | PASS | test log 2026-12-16 |
+| M3 | depth-order audit rev-B | `tools/depth-audit.mjs` (exact geometry; z = physical depth intent) | PASS | 97 strict-order OK, 6 declared ties, 0 FAIL |
+| M4 | Battery item 4 LITERAL (f225 = whole cross-section readable) | CAM_KEYS v2 pull-back @f225 | PASS | `d3-v8-f225.png` — peaks/rain/cloud, river→sea, aquifer+seep, fossils, sun, wind all in frame |
+| M5 | Determinism (final code) | full 450f render ×2 → sha256 | PASS | `7a440b3ae40cbf7ad53c714ce71fca1fffa8ccec5a62f132bf8c2c1533acc21b` ×2 identical |
+| M6 | Grade | ffmpeg eq:saturation=1.07,unsharp=5:5:0.7, crf17 | PASS | `d3-cinematic.mp4` 12,192,859 B |
+| M7 | MK-5b chain | 3 segs + emit-sidecar + assemble + tamper | PARTIAL | `productions/d3-segments/seg-0-150.mp4` ✓ (3,523,544 B); `seg-150-300.mp4` SUSPECT (aborted mid-write — re-render); seg-300-450 + sidecar + assemble + tamper pending |
+| M8 | RSS ≤ 600 MB | /proc sampler over render tree | PENDING | sampler must scan chrome+node tree (first sampler caught its own grep = 3 MB, invalid) |
+| M9 | Contact sheet f10/35/55/85/115/135-equiv + user review | PIL montage | PENDING | user review ("ultra detailed" bar) pending |
+
+Camera beats (CAM_KEYS v2, LITERAL): f0 establish [0.50,1.55,8.40]→[0.10,1.05,0.28] fov42 · f60 sea hero [2.30,1.15,4.40]→[1.35,0.35,0.32] · f135 wind/peaks [0.60,2.30,5.20]→[-0.85,1.55,0.32] · **f225 pull-back [0.30,1.75,7.80]→[0.10,1.15,0.28]** · f300 rain hero [-2.20,1.95,4.20]→[-0.95,1.35,0.32] · f380 [-1.00,1.85,6.60]→[0.05,1.10,0.28] · f450 = f0 (loop).

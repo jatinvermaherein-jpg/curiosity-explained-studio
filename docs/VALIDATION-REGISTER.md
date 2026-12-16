@@ -216,8 +216,7 @@ Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,
 
 ## M. D3 — Water Cycle (ULTRA DETAILED) — CHECKPOINT 2026-12-16 (mid-build)
 
-> Status: **IN PROGRESS → user-requested checkpoint.** Scene rev-7 + CAM_KEYS v2 landed; visuals verified.
-> Remaining battery items are listed at the end of this section.
+> Status: **M7 + M8 CLOSED 2026-12-16 (live execution after audit). M9 contact sheet DONE — user review = the final gate.**
 
 | # | Item | Method | Result | Evidence |
 |---|------|--------|--------|----------|
@@ -227,8 +226,8 @@ Battery v3 on reassembled output (53,903,026 B): 8/8 PASS — thumbnail ink 335,
 | M4 | Battery item 4 LITERAL (f225 = whole cross-section readable) | CAM_KEYS v2 pull-back @f225 | PASS | `d3-v8-f225.png` — peaks/rain/cloud, river→sea, aquifer+seep, fossils, sun, wind all in frame |
 | M5 | Determinism (final code) | full 450f render ×2 → sha256 | PASS | `7a440b3ae40cbf7ad53c714ce71fca1fffa8ccec5a62f132bf8c2c1533acc21b` ×2 identical |
 | M6 | Grade | ffmpeg eq:saturation=1.07,unsharp=5:5:0.7, crf17 | PASS | `d3-cinematic.mp4` 12,192,859 B |
-| M7 | MK-5b chain | 3 segs + emit-sidecar + assemble + tamper | PARTIAL | `productions/d3-segments/seg-0-150.mp4` ✓ (3,523,544 B); `seg-150-300.mp4` SUSPECT (aborted mid-write — re-render); seg-300-450 + sidecar + assemble + tamper pending |
-| M8 | RSS ≤ 600 MB | /proc sampler over render tree | PENDING | sampler must scan chrome+node tree (first sampler caught its own grep = 3 MB, invalid) |
-| M9 | Contact sheet f10/35/55/85/115/135-equiv + user review | PIL montage | PENDING | user review ("ultra detailed" bar) pending |
+| M7 | MK-5b chain | 3 segs + emit-sidecar + assemble + tamper | PASS (2026-12-16) | segs 3,523,544 / 3,812,551 / 3,754,410 B (seg-150-300 re-rendered — old file SUSPECT, discarded) · `d3-manifest.json` specHash `fa01b4420f907d23` · sidecar 3 segs/450f · assemble PASS 11,151,760 B · VO fidelity RMS 2579/2581 · **tamper: 1-byte flip → `ASSEMBLE FAIL: HASH MISMATCH`, exit 1** · restore hash == sidecar |
+| M8 | RSS ≤ 600 MB | monitor.sh over render tree (seg renders) | PASS (2026-12-16) | peaks **145 MB** (seg-150-300) / **166 MB** (seg-300-450) — far under ceiling |
+| M9 | Contact sheet + user review | PIL montage from encoded master | PARTIAL | sheet `/home/user/d3_contact_sheet.jpg` (beats f015/060/135/225/300/380) built 2026-12-16; **user review ("ultra detailed" bar) = the remaining gate** — Arena flags: f060 sea-hero framing weak (mostly empty page), overall detail level is clean-flat vs the bar; both fixable on owner word |
 
 Camera beats (CAM_KEYS v2, LITERAL): f0 establish [0.50,1.55,8.40]→[0.10,1.05,0.28] fov42 · f60 sea hero [2.30,1.15,4.40]→[1.35,0.35,0.32] · f135 wind/peaks [0.60,2.30,5.20]→[-0.85,1.55,0.32] · **f225 pull-back [0.30,1.75,7.80]→[0.10,1.15,0.28]** · f300 rain hero [-2.20,1.95,4.20]→[-0.95,1.35,0.32] · f380 [-1.00,1.85,6.60]→[0.05,1.10,0.28] · f450 = f0 (loop).

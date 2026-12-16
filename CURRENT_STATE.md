@@ -1,40 +1,49 @@
 # CURRENT STATE
 
-> **Where we are:** Session-002 CLOSED (accepted 2026-12-14). Session-003 OPEN — engineering pre-work MK-1..MK-6 PASS (register §J); **D1 Antique Book Milestone 1 COMPLETE + visual passes 2–3 USER-ACCEPTED** (register §K/K.1/K.2) — assembled demo live. Git pushed to GitHub (`0dcb054`).
-**Authoritative status snapshot. Updated at every substantial milestone.** Last update: 2026-12-15 (Motion Kernel v2 36/36 PASS · ManimCE 0.22.1 Cairo bench PASS deterministic · iArt skills 7 installed · Colab C1-C4/C6-C7 PASS [C5 SKIPPED by user] · org ADR-0022 + team assignments live · HF Space registered).
+> **Where we are:** Session-003 OPEN. **Stage 5 (D1+D2) CLOSED, both USER-ACCEPTED.** Stage 6 IN PROGRESS: **D3 Water Cycle mid-build** (register §M; M1–M6 PASS, M7 executing). ASoIaF SDDM boot-animation pack COMPLETE + delivered 2026-12-16. Git `main` **`18f15fc`** pushed clean.
+**Authoritative status snapshot. Updated at every substantial milestone.** Last update: **2026-12-16** (live audit — full detail in `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md`).
 
 ## Phase
-**Studio development.** Stages 0–1 CLOSED. Stage 3 (migration validation) CLOSED 2026-12-14. **D1 Antique Book (Stage-5-class deliverable) Milestone 1 delivered** — six ADR-0016 primitives + rendered demo + MK-5b integration (assembled output passing its tests). **Direction (ADR-0018): genuine 2D + 2.5D only, 50/50 runtime-share target.** Next: **D2 mechanism-kit scene build (kernel v2 landed 36/36)** → PixiJS bench (A1) + skills verification (A2) in parallel → provision free GPU lanes (HF ZeroGPU + Colab bridge) & run E1/E2 benchmarks → chapter-2 captions/VO, MK-7..9, PixiJS bench.
+**Studio development.** Stages 0–1 CLOSED-in-fact (Stage 1 formally remains open) · Stage 3 CLOSED · **Stage 5 CLOSED 2026-12-15** (D1 Antique Book + D2 Mechanical System, both user-accepted with batteries 8/8) · **Stage 6 IN PROGRESS** (D3 Water Cycle = active build; D4/D5 queued). Direction: **ADR-0018 amended by ADR-0023 = 80% 2.5D / 20% 2D runtime-share** (approved 2026-12-15).
 
 ## What exists and works right now
 | Item | Status | Evidence |
 |---|---|---|
-| Monorepo + governance + registers | [Verified] | git (HEAD `f85183b`, pushed to GitHub) |
-| Legacy production pipeline (reelforge 7.4, build_check, sprite/card pipelines, Remotion kit) | [Verified] — Reels 01–08 | `PRODUCTION-STATE.md` |
-| **Motion Kernel TS — six ADR-0016 primitives** (project, pageGrid/pointAtU bend, hinge, strip-mesh curl, shadow/shade, camera target fn) | [Verified] tests 9/9 | `production/kits/antique-book-kit/src/kernel/` |
-| **D1 Antique Book demo** (450f@30, 1080×1920) | [Measured] acceptance battery v2 ALL PASS | register §K/K.1 |
-| **MK-5b integration (OPERATIONAL)** — emit-sidecar.mjs → assemble.py → audio-verify.py; VO byte-passthrough; tamper loud-reject | [Measured] on assembled output (53,408,608 B) | register §K |
-| Session-002 validation register (A–I) + reviews + MANIFEST correction | [Verified] accepted | `docs/VALIDATION-REGISTER.md` |
-| External Resource Register (12 shortlist + X1–X6 discoveries; GSAP licence verified) | [Verified] | `docs/EXTERNAL-RESOURCE-REGISTER.md` |
-| Google Drive connector + agent bridge | [Verified] | `docs/EXTERNAL-SERVICES.md` |
-| GitHub remote + deploy key (jatinvermaherein-jpg/curiosity-explained-studio) | [Verified] pushed `main` → `f85183b` | git log / remote |
+| Monorepo + governance + registers | [Verified] | git `18f15fc`, pushed to GitHub |
+| Motion Kernel P1–P6 (ADR-0016) | [Verified] PRODUCTION-VALIDATED | `kernel.test.mjs` 9/9 (re-run 12-16) |
+| Motion Kernel v2 mechanical fns (ADR-0021) | [Verified] PRODUCTION-VALIDATED | `mech-kernel.test.mjs` 36/36 (re-run 12-16) |
+| hydro-kernel (D3) | [Verified] TESTED | 28/28 (re-run 12-16, tsc strict) |
+| **D1 Antique Book demo** | [Measured] USER-ACCEPTED ×3 | battery v3 8/8, register §K–K.2, `d1-assembled.mp4` 53,903,026 B |
+| **D2 Mechanical System demo** | [Measured] USER-ACCEPTED | battery 8/8, register §L, `d2-cinematic.mp4` 19,054,135 B |
+| **D3 Water Cycle (ultra detailed)** | [Measured] IN PROGRESS | register §M M1–M6; `d3-cinematic.mp4` 12,192,859 B; determinism `7a440b3a…`×2 |
+| **ASoIaF SDDM boot pack** (6 deliverables + QA) | [Measured] DELIVERED | `ASoIaF_Studio_Outputs.zip` 92,051,132 B → Drive `1_eYy74Tb9aqAODcwOWwe5u6oREL0UbIb` |
+| MK-5b integration chain | [Measured] PRODUCTION-VALIDATED | D1+D2 assembled outputs, tamper loud-reject |
+| ManimCE 0.22.1 Cairo bench | [Measured] deterministic | `experiments/manim-bench/` (`d1349a6a` / `388e57b7` ×2) |
+| Colab direct CLI path (official google-colab-cli 0.8.1) | [Measured] TESTED | C1–C4/C6/C7, T4 ×4, sha `ee57e9e9…` identical ×3 |
+| iArt MIT skills ×7 installed | [Verified] discovery | `.claude/skills/` |
+| Google Drive connector + Railway MCP bridge | [Verified] | daily use; bus serves 30+ messages |
+| **Six owner-requested status reports** | [Verified] | `docs/reports/*-STATUS-*.md` + `AGENT-WORK-AND-ASSIGNMENT-REPORT.md` (2026-12-16) |
 
 ## What is NOT yet done (honest)
-- PixiJS (Experiment B) numeric benchmark — source-inspected only, bench deferred.
-- Chapter-2 scene / caption+VO creative layer on D1 (demo muxes an integration-fixture VO).
-- MK-7..MK-9 (gate profiles, gen-spec --out+stamps, determinism harness) — scheduled, not started.
-- Security: bridge-secret **rotation PENDING owner decision** (runbook ready; never claim rotated/remediated).
+- D3 battery M7–M9 (MK-5b chain re-run, RSS sampler, contact sheet + owner review) — **in execution**.
+- PixiJS Experiment B numeric bench — assigned (A1, Claude 1); not started.
+- ManimCE production integration — assigned (A4, Claude 1, sequenced after A1).
+- MK-7..MK-9 (gate profiles, gen-spec stamps, determinism harness) — planned.
+- Colab C5 GPU smoke — **skipped by owner order 2026-12-15**; script ready.
+- HF ZeroGPU deploy — awaiting user token decision (Space registered PRIVATE).
+- Security: bridge-secret **rotation PENDING owner decision** (runbook ready; never claim rotated).
 - D6 caption_metrics.py legacy defect (work order, non-blocking).
-- Infra: **zero-spend policy (ADR-0020)** — no billing/credit cards ever. Free stack decided: HF ZeroGPU ×2 + Colab T4 (bridge) + Drive glue; CPU renders stay canonical here. GPU lanes not yet provisioned (HF account good-standing >30 days check pending).
 
 ## Pending authorizations / user actions
-1. Bridge-secret rotation scheduling (owner decision; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).
-2. Nothing else blocks current work.
+1. Bridge-secret rotation FLIP scheduling (30 s restart window; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).
+2. HF Space token/credentials decision (deploy step).
+3. (Optional) C5 GPU smoke on free T4 — currently skipped by your order.
 
 ## Next actions (in order)
-1. Stage-2 candidates on user word: PixiJS numeric bench (isolated) · chapter-2 scene (captions/VO) · sidecar emitter automation.
-2. MK-7..MK-9 interleave.
-3. D2+ demos per ADR-0016 primitive-growth rule (evidence-driven expansion only).
+1. **D3 completion:** M7 MK-5b chain → M8 RSS → M9 sheet → owner review ("ultra detailed" bar).
+2. MK-7..MK-9 interleave; then D4 (spatial environment) + D5 (scene→illustration) slate.
+3. Collaborator lanes (queued behind usage limits): A1 PixiJS bench → A4 ManimCE kit (Claude 1); A2 wrap → A3-2 → A5 components (Claude 2).
+4. Fresh-agent restoration + independent-video test (Stage 11) after Stage 8.
 
 ## Environment notes (current sandbox)
-2 vCPU / ~2 GB RAM / no GPU / Debian 13 / Python 3.13 / Node 20 / Remotion 4.0.537 (D1 kit) + 4.0.231 (legacy) / ffmpeg via imageio binary. Render RAM measured: D1 segments peak 493–507 MB [Measured]. PYTHONPATH=/home/user/.pydeps + PATH=/home/user/bin required for legacy python/ffmpeg.
+2 vCPU / ~2 GB RAM / no GPU / Debian 13 / Python 3.13.18 / Node v20.20.2 / Remotion 4.0.537 (kits) + 4.0.231 (legacy) / ffmpeg n9.0.2 via `/home/user/bin` (no ffprobe, no -vsync) / ManimCE 0.22.1 `/home/user/.manim-tools` / google-colab-cli 0.8.1 `/home/user/.colab-tools`. `/tmp` wipes on restart: recompile kernel builds (`/tmp/kbuild`, `/tmp/mkbuild`, `/tmp/hydrobuild`) before test suites. Legacy python: `PYTHONPATH=/home/user/.pydeps` + `PATH=/home/user/bin`.

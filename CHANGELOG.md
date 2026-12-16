@@ -28,3 +28,11 @@ All notable changes to the studio. Keep-a-Changelog style. Versions: repo founda
 - `production/kits/airplane-remotion-kit/`: completed runtime companions (src/Root.tsx, src/index.ts, package.json, tsconfig.json, vo-words.json) per register D4; generated assets-manifest.json + frame-ranges.json via spec-tool.
 - FAILURE-ARCHIVE: connector-deletion incident, bridge 502, engine hardcoded-path rule.
 - ONBOARDING.md: PYTHONPATH=/home/user/.pydeps requirement noted (non-legal edit).
+
+## 2026-12-15 — Stage 5 CLOSED (D1+D2 user-accepted)
+- D2 mechanism-kit scene v1 (`279e1f6`) → rev-2 cinematic (`d4b5e69`) → battery close (`d04c195`, 8/8 incl. depth-audit rev-C + MK-5b tamper). ADR-0022 (org: Arena Production Lead) + ADR-0023 (80/20 runtime-share approved). A3 released to collaborators (`2350893`).
+
+## 2026-12-16 — D3 checkpoint + ASoIaF pack + status audit
+- D3 water-cycle kit rev-7 + CAM_KEYS v2 (`642b9ce`): kernel 28/28, depth-audit 97/6/0, determinism `7a440b3a…`×2, f225 literal; M7 partial at user-requested checkpoint (`docs/D3-CHECKPOINT-2026-12-16.md`, `18f15fc`).
+- ASoIaF SDDM boot-animation pack DELIVERED: 6 deliverables + 5 QA sheets + `ASoIaF_Studio_Outputs.zip` 92,051,132 B (sha256 `192cac87…13a002b7`) → Drive `1_eYy74Tb9aqAODcwOWwe5u6oREL0UbIb`.
+- Owner status audit executed: six reports in `docs/reports/` + canonical records refreshed (CURRENT_STATE, WIP-STATE, MASTER-ROADMAP, SESSION-LOG, TEAM-ASSIGNMENTS A4/A5, ANIMATION-LAB-STATE). Live test re-run: kernel 9/9 · mech 36/36 · hydro 28/28.

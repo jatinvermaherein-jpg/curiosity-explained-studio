@@ -17,6 +17,7 @@ Navigation map for agents. If you need knowledge, find it here first. Update thi
 | External services & auth | `docs/EXTERNAL-SERVICES.md` |
 | Channel doctrine (style, motion, captions, retention, voice) | `docs/doctrine/` (migrated CONTENT-SEA) |
 | Pre-kickoff technical reports & animation proposal | `docs/reports/` |
+| **2026-12-16 status reports** (audit, agent work/assignments, animation capability, external resources, Colab direct, free-compute) | `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md` + siblings `*-STATUS.md`, `AGENT-WORK-AND-ASSIGNMENT-REPORT.md` |
 | Tools / skills / engines / capabilities | `registry/*.md`, `registry/dependencies/` |
 | Environment validation | `tools/environment_doctor.py` |
 | Benchmarks / experiments / failures | `BENCHMARK-ARCHIVE/`, `EXPERIMENT-LOGS/`, `FAILURE-ARCHIVE/` |

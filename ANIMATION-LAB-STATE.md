@@ -1,49 +1,55 @@
 # ANIMATION LAB STATE — Curiosity Animation Lab
 **The permanent R&D department.** Updates after every experiment, benchmark, or release-gate change. Charter: `labs/animation-lab/README.md` · demos: `labs/animation-lab/DEMOS.md`.
+**Last update: 2026-12-16** (live audit; see `docs/reports/ANIMATION-CAPABILITY-STATUS.md`).
 
 ## Capability release board
 | Capability | Stage | Evidence | Next gate |
 |---|---|---|---|
-| Motion Kernel — hinge/pivot rig | [Proposed] | — | implement for D1 (Stage 5) |
-| Motion Kernel — strip-mesh page curl | [Proposed] | — | D1 |
-| Motion Kernel — projection camera | [Proposed] | — | D1 |
-| Motion Kernel — corner-pin/homography morph | [Proposed] | — | D1 |
-| Motion Kernel — gear train / crank-slider | [Proposed] | — | D2 |
-| Motion Kernel — springs/motion curves | [Proposed] | — | D1/D2 |
-| Motion Kernel — verlet paper/cloth | [Proposed] | — | D3 |
-| Motion Kernel — particles | [Proposed] | — | D3 |
-| Motion Kernel — selective fluid/phenomena approximations | [Proposed] | — | D3 |
-| Asset Foundry v1 (part-gen, key, pivot registry) | [Proposed] | white-key pipeline exists [Verified legacy] | D1 asset batch |
+| Motion Kernel — project/camera target fn (P1) | **Production Approved** | kernel 9/9; D1 accepted | — |
+| Motion Kernel — page/cover geometry + bend (P2) | **Production Approved** | D1 end-state MAD 4.2 | — |
+| Motion Kernel — hinge (P3) | **Production Approved** | D1 battery #2 | — |
+| Motion Kernel — strip-mesh curl (P4) | **Production Approved** | D1 page turns (genuine deformation) | — |
+| Motion Kernel — shadows/shade one-pass (P5) | **Production Approved** | D1 battery #5 | — |
+| Motion Kernel — gear/crank/link/dial fns (ADR-0021) | **Production Approved** | mech-kernel 36/36; D2 accepted | — |
+| Motion Kernel — hydro fns (evap/rain/flow/seep, T(t) purity) | **Validated (tests)** | hydro-kernel 28/28; D3 render deterministic | D3 user acceptance |
+| Verlet paper/cloth | [Proposed] | — | demonstrated need (none yet) |
+| Particles | **Validated (in D3 build)** | evap/rain/ember systems, seeded | D3 acceptance |
+| Selective fluid/phenomena approximations | **Validated (in D3 build)** | sea swell, flowDash, seep | D3 acceptance |
+| Asset Foundry v1 (part-gen, key, pivot registry) | **Validated (legacy pipeline)** | sprite-bake 38/38 deterministic | formal release |
 | Distribution validator + budget governor | [Proposed] | — | Stage 7 |
-| Deterministic frame-shard rendering tests | [Proposed] | Remotion frame-purity [Verified] | Stage 7 |
+| Deterministic frame-shard rendering tests | [Verified pattern] | D1/D2/D3 double-render sha-identical | Stage 7 harness (MK-9) |
+| ManimCE scientific-graphics lane | **Benchmarked** | Cairo bench `d1349a6a`/`388e57b7` ×2, 2.2 s/124 MB | A4 manim-science-kit (assigned) |
+| PixiJS textured-mesh lane | [Proposed] | source-inspected only | A1 numeric bench (assigned) |
 
-## Engine assessment board (source-audited 2026-12-14; see `registry/engines.md`)
+## Engine assessment board
 | Engine | Status | Notes |
 |---|---|---|
-| Remotion 4.0.231 | [Verified] working (2,133-frame render measured) | upgrade path 4.0.537 [Untested] |
-| reelforge 7.4 | [Verified] working | assembler |
-| FFmpeg (imageio v9.0.2) | [Verified] working | aac-mux recipe = documented failure mode |
-| Python frame-bake (PIL/numpy/cv2) | [Untested] as scene engine | legacy sub-anim bakes [Verified] |
-| anatomy mechanism kit | [Untested] in our identity | MIT · code present · needs headless capture harness |
-| anidoodle engine v0.10.2 | [Untested] | code present; **provisioning (npm i) authorized post-licence audit** |
-| cinematic Skia board | [Unavailable] | skia-python not installed; install authorized post-audit |
-| huashu parametric clips | [Untested] | grammar cookbook adopted (docs); renderer not adopted |
-| Three.js (SwiftShader) | [Untested] | selective 3D only; CPU cost unknown [Estimated] |
+| Remotion 4.0.537 | [Verified] PRODUCTION-VALIDATED | D1/D2/D3 kits |
+| Remotion 4.0.231 (legacy) | [Verified] | airplane kit; divergence preserved (ADR-0017) |
+| reelforge 7.4.0 | [Verified] PRODUCTION-VALIDATED | assembler + QC gate |
+| FFmpeg n9.0.2 (imageio) | [Verified] | no ffprobe/-vsync on box |
+| Python frame-bake (PIL/numpy) | [Verified] PRODUCTION-VALIDATED | D3/D4/ASoIaF pipelines, seam MAD 0.0 loops |
+| ManimCE 0.22.1 (Cairo CPU) | [Tested] | deterministic bench; integration = A4 |
+| PixiJS | [Untested] | bench = A1 |
+| anidoodle engine v0.10.2 | [Untested] | code present; provisioning authorized post-audit |
+| cinematic Skia board | [Unavailable] | skia-python not installed |
+| Three.js (SwiftShader) | [Untested] | selective-3D only; out of current scope (ADR-0018) |
 
-## Demo slate (approved — kickoff §5)
+## Demo slate
 | Demo | Theme | Status |
 |---|---|---|
-| D1 | Antique book: approach → cover opens on spine → pages bend/turn → camera follows → page flattens to full-screen illustration | [Proposed] Stage 5 |
-| D2 | Mechanical system: coupled gears/levers/pistons operating | [Proposed] Stage 5 |
-| D3 | Scientific phenomenon: continuous natural process (fluids/particles/cause-effect) | [Proposed] Stage 6 |
-| D4 | Spatial environment: perspective + depth + occlusion + camera through world | [Proposed] Stage 6 |
-| D5 | Scene→illustration transformation with further animation | [Proposed] Stage 6 |
-Each demo package requires: source · assets · animation spec · dependencies · render commands · final video · performance measurements · visual evaluation · reusable components · known limitations. **No slideshow demos labeled as genuine animation.**
+| D1 | Antique book | ✅ **USER-ACCEPTED** (3 visual passes; battery v3 8/8) |
+| D2 | Mechanical system | ✅ **USER-ACCEPTED** ("mechanism is perfect"; rev-2 "pass"; battery 8/8) |
+| D3 | Water cycle (ultra detailed) | 🔄 **IN PROGRESS** (M1–M6 PASS; M7–M9 executing; user checkpoint 2026-12-16 honored) |
+| D4 | Spatial environment (perspective/depth/occlusion/camera) | ⬜ queued (Stage 6) |
+| D5 | Scene→illustration transformation | ⬜ queued (Stage 6) |
+Each demo package requires: source · assets · spec · dependencies · render commands · final video · performance measurements · visual evaluation · reusable components · known limitations. **No slideshow demos labeled as genuine animation.**
 
 ## Benchmarks & experiments
-- Baseline environment record: `BENCHMARK-ARCHIVE/2026-12-14-environment-baseline.md` [Measured]
-- Legacy render benchmark: 2,133 frames / 390 s = 5.44 fps, peak RAM ≈ 1.16 GB [Measured 2026-12-14]
-- Experiment logs: `EXPERIMENT-LOGS/` (empty — first entry expected at D1 spike)
+- Baseline: `BENCHMARK-ARCHIVE/2026-12-14-environment-baseline.md` + `docs/RENDER-BENCHMARK-BASELINE.md` (B1–B10).
+- ManimCE Cairo bench (2026-12-15): 2.2 s / 124 MB / deterministic [Measured].
+- ASoIaF frame-bake pack (2026-12-16): 150f PNG packer 63 MB ≤80 constraint; 4 seamless-loop MAD 0.0 proofs [Measured].
+- Experiment logs: `EXPERIMENT-LOGS/` · failures: `FAILURE-ARCHIVE/`.
 
 ## Lab backlog (unordered)
-Seeded randomness discipline for determinism (ADR-0013) · double-render diff harness · contact-sheet + motion-glitch QC adoption (stick-scene taxonomy) · geometry-audit adoption (anatomy discipline) · foley synthesis module unification · spec v3 schema draft · provisioning audits (anidoodle deps / skia-python).
+MK-7..MK-9 (gate profiles, gen-spec --out stamps, determinism harness) · double-render diff harness formalization · contact-sheet + motion-glitch QC adoption · geometry-audit adoption · foley synthesis module · spec v3 schema · PixiJS verdict integration (A1) · ManimCE component kit (A4) · component library extraction (A5).

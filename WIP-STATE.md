@@ -36,3 +36,10 @@
 **SESSION 002: CLOSED — migration validation and independent audit accepted.**
 **SESSION 003: OPEN — Animation Lab engineering pre-work (MK-1..MK-5 + VO-audio + parallax emphases).**
 **D1: NOT STARTED — awaiting MK-1 through MK-5 acceptance.**
+
+## SESSION-003 CURRENT (2026-12-16)
+- **TASK D3-WATER-CYCLE — 🔄 ACTIVE (Arena).** Ultra-detailed water cycle (user-chosen), register §M. M1–M6 PASS (kernel 28/28, depth-audit 97/6/0, determinism 7a440b3a…×2, d3-cinematic.mp4 12,192,859 B). NOW: M7 MK-5b chain (seg-150-300 RE-RENDER — old file SUSPECT, aborted mid-write; never reuse) → seg-300-450 → sidecar → assemble → tamper → M8 RSS sampler (scan chrome+node tree) → M9 contact sheet + owner review. Kit: production/kits/water-cycle-kit/ (scene.ts rev-7, CAM_KEYS v2). NEXT: owner review → D4/D5 slate. BLOCKER: none.
+- **TASK ASOIAF-PACK — ✅ DONE 2026-12-16.** 6 deliverables + 5 QA sheets + ASoIaF_Studio_Outputs.zip 92,051,132 B (sha256 192cac87…13a002b7) → Drive 1_eYy74Tb9aqAODcwOWwe5u6oREL0UbIb. All probes + visual QA pass; 4 defects found & fixed (heal box sword-preserve x130–1120 final).
+- **TASK STATUS-REPORT-2026-12-16 — ✅ DONE.** Six reports in docs/reports/ (CURRENT-STUDIO-STATUS, AGENT-WORK-AND-ASSIGNMENT, ANIMATION-CAPABILITY-STATUS, EXTERNAL-RESOURCES-INTEGRATION-STATUS, COLAB-DIRECT-INTEGRATION-STATUS, FREE-COMPUTE-ARCHITECTURE-STATUS) + canonical records refreshed (CURRENT_STATE, this file, MASTER-ROADMAP, CHANGELOG, SESSION-LOG, TEAM-ASSIGNMENTS A4/A5, ANIMATION-LAB-STATE).
+- **COLLABORATOR QUEUE (delivered; lanes resume into them):** Claude 1 = A1 PixiJS bench → A4 manim-science-kit · Claude 2 = A2 wrap + A3-2 dial/lever + review → A5 component library. File ownership + acceptance in docs/TEAM-ASSIGNMENTS.md. Both lanes currently at platform usage limits (owner-confirmed) — Arena continues solo meanwhile.
+- **OPEN OWNER ITEMS:** bridge-secret rotation FLIP (SEC-1) · HF Space token decision · (optional) Colab C5 GPU smoke (skipped by order 2026-12-15).

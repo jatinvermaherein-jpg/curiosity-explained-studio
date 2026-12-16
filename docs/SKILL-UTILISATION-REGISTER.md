@@ -29,3 +29,16 @@ _Authorized by owner master governance update 2026-12-16 §3.3. One row per appr
 2. After the task, add test evidence (file path / commit) or mark the contribution "no measurable effect".
 3. A2 (Claude 2) skill-integration report feeds this register — Arena commits its findings; rows update via append-only corrections.
 4. Reconciliation happens at each Lab checkpoint: rows with no use after N cycles are re-triaged (keep installed vs defer), never deleted silently.
+
+## D. Reconciliation 2026-12-16 (late doc audit) — "are all skills merged?" = NO, honestly
+| Class | Count | Detail |
+|---|---|---|
+| PRODUCTION-VALIDATED external skills | **0** | nothing external has passed the full ladder into a shipped deliverable |
+| ADOPTED PATTERN (docs-level) | 2 | stick-scene QC taxonomy · huashu film_gate/subzone_gate philosophy (candidate INTEGRATE rows in A2 audit; not yet run) |
+| INSTALLED (7 × iArt MIT) | 7 | per-file call logging starts from the next task (§A note) |
+| LICENCE-CLEARED, reference-only | 1 | haidrrrry (MIT, needs rules diff) |
+| TECHNIQUES-ONLY | 1 | digitalsamba (qc report-only rule) |
+| DEFERRED (licence) | 2 | remotion-dev/skills (no licence) · GSAP (proprietary terms) |
+| REJECTED | 4 | 2 × non-commercial + 2 × insecure MCP |
+| PENDING | 2 | pixijs-skills (bundles with A1 — now Arena's) · Manim extensions (A4 may surface) |
+Standing owner law holds: **do not claim every skill has been integrated.**

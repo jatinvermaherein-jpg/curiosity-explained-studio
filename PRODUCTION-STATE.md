@@ -24,7 +24,7 @@
 
 ## In flight / next production work
 - **WW1 long-form v2.4** (script frozen in legacy `productions/ww1-start/`): claim-verdict merge → `claim-sheet-longform-v2.csv` → script review (8:30–9:00 pacing) → user VO. Long-form pipeline components = Stage 10.
-- **T3 Remotion kit** shipped (kit `1Lg6MIRfGMvFnK7lCXXnrZ93AGbfXnZcn` · demo `1azTrUfEwff8JfYcLDc9K39IQgcAbJKAV`); Claude motion review owed (bus `1c68233c73d9`).
+- **T3 Remotion kit** shipped (kit `1Lg6MIRfGMvFnK7lCXXnrZ93AGbfXnZcn` · demo `1azTrUfEwff8JfYcLDc9K39IQgcAbJKAV`); Claude motion review **RECEIVED** (`docs/reports/REMOTION-KIT-V1-MOTION-REVIEW.md`, answers bus `1c68233c73d9`).
 - Next NEW video in the new system = Stage 8 (after Motion Kernel release v1).
 
 ## Binding production laws (pointers)

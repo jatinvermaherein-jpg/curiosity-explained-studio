@@ -45,3 +45,12 @@
 - **OPEN OWNER ITEMS:** bridge-secret rotation FLIP (SEC-1) · HF Space token decision · (optional) Colab C5 GPU smoke (skipped by order 2026-12-15).
 - **2026-12-16:** governance/release framework batch complete (see CHANGELOG + ADR-0024/0025). ACTIVE: D4 valley-kit battery (renders A/B → grade → MK-5b chain → probes → sheet). QUEUED: D5 spec → Colab runbook → MK-7–9. Owners: A1+A4 = Claude 1, A2+A3-2+A5 = Claude 2 (both at usage limits — queued in outbox), D4/D5/integration = Arena.
 - **2026-12-16 (D4 closed):** valley-kit battery 6/6 PASS (register §N); artifacts d4-cinematic 10,969,742 B + d4-assembled 11,491,376 B + contact sheet. ACTIVE: D5 scene↔illustration spec+kit. Owner gates: D3 M9 verdict + D4 N9 verdict.
+
+## SESSION-003 CURRENT (2026-12-16 LATE): TASK DOC-AUDIT-SYNC ✅ DONE — answers inside
+Owner: "read ech and every docs line by line and scyn all… are you sure what is left? all benchmarks done? everything ok? all skills merged" + both Claude lanes BLOCKED on usage limits.
+- ✅ 110 docs / 10,032 lines read line by line; 18 stale-state items SYNCED (list in `docs/reports/DOC-AUDIT-LATE-2026-12-16.md` §1).
+- **WHAT IS LEFT** = owner verdicts ×4 (D4 N9 · D5 P8 · corrected D2 · corrected D3) + SEC-1 FLIP + HF token · engineering: **A1 PixiJS bench (Arena picking up — the one un-run benchmark)**, A3-1 gearcrank (Claude 1), A4 ManimCE kit (Claude 1), A5 components (Claude 2), ⑧ integration → ⑨ unified engine → ⑩ first Short, Colab E1 (unblocked) / E2 (owner-gated), restore drill, fresh-agent gate.
+- **BENCHMARKS ALL DONE? NO** — A1 outstanding (E1/E2 queued; everything else measured).
+- **SKILLS ALL MERGED? NO** — 0 external at PRODUCTION-VALIDATED; 2 patterns adopted; 7 installed (logging starts next task); 4 rejected; rest deferred/pending.
+- ✅ 2026-12-16 (earlier): D2 F1–F3 (battery 8/8, §L2) · D3 C1–C5 (battery 8/8, §M2) · MK-7/8/9 (§J2) · T4/C5 PASS · all pushed (`13ecefc`).
+- 🔜 NEXT: A1 PixiJS numeric benchmark (Arena) → bench report + adopt/defer ADR → Colab E1 batch. D4/D5/corrected verdicts = owner queue.

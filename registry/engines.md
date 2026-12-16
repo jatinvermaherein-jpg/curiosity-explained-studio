@@ -8,10 +8,11 @@ Release gates: Experimental → Benchmarked → Validated → Production Approve
 | **FFmpeg (imageio)** | v9.0.2 | mux/encode/grade/compositing | Production | **Production Approved** |
 | **Python bake (PIL/numpy/cv2)** | — | sprite/sub-anim baking; future frame-bake scene engine | Production (bakes) / Lab (frame-bake engine) | bakes **Production Approved**; frame-bake engine = [Untested] |
 | **faster-whisper** | 1.2.1 | VO word timings | Production | **Production Approved** |
-| Motion Kernel (TS on Remotion) | — | rigs/physics/deform/camera primitives | Lab → Production | **[Proposed]** (Stage 5 onward; per-primitive gates) |
+| Motion Kernel (TS on Remotion) | P1–P6 + ADR-0021 + hydro | rigs/physics/deform/camera + mechanical + phenomenon fns | Production | **PRODUCTION-VALIDATED** (D1–D5 demos + batteries; kernel tests 9/9 + 36/36 + 28/28) |
 | anatomy mechanism kit | audited 2026-12-14 | mechanism figures (D2) | Animation Lab | Experimental (not yet run) |
 | anidoodle engine | 0.10.2 | painterly/mechanism sequences | Animation Lab | Experimental (not provisioned) |
 | cinematic Skia board | — | documentary boards (D4/D5) | Animation Lab | Experimental (dependency missing) |
+| ManimCE (Cairo CPU) | 0.22.1 | scientific-graphics lane | Animation Lab | Benchmarked (deterministic `d1349a6a`/`388e57b7` ×2); production proof = A4 |
 | Three.js (SwiftShader) | — | selective 3D segments (≤10%) | Selective 3D | [Untested] |
 | huashu parametric clips | 1.3.2 | explainer grammars (docs adopted) | reference | docs [Verified]; engine not adopted |
 | lemo pipeline patterns | — | frame pipeline/audio reference | reference | reference only |

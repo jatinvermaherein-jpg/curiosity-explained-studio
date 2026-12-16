@@ -1,6 +1,6 @@
 # ANIMATION LAB STATE — Curiosity Animation Lab
 **The permanent R&D department.** Updates after every experiment, benchmark, or release-gate change. Charter: `labs/animation-lab/README.md` · demos: `labs/animation-lab/DEMOS.md`.
-**Last update: 2026-12-16** (live audit; see `docs/reports/ANIMATION-CAPABILITY-STATUS.md`).
+**Last update: 2026-12-16 (late — full doc audit `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`; earlier snapshot `docs/reports/ANIMATION-CAPABILITY-STATUS.md` is a dated record).**
 
 ## Capability release board
 | Capability | Stage | Evidence | Next gate |
@@ -17,9 +17,9 @@
 | Selective fluid/phenomena approximations | **Validated (in D3 build)** | sea swell, flowDash, seep | D3 acceptance |
 | Asset Foundry v1 (part-gen, key, pivot registry) | **Validated (legacy pipeline)** | sprite-bake 38/38 deterministic | formal release |
 | Distribution validator + budget governor | [Proposed] | — | Stage 7 |
-| Deterministic frame-shard rendering tests | [Verified pattern] | D1/D2/D3 double-render sha-identical | Stage 7 harness (MK-9) |
-| ManimCE scientific-graphics lane | **Benchmarked** | Cairo bench `d1349a6a`/`388e57b7` ×2, 2.2 s/124 MB | A4 manim-science-kit (assigned) |
-| PixiJS textured-mesh lane | [Proposed] | source-inspected only | A1 numeric bench (assigned) |
+| Deterministic frame-shard rendering tests | [Verified pattern] | D1/D2/D3/D4/D5 double-render sha-identical | **MK-9 harness DELIVERED** (`production/engine/det-harness.py`, proven `92e43d7b…`) |
+| ManimCE scientific-graphics lane | **Benchmarked** | Cairo bench `d1349a6a`/`388e57b7` ×2, 2.2 s/124 MB | A4 manim-science-kit (assigned; lane blocked-on-limits) |
+| PixiJS textured-mesh lane | [Proposed] | source-inspected only | A1 numeric bench (**Arena picks up 2026-12-16** — lanes blocked) |
 
 ## Engine assessment board
 | Engine | Status | Notes |
@@ -40,9 +40,9 @@
 |---|---|---|
 | D1 | Antique book | ✅ **USER-ACCEPTED** (3 visual passes; battery v3 8/8) |
 | D2 | Mechanical system | ✅ **USER-ACCEPTED** ("mechanism is perfect"; rev-2 "pass"; battery 8/8) |
-| D3 | Water cycle (ultra detailed) | 🔄 **IN PROGRESS** (M1–M6 PASS; M7–M9 executing; user checkpoint 2026-12-16 honored) |
-| D4 | Spatial environment (perspective/depth/occlusion/camera) | ⬜ queued (Stage 6) |
-| D5 | Scene→illustration transformation | ⬜ queued (Stage 6) |
+| D3 | Water cycle (ultra detailed) | ✅ **PASSED 2026-12-16 — accepted WITH quality/detail compromises (caveat mandatory); C1–C5 corrections executed same day (register §M2)** |
+| D4 | Spatial environment (perspective/depth/occlusion/camera) | 🔄 **BUILT + battery 6/6 — owner N9 verdict pending** (register §N) |
+| D5 | Scene→illustration transformation | 🔄 **BUILT + battery 5/5 + chain — owner P8 verdict pending** (register §P) |
 Each demo package requires: source · assets · spec · dependencies · render commands · final video · performance measurements · visual evaluation · reusable components · known limitations. **No slideshow demos labeled as genuine animation.**
 
 ## Benchmarks & experiments
@@ -52,5 +52,5 @@ Each demo package requires: source · assets · spec · dependencies · render c
 - Experiment logs: `EXPERIMENT-LOGS/` · failures: `FAILURE-ARCHIVE/`.
 
 ## Lab backlog (unordered)
-MK-7..MK-9 (gate profiles, gen-spec --out stamps, determinism harness) · double-render diff harness formalization · contact-sheet + motion-glitch QC adoption · geometry-audit adoption · foley synthesis module · spec v3 schema · PixiJS verdict integration (A1) · ManimCE component kit (A4) · component library extraction (A5).
+~~MK-7..MK-9~~ **DELIVERED 2026-12-16 (§J2: gate profiles + run-gates + gen-spec stamps + det-harness)** · double-render diff harness formalization · contact-sheet + motion-glitch QC adoption · geometry-audit adoption · foley synthesis module · spec v3 schema · PixiJS verdict integration (A1) · ManimCE component kit (A4) · component library extraction (A5).
 - **2026-12-16 — Lab permanent system established (framework):** charter `docs/ANIMATION-LAB-CHARTER.md` (discovery cycle §3, Asset Foundry §4) · registers: `docs/EXTERNAL-RESOURCE-REGISTER.md` (status vocabulary addendum), `docs/SKILL-UTILISATION-REGISTER.md`, `docs/ASSET-FOUNDRY-REGISTER.md`. Release discipline `docs/RELEASE-MANAGEMENT.md` (branch model activates at v1.0.0; current baseline pre-1.0.0 on main). Discovery success measure = new useful production capabilities, not repo count.

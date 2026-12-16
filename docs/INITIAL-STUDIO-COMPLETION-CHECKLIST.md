@@ -3,16 +3,16 @@
 _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (commit/artifact/number), not intent. Status labels: ☐ not started · ◐ in progress · ☑ evidenced · ✗ failed. Nothing is checked without evidence (standing evidence law)._
 
 ## A. Animation & engine
-- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ accepted · D2 ☑ accepted · **D3 ☑ PASSED 2026-12-16 — accepted WITH quality/detail compromises (owner-acknowledged; carry caveat everywhere)** · D4 ◐ built + battery 6/6, owner review cut delivered — verdict pending · D5 ◐ spec+kit in progress)
+- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ · D2 ☑ accepted + F1–F3 corrections executed · **D3 ☑ PASSED — accepted WITH quality/detail compromises (caveat everywhere); C1–C5 corrections executed + battery 8/8** · D4 ◐ battery 6/6 — owner N9 pending · D5 ◐ battery 5/5 + chain — owner P8 pending)
 - ☐ **Core Motion Kernel validated across animation categories** (◐ 9/9 kernel + 36/36 mech + 28/28 hydro PASS; add D4 spatial category evidence)
 - ☐ **Unified 2D/2.5D production architecture operational** (◐ Remotion+kernel pattern proven in D1–D3; unify = sequence item ⑨)
 - ☐ **ManimCE integrated into actual production workflow** (◐ bench deterministic `d1349a6a`; production kit + MK-5b export proof assigned to Claude 1)
-- ☐ **PixiJS evaluated + adoption decision documented** (☐ A1 benchmark assigned to Claude 1; decision = ADR entry after numbers)
+- ☐ **PixiJS evaluated + adoption decision documented** (☐ A1 benchmark NOT STARTED — owner reallocated to Claude 2, both lanes now blocked; **Arena picking it up 2026-12-16**; decision = ADR entry after numbers)
 - ☐ **Reusable animation component library established** (☐ A5 assigned to Claude 2)
 - ☐ **Asset Foundry + image-generation workflow operational** (◐ ASoIaF pipeline proved decompose/heal/key/QA; `docs/ASSET-FOUNDRY-REGISTER.md` opened; formalise foundry ops = Lab charter §5)
-- ☐ **Animation QC + visual regression system operational** (◐ battery pattern + depth-audit + palette probes + determinism hashing; regression suite consolidation = MK-7–9 lane)
+- ☐ **Animation QC + visual regression system operational** (◐ batteries + depth-audit + palette probes + determinism hashing; **MK-7/8/9 consolidation DELIVERED 2026-12-16: gate profiles d2–d5 + run-gates.py + det-harness.py — proven**; full-battery profile runs happen at each demo close)
 - ☐ **Deterministic rendering + production assembly validated** (☑ double-render sha256 D1/D2/D3 + MK-5b tamper exit-1; keep per-new-kit)
-- ☐ **MK-7–9 completed or explicitly accepted as deferred** (☐ assigned sequence ⑦)
+- ☐ **MK-7–9 completed or explicitly accepted as deferred** (◐ **DELIVERED + proven 2026-12-16, register §J2** — gate profiles, gen-spec --out+stamps (ADR-0014), det-harness IDENTICAL proof)
 
 ## B. Production pipeline (each operational/validated)
 - ☐ Research + claim-sheet workflow (☑ doctrine engine verified — extend with fresh-agent walkthrough)
@@ -24,7 +24,7 @@ _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (comm
 - ☐ Publishing remains owner-controlled (☑ standing law)
 
 ## C. Infrastructure
-- ☐ **Direct Arena→Colab integration validated under eligible free-tier rules** (◐ C1–C4/C6/C7 PASS incl. T4×4; C5 owner-skipped; runbook doc = sequence ⑦)
+- ☐ **Direct Arena→Colab integration validated under eligible free-tier rules** (☑ C1–C4/C6/C7 PASS · **C5 GPU TESTED PASS on Tesla T4 2026-12-16 (owner released lane)** · runbook `docs/COLAB-RUNBOOK.md` done · E1 real GPU batch = next)
 - ☐ Stable production environment protected (◐ monitor.sh + pinned deps; keep)
 - ☐ Storage + backup procedures tested (◐ Drive snapshots + memory chain; add restore drill evidence)
 - ☐ Production dependencies pinned (☑ kit package.json exact versions + registry/dependencies tiers)

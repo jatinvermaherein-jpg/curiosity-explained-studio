@@ -1,10 +1,10 @@
 # MEMORY — institutional memory entry point (COMPACT)
 **Rule: this file is an entry point and index, not an archive.** Details live in the linked records. Update the pointers and the "right now" block after every substantial milestone.
 
-## Right now (2026-12-14, studio kickoff)
-- **Phase:** Studio development (Stage 0 ✅ closed · Stage 1 in progress). Production uploading PAUSED (checkpoint-only) per governance §checkpoint.
-- **Active:** building the studio monorepo foundation (this repository).
-- **Awaiting user:** GitHub remote creation (needs credentials — no authorized connection exists yet); occasional checkpoint-video requests are user-initiated only.
+## Right now (2026-12-16 late — synced by full doc audit)
+- **Phase:** Studio development. Stage 5 CLOSED (D1+D2 accepted) · Stage 6 demos D3/D4/D5 ALL built + batteried (D3 PASSED w/ quality-compromise caveat + corrected; D4 N9 + D5 P8 owner verdicts pending). MK-7/8/9 delivered. Colab runbook done + C5 GPU tested on real T4 (lane released by owner).
+- **Active:** A1 PixiJS numeric benchmark (Arena — both collaborator lanes blocked on usage limits); Colab E1 GPU batch queued.
+- **Awaiting user:** D4/D5/corrected-D2/corrected-D3 verdicts · bridge-secret rotation FLIP (SEC-1) · HF token. (GitHub remote LIVE since 2026-12-14.)
 
 ## Authoritative live records
 | Record | Purpose |

@@ -42,3 +42,6 @@ _Org (ADR-0022): Studio Owner → **Arena (Production Lead)** → **Claude 1 / C
 
 ## 4. Queue state (bus, verified HTTP 200 today, 30 messages served)
 Live work orders on the bus: `6f4b9aacc507` (→claude: A1+A3-1), `a0719ee4227a` (→claude-b: A2+A3-2), plus today's A4/A5 posts. Inbox rule standing: every work order states "in inbox and provided every docs (mcp work i mean) — read docs for everything".
+
+---
+> **DATED SNAPSHOT — superseded in parts (2026-12-16 late doc audit).** Later same-day events: D3/D4/D5 built + batteried (D3 PASSED w/ quality-compromise caveat; D2 F1–F3 + D3 C1–C5 corrections executed) · MK-7/8/9 delivered · **C5 GPU TESTED PASS on Tesla T4** (owner released the lane; the "C5 skipped/owner-gated" lines above are historical) · ADR-0023 amendment: operative runtime-share = **50/50**, 80/20 = future option only. Live state: `CURRENT_STATE.md` + `docs/VALIDATION-REGISTER.md` + `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.

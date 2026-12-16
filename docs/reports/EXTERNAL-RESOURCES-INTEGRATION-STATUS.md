@@ -31,3 +31,6 @@ _Stages: 1 Discovered · 2 Source-inspected · 3 Licence-verified · 4 Approved 
 - **Claude 1:** full motion-review capability demonstrated (REMOTION-KIT review caught parallax inversion + seam issues at code level); assigned build lanes (PixiJS bench, mechanism test scenes).
 - **Claude 2:** source-level licence/security auditing (3-part skill audit), materials verification; assigned build lanes (component library, dial/lever scene).
 - **Rule enforced:** no agent may claim a skill usable merely because files exist — discovery evidence per runtime (A2 item 1 pattern).
+
+---
+> **DATED SNAPSHOT — superseded in parts (2026-12-16 late doc audit).** Later same-day events: D3/D4/D5 built + batteried (D3 PASSED w/ quality-compromise caveat; D2 F1–F3 + D3 C1–C5 corrections executed) · MK-7/8/9 delivered · **C5 GPU TESTED PASS on Tesla T4** (owner released the lane; the "C5 skipped/owner-gated" lines above are historical) · ADR-0023 amendment: operative runtime-share = **50/50**, 80/20 = future option only. Live state: `CURRENT_STATE.md` + `docs/VALIDATION-REGISTER.md` + `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.

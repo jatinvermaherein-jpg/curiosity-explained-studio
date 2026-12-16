@@ -61,3 +61,6 @@ Node v20.20.2 · Python 3.13.18 · Pillow 13.0.0 · numpy 2.3.5 · ffmpeg n9.0.2
 2. **D3 M7–M9** — in execution now (seg re-render → assemble → RSS → sheet → owner review).
 3. **Collaborator lanes at usage limits** (owner-confirmed 2026-12-16) — A1/A3/A4/A5 queued on bus + outbox; Arena continues solo meanwhile.
 4. **HF Space deploy** — awaiting user HF token/credentials decision (never assume).
+
+---
+> **DATED SNAPSHOT — superseded in parts (2026-12-16 late doc audit).** Later same-day events: D3/D4/D5 built + batteried (D3 PASSED w/ quality-compromise caveat; D2 F1–F3 + D3 C1–C5 corrections executed) · MK-7/8/9 delivered · **C5 GPU TESTED PASS on Tesla T4** (owner released the lane; the "C5 skipped/owner-gated" lines above are historical) · ADR-0023 amendment: operative runtime-share = **50/50**, 80/20 = future option only. Live state: `CURRENT_STATE.md` + `docs/VALIDATION-REGISTER.md` + `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.

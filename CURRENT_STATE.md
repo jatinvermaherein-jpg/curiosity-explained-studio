@@ -1,6 +1,6 @@
 # CURRENT STATE
 
-> **Where we are:** Session-003 OPEN. **Stage 5 (D1+D2) CLOSED, both USER-ACCEPTED.** Stage 6 IN PROGRESS: **D3 Water Cycle mid-build** (register §M; M1–M6 PASS, M7 executing). ASoIaF SDDM boot-animation pack COMPLETE + delivered 2026-12-16. Git `main` **`18f15fc`** pushed clean.
+> **Where we are:** Session-003 OPEN. **Stage 5 CLOSED (D1+D2 accepted). Stage 6 demos ALL BUILT + BATTERIED:** D3 PASSED (accepted WITH quality/detail compromises — caveat on every reference; C1–C5 corrections executed later 2026-12-16) · D4 battery 6/6 (owner N9 pending) · D5 battery 5/5 + chain (owner P8 pending). D2 F1–F3 fidelity corrections executed (owner-ordered). MK-7/8/9 DELIVERED. Colab runbook DONE + **C5 GPU TESTED PASS on real Tesla T4** (owner released the lane). Git `main` **`13ecefc`** pushed. **Synced 2026-12-16 late by full doc audit (`docs/reports/DOC-AUDIT-LATE-2026-12-16.md`).**
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: **2026-12-16** (live audit — full detail in `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md`).
 
 ## Phase
@@ -15,7 +15,11 @@
 | hydro-kernel (D3) | [Verified] TESTED | 28/28 (re-run 12-16, tsc strict) |
 | **D1 Antique Book demo** | [Measured] USER-ACCEPTED ×3 | battery v3 8/8, register §K–K.2, `d1-assembled.mp4` 53,903,026 B |
 | **D2 Mechanical System demo** | [Measured] USER-ACCEPTED | battery 8/8, register §L, `d2-cinematic.mp4` 19,054,135 B |
-| **D3 Water Cycle (ultra detailed)** | [Measured] IN PROGRESS | register §M M1–M6; `d3-cinematic.mp4` 12,192,859 B; determinism `7a440b3a…`×2 |
+| **D3 Water Cycle (ultra detailed)** | [Measured] **PASSED (accepted WITH quality/detail compromises 2026-12-16 — NEVER cite as uncompromised baseline)** | register §M/§M2: battery 8/8 (corrected C1–C5 version: `d3-cinematic.mp4` 14,194,136 B, determinism `847b7f44…`×2; original backed up `-accepted-v1`) |
+| **D4 Valley Traverse (spatial)** | [Measured] BUILT + battery 6/6 — **owner N9 verdict PENDING** | register §N; Drive `1AVunSQHGINPS4TDVlxHYN0XCeom-Y7tu` |
+| **D5 Journal Kit (scene↔illustration)** | [Measured] BUILT + battery 5/5 + chain — **owner P8 verdict PENDING** | register §P; Drive `11wR3WN-jyo-ofPAzKLP0v0SGGNiCY85j` |
+| **MK-7/8/9 (gate profiles · gen-spec stamps · det-harness)** | [Measured] DELIVERED + proven | `production/engine/gate-profiles/`, `run-gates.py`, `det-harness.py` (register §J2) |
+| **Colab T4 GPU op (C5)** | [Measured] **TESTED PASS 2026-12-16** (owner released lane) | Tesla T4, CUDA true, torch 2.14.1+cu130, exec 365 ms; artifact `22340a46…6dbf` |
 | **ASoIaF SDDM boot pack** (6 deliverables + QA) | [Measured] DELIVERED | `ASoIaF_Studio_Outputs.zip` 92,051,132 B → Drive `1_eYy74Tb9aqAODcwOWwe5u6oREL0UbIb` |
 | MK-5b integration chain | [Measured] PRODUCTION-VALIDATED | D1+D2 assembled outputs, tamper loud-reject |
 | ManimCE 0.22.1 Cairo bench | [Measured] deterministic | `experiments/manim-bench/` (`d1349a6a` / `388e57b7` ×2) |
@@ -24,25 +28,28 @@
 | Google Drive connector + Railway MCP bridge | [Verified] | daily use; bus serves 30+ messages |
 | **Six owner-requested status reports** | [Verified] | `docs/reports/*-STATUS-*.md` + `AGENT-WORK-AND-ASSIGNMENT-REPORT.md` (2026-12-16) |
 
-## What is NOT yet done (honest)
-- D3 battery M7–M9 (MK-5b chain re-run, RSS sampler, contact sheet + owner review) — **in execution**.
-- PixiJS Experiment B numeric bench — assigned (A1, Claude 1); not started.
-- ManimCE production integration — assigned (A4, Claude 1, sequenced after A1).
-- MK-7..MK-9 (gate profiles, gen-spec stamps, determinism harness) — planned.
-- Colab C5 GPU smoke — **skipped by owner order 2026-12-15**; script ready.
+## What is NOT yet done (honest — audited 2026-12-16 late)
+- **Owner verdicts ×4:** D4 N9 · D5 P8 · corrected-D2 · corrected-D3.
+- **A1 PixiJS Experiment B numeric bench — NOT STARTED. The only un-run benchmark in the plan.** (Owner reallocated A1 to Claude 2; BOTH collaborator lanes now blocked on usage limits → **Arena picks it up**.)
+- A3-1 `scene-gearcrank.ts` (Claude 1) — not delivered; blocks the A3 motion-review close.
+- A4 manim-science-kit (Claude 1) — assigned, blocked on lane limits.
+- A5 component library (Claude 2) — assigned, blocked on lane limits.
+- Roadmap ⑧ integration → ⑨ unified engine → ⑩ first Short (after ④⑤⑥).
+- Colab **E1** real GPU asset batch (lane now free — next real GPU job) · **E2** ZeroGPU quota behaviour (blocked on owner HF token).
 - HF ZeroGPU deploy — awaiting user token decision (Space registered PRIVATE).
 - Security: bridge-secret **rotation PENDING owner decision** (runbook ready; never claim rotated).
+- Storage/backup **restore drill** evidence · fresh-agent restore doc · fresh-agent release gate (mandatory, owner-run).
 - D6 caption_metrics.py legacy defect (work order, non-blocking).
 
 ## Pending authorizations / user actions
 1. Bridge-secret rotation FLIP scheduling (30 s restart window; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).
 2. HF Space token/credentials decision (deploy step).
-3. (Optional) C5 GPU smoke on free T4 — currently skipped by your order.
+3. Verdicts: D4 N9 · D5 P8 · corrected D2 · corrected D3. (C5 GPU smoke DONE 2026-12-16 on your release.)
 
 ## Next actions (in order)
-1. **D3 completion:** M7 MK-5b chain → M8 RSS → M9 sheet → owner review ("ultra detailed" bar).
-2. MK-7..MK-9 interleave; then D4 (spatial environment) + D5 (scene→illustration) slate.
-3. Collaborator lanes (queued behind usage limits): A1 PixiJS bench → A4 ManimCE kit (Claude 1); A2 wrap → A3-2 → A5 components (Claude 2).
+1. **A1 PixiJS numeric bench (Arena, picked up — lanes blocked)** → its adopt/defer verdict (ADR entry).
+2. Colab E1 GPU asset batch on the free T4 lane · then A4/A5 when lanes resume (or Arena continues solo per owner practice).
+3. ⑧ integration → ⑨ unified engine → ⑩ first Short; fresh-agent release gate at completion.
 4. Fresh-agent restoration + independent-video test (Stage 11) after Stage 8.
 
 ## Environment notes (current sandbox)

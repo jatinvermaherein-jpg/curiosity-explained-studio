@@ -34,3 +34,6 @@
 
 ## Runtime-share question (50/50 → actual)
 The initial 50% 2.5D / 50% 2D target was **superseded by ADR-0023 (approved 2026-12-15): 80% 2.5D / 20% 2D** by final video runtime — evidence `docs/reports/ADR-0018-RUNTIME-SHARE-EVALUATION.md` (D1+D2 both 2.5D, user-accepted; cinematic 2.5D = the user's visual standard). 50/50 remains achievable trivially (both lanes proven), but the studio direction is now 80/20 with a healthy 2D lane (title cards, diagram beats, flat segments) — ManimCE + reelforge/airplane-kit keep that lane alive.
+
+---
+> **DATED SNAPSHOT — superseded in parts (2026-12-16 late doc audit).** Later same-day events: D3/D4/D5 built + batteried (D3 PASSED w/ quality-compromise caveat; D2 F1–F3 + D3 C1–C5 corrections executed) · MK-7/8/9 delivered · **C5 GPU TESTED PASS on Tesla T4** (owner released the lane; the "C5 skipped/owner-gated" lines above are historical) · ADR-0023 amendment: operative runtime-share = **50/50**, 80/20 = future option only. Live state: `CURRENT_STATE.md` + `docs/VALIDATION-REGISTER.md` + `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.

@@ -27,3 +27,6 @@ No second Claude–Arena bridge built · no prohibited unattended Colab worker �
 ## Remaining work
 - C5 GPU smoke (owner-gated, script ready).
 - Wire one real GPU workload (e.g. asset-foundry diffusion batch = E1 benchmark) when a production need exists — recorded against `RENDER-BENCHMARK-BASELINE.md` §3 template.
+
+---
+> **DATED SNAPSHOT — superseded in parts (2026-12-16 late doc audit).** Later same-day events: D3/D4/D5 built + batteried (D3 PASSED w/ quality-compromise caveat; D2 F1–F3 + D3 C1–C5 corrections executed) · MK-7/8/9 delivered · **C5 GPU TESTED PASS on Tesla T4** (owner released the lane; the "C5 skipped/owner-gated" lines above are historical) · ADR-0023 amendment: operative runtime-share = **50/50**, 80/20 = future option only. Live state: `CURRENT_STATE.md` + `docs/VALIDATION-REGISTER.md` + `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.

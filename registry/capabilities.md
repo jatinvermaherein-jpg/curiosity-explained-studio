@@ -12,7 +12,8 @@
 | Message bridge (bus) | [Available] | REST face; protected endpoint/secret files in workspace |
 | Web research tools (search/fetch) | [Available] | cite by [id](url) |
 | Background processes | [Unavailable beyond turn] | turn-scoped lifetime; foreground segmentation required for long jobs |
-| GPU / CUDA | [Unavailable] | software WebGL (SwiftShader) only; heavy 3D impractical |
+| GPU / CUDA (local) | [Unavailable] | software WebGL (SwiftShader) only; heavy 3D impractical |
+| Colab T4 GPU (remote, free-tier) | [Available] | official google-colab-cli 0.8.1; **C5 GPU test PASS 2026-12-16** (Tesla T4, CUDA true); bounded jobs per `docs/COLAB-RUNBOOK.md` only |
 | System ffmpeg/ffprobe/sox/docker | [Unavailable] | use bundled binary paths (env doctor reports them) |
 | GitHub connection | [Available] | deploy key live 2026-12-14; pushed to jatinvermaherein-jpg/curiosity-explained-studio (ADR-0011 resolved) |
 | Railway remote workers | [Permission-required]+[Conditional] | Stage 9 only, on measured evidence |
@@ -21,7 +22,7 @@
 | anidoodle engine (npm deps) | [Untested] | source present; provisioning authorized AFTER licence/dependency audit |
 | skia-python (cinematic engine) | [Unavailable] → install authorized post-audit | engine code present |
 | Three.js segments via SwiftShader | [Untested] | cost unknown [Estimated] 5–20× GPU-class |
-| manim / pydub / cairosvg | [Unavailable] | not installed; not currently required |
+| ManimCE 0.22.1 (Cairo) | [Available] | isolated `/home/user/.manim-tools`; deterministic bench 2026-12-15; A4 = production proof. pydub/cairosvg still not installed |
 
 ## Environment constraints (measured 2026-12-14)
 2 vCPU · ≈1.98 GB RAM (no swap) · no GPU · workspace = network FS (18.9 MB/s writes) · /tmp ≈ 992 MB tmpfs (1.9 GB/s) · save-snapshot caps ≈128 MB / 10k files · image/upload caps above. **Peak render RAM ≈1.16 GB [Measured]** — design scenes with multi-pass + budget governor; RAM ceilings are real.

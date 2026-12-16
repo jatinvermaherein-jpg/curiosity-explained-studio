@@ -37,3 +37,11 @@ Each repo above is used at the workspace state audited 2026-12-14. Before any ad
 - The 7 iArt packs in `.claude/skills/` are NOT discoverable from the Claude-side runtime (separate machine; expected) — discovery must be evidenced from the consuming session. [Verified by claude-b filesystem check]
 - REAL Anthropic algorithmic-art skill exists at claude-side `/mnt/skills/examples/algorithmic-art` (SKILL.md 20,173 B, generator_template.js, viewer.html, LICENSE.txt = Apache-2.0) — the earlier arena-side copy was a stub. [Verified]
 - haidrrrry/claude-remotion-skill = **MIT** [Verified from raw LICENSE] — motion-rule ideas only (our channel = reelforge); adopt nothing without a rules diff. remotion-dev/skills still NO-LICENCE-consistent → REFERENCE-ONLY (matches register verdict).
+
+## Addendum 2026-12-16 (late) — A2 final verdicts (claude-b report committed; supersedes the "Pending A2" rows above)
+| Row | Verdict | Status |
+|---|---|---|
+| haidrrrry/claude-remotion-skill | **MIT [Verified from raw LICENSE]** — motion-rule ideas only; adopt nothing without a rules diff vs our doctrine | REFERENCE (licence cleared) |
+| stephengpope/remotion-media-mcp | README-only "MIT", **no LICENSE file** → below our authoritative-file bar; plus KIE paid API path | **EXCLUDED — never invoke** |
+| digitalsamba/agent-video-toolkit | MIT [Verified] — **techniques only** (qc.md checks, timing.md budgets); `qc.py` **report-only, `--fix` FORBIDDEN** (it processes VO) | TECHNIQUES ONLY (re-implement) |
+| algorithmic-art | real Apache-2.0 original exists claude-side `/mnt/skills/examples/algorithmic-art` (arena-side copy was a stub) | DISCOVERED (re-fetch = audit first) |

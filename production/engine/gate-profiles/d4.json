@@ -1,0 +1,12 @@
+{
+ "kit": "valley-kit",
+ "battery": "D4 6-gate (VALIDATION-REGISTER §N, 2026-12-16)",
+ "gates": [
+  {"id": "N1", "name": "parallax probe (model vs measured)", "kind": "auto", "tool": "shell", "cmd": "cd production/kits/valley-kit && python3 tools/d4-battery.py", "expensive": true},
+  {"id": "N2", "name": "spatial continuity (bridge-boat)", "kind": "manual", "evidence": "§N 45.97% overlap"},
+  {"id": "N3", "name": "depth-order", "kind": "manual", "evidence": "§N"},
+  {"id": "N4", "name": "determinism sha256 x2", "kind": "auto", "tool": "det", "cmd": "cd production/kits/valley-kit && node_modules/.bin/remotion render src/index.ts ValleyDemo {out}", "expensive": true},
+  {"id": "N5", "name": "MK-5b chain + tamper", "kind": "auto", "tool": "chain-tamper", "segdir": "productions/d4-segments", "expensive": true},
+  {"id": "N6", "name": "memory + visual QC", "kind": "manual"}
+ ]
+}

@@ -191,7 +191,28 @@ spec = {
               {"t": 51.18, "gain": 0.10}],
     "beats": B,
 }
-import os
+import os, sys, hashlib, subprocess, datetime
+# MK-8 (2026-12-16): --out override + provenance stamps (ADR-0014 spec provenance)
+argv = sys.argv[1:]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-spec.json")
+if '--out' in argv:
+    out = os.path.abspath(argv[argv.index('--out') + 1])
+body = json.dumps(spec, sort_keys=True, ensure_ascii=False)
+def _sha(b): return hashlib.sha256(b).hexdigest()
+try:
+    git_rev = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, timeout=10).stdout.strip()
+except Exception:
+    git_rev = 'unknown'
+spec['_provenance'] = {
+    'generator': 'gen-spec v4.3',
+    'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+    'gitRev': git_rev,
+    'scriptSha256': _sha(open(__file__, 'rb').read()),
+    'specSha256': _sha(body.encode()),
+    'beats': len(B),
+    'stamped': True,
+}
+os.makedirs(os.path.dirname(out), exist_ok=True) if os.path.dirname(out) else None
 json.dump(spec, open(out, 'w'), indent=1, ensure_ascii=False)
 print(f"spec v4.3 written: {len(B)} beats, span {B[0]['in']}..{B[-1]['out']} -> {out}")
+print(f"provenance: git={git_rev} specSha256={spec['_provenance']['specSha256'][:16]}... scriptSha256={spec['_provenance']['scriptSha256'][:16]}...")

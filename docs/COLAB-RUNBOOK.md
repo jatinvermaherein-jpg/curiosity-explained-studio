@@ -1,6 +1,6 @@
 # COLAB RUNBOOK — canonical reproducible workflow (T4 free tier)
 
-> **LANE STATUS 2026-12-16: T4 RESERVED for an owner task — NO jobs from Arena until the owner releases it.** (Runbook stays canonical for when the lane frees up.)
+> **LANE STATUS 2026-12-16 (later): owner released T4 — "try t4 too".** Arena T4 tries allowed (bounded jobs per this runbook). Owner may still have parallel use — keep jobs short, always release, never assume exclusivity.
 
 _Compiled 2026-12-16 per owner directive ("document exact reproducible workflow; secure auth; verify eligible free hardware before jobs; record execution time + GPU availability; retrieve + hash-check every artifact; release runtimes correctly"). Companion: `docs/FREE-COMPUTE-OPERATIONS.md` (rules + lessons). Policy: ADR-0020 zero-spend — free runtimes ONLY._
 

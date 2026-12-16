@@ -1,0 +1,14 @@
+{
+ "kit": "journal-kit",
+ "battery": "D5 P1-P8 (VALIDATION-REGISTER §P, 2026-12-16)",
+ "gates": [
+  {"id": "P1", "name": "penetrability (teal vanish/return + river sat)", "kind": "auto", "tool": "shell", "cmd": "cd production/kits/journal-kit && python3 tools/d5-battery.py", "expensive": true},
+  {"id": "P2", "name": "dimensional continuity (residual jump)", "kind": "manual", "evidence": "§P 3.3px"},
+  {"id": "P3", "name": "printed stillness + diagram arrows", "kind": "manual", "evidence": "§P 148.7x / 0.33"},
+  {"id": "P4", "name": "paper family + label ink", "kind": "manual", "evidence": "§P 89.3% / 2815-3900"},
+  {"id": "P5", "name": "determinism sha256 x2", "kind": "auto", "tool": "det", "cmd": "cd production/kits/journal-kit && node_modules/.bin/remotion render src/index.ts JournalDemo {out}", "expensive": true},
+  {"id": "P6", "name": "memory", "kind": "manual"},
+  {"id": "P7", "name": "MK-5b chain + tamper", "kind": "auto", "tool": "chain-tamper", "segdir": "productions/d5-segments", "expensive": true},
+  {"id": "P8", "name": "contact sheet QC (owner verdict)", "kind": "manual"}
+ ]
+}

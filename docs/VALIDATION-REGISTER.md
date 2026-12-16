@@ -309,3 +309,11 @@ Probe history (honest): first battery run 3/6 — P1a failed on mean-saturation 
 **Artifacts:** corrected `d3-cinematic.mp4` 14,194,136 B + `d3-assembled.mp4` 14,447,492 B (productions/d3-segments-v2/) + `d3_contact_sheet.jpg` (f015/060/135/225/300/380); originals backed up `-accepted-v1`; old d3-segments/ + d3-manifest.json untouched. `d3-manifest-v2.json` sceneSha `d34b6e08c1a294d0…`.
 **Residual observation (no change without owner word):** evaporation plumes remain pale-by-design (accepted palette); in motion they read over the sea. Recorded for owner's eye; not in the C1–C5 scope.
 **Standing caveat preserved:** D3's accepted state carried quality/detail compromises; this correction pass addresses the documented C1–C5 items — future D3 references note the correction date.
+
+## J2. MK-7/8/9 delivered + proven — 2026-12-16 (roadmap sequence ⑦)
+| Item | Deliverable | Proof |
+|---|---|---|
+| **MK-7 gate profiles** | `production/engine/gate-profiles/{d2,d3,d4,d5}.json` + `production/engine/run-gates.py` (tools: shell / det / chain-tamper; manual gates = PENDING-MANUAL, never fake-pass; --fast skips expensive) | run-gates d3.json --fast: M2+M3 auto-PASS, 0 FAIL (report /tmp/mk7-report-water-cycle-kit.json) |
+| **MK-8 gen-spec --out + stamps** | `production/engine/gen-spec.py` now takes `--out` + emits `_provenance` {generator, generated, gitRev, scriptSha256, specSha256, beats} (ADR-0014) | `gen-spec.py --out /tmp/mk8-spec-test.json` → 16 beats, git=66becad, specSha 42136fdc…, scriptSha e6f7dbf3… [Verified] |
+| **MK-9 determinism harness** | `production/engine/det-harness.py` (serial double-render of any `{out}` cmd + sha256 compare + det-report.json; fail-loud on DIVERGENT) | real proof: d3 seg-150-300 ×2 → `92e43d7b92bb8d84…32393` both runs (matches the established seg hash), verdict IDENTICAL, walls 56.92s/51.35s [Measured], report `/home/user/productions/mk9/det-report-d3seg150.json` |
+QC/regression consolidation gate in INITIAL-STUDIO-COMPLETION-CHECKLIST moves to ◐ (tools operational; full-battery profile runs happen at each demo close).

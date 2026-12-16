@@ -1,0 +1,14 @@
+{
+ "kit": "water-cycle-kit",
+ "battery": "D3 M1-M8 (VALIDATION-REGISTER §M/§M2, corrected 2026-12-16)",
+ "gates": [
+  {"id": "M1", "name": "18 parts pure fns of T(t)", "kind": "manual", "evidence": "§M2 probe 18x40"},
+  {"id": "M2", "name": "hydro-kernel tests + tsc", "kind": "auto", "tool": "shell", "cmd": "cd production/kits/water-cycle-kit && node src/kernel/hydro-kernel.test.mjs"},
+  {"id": "M3", "name": "depth-order audit", "kind": "auto", "tool": "shell", "cmd": "cd production/kits/water-cycle-kit && node tools/depth-audit.mjs"},
+  {"id": "M4", "name": "f225 whole cross-section readable", "kind": "manual", "evidence": "contact sheet QC"},
+  {"id": "M5", "name": "determinism sha256 x2", "kind": "auto", "tool": "det", "cmd": "cd production/kits/water-cycle-kit && node_modules/.bin/remotion render src/index.ts WaterCycleDemo {out}", "expensive": true},
+  {"id": "M6", "name": "grade law applied", "kind": "manual"},
+  {"id": "M7", "name": "MK-5b chain + tamper loud-reject", "kind": "auto", "tool": "chain-tamper", "segdir": "productions/d3-segments-v2", "expensive": true},
+  {"id": "M8", "name": "RSS <= 600 MB", "kind": "manual", "evidence": "sampler during render"}
+ ]
+}

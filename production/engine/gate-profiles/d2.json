@@ -1,0 +1,14 @@
+{
+ "kit": "mechanism-kit",
+ "battery": "D2 8-gate (VALIDATION-REGISTER §L/§L2, corrected 2026-12-16)",
+ "gates": [
+  {"id": "G1", "name": "parts >= 15 (registry)", "kind": "manual", "evidence": "VALIDATION-REGISTER §L2"},
+  {"id": "G2", "name": "coupling audit (poses pure fn of theta)", "kind": "manual", "evidence": "§L2 probe 15x7"},
+  {"id": "G3", "name": "depth-order audit", "kind": "auto", "tool": "shell", "cmd": "node production/kits/mechanism-kit/tools/depth-audit.mjs"},
+  {"id": "G4", "name": "readability f200 (visual)", "kind": "manual", "evidence": "contact sheet QC"},
+  {"id": "G5", "name": "determinism double-render sha256", "kind": "auto", "tool": "det", "cmd": "cd production/kits/mechanism-kit && node_modules/.bin/remotion render src/index.ts MechanismDemo {out}", "expensive": true},
+  {"id": "G6", "name": "frame-0 thumbnail + no leaks", "kind": "manual"},
+  {"id": "G7", "name": "memory <= sandbox ceiling", "kind": "manual", "evidence": "sampler during render"},
+  {"id": "G8", "name": "MK-5b chain + tamper loud-reject", "kind": "auto", "tool": "chain-tamper", "segdir": "productions/d2-segments-v2", "expensive": true}
+ ]
+}

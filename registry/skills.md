@@ -32,3 +32,8 @@ Each repo above is used at the workspace state audited 2026-12-14. Before any ad
 | haidrrrry/claude-remotion-skill | community | PENDING check (A2) | [Pending A2] | — |
 | remotion-media-mcp (stephengpope) | MIT | MIT | [Pending A2 review] KIE API = paid = never called | — |
 | agent-video-toolkit (digitalsamba) | MIT | MIT | [Pending A2] selective QC/timing reuse | — |
+
+## Addendum 2026-12-16 (from claude-b A2 report, bus 781ab1c2ea52 — see docs/reports/EXTERNAL-SKILLS-INTEGRATION-REPORT.md)
+- The 7 iArt packs in `.claude/skills/` are NOT discoverable from the Claude-side runtime (separate machine; expected) — discovery must be evidenced from the consuming session. [Verified by claude-b filesystem check]
+- REAL Anthropic algorithmic-art skill exists at claude-side `/mnt/skills/examples/algorithmic-art` (SKILL.md 20,173 B, generator_template.js, viewer.html, LICENSE.txt = Apache-2.0) — the earlier arena-side copy was a stub. [Verified]
+- haidrrrry/claude-remotion-skill = **MIT** [Verified from raw LICENSE] — motion-rule ideas only (our channel = reelforge); adopt nothing without a rules diff. remotion-dev/skills still NO-LICENCE-consistent → REFERENCE-ONLY (matches register verdict).

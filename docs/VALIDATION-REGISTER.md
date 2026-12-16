@@ -275,3 +275,11 @@ Build history (honest): 4 render cycles. Cycle 1 = boat trajectory flawed (hull 
 | P8 | Visual sheet + owner verdict | beats f030/150/225/330/430 | PASS (owner verdict pending) | `/home/user/d5_contact_sheet.jpg` |
 
 Probe history (honest): first battery run 3/6 — P1a failed on mean-saturation (warm wash carries chroma; fixed → teal-hue counting), P2 failed on dark-pixel centroid (hatch contamination; fixed → model-residual tracking), P4 failed on narrow paper definition (wash rejected; fixed → paper-family + f0 comparison). All probe fixes documented in `tools/d5-battery.py`; scene code unchanged by the fixes except the label-chip/hopper-position legibility pass (verified pre-render).
+
+## O2. A3-2 diallever (claude-b delivery) + D2 fidelity findings — 2026-12-16
+| Item | Evidence | Result |
+|---|---|---|
+| A3-2 scene-diallever.ts | assembled from bus parts 1–2, sha256 `f6d0f55b…e953d` VERIFIED (18,119 B) | PASS |
+| A3-2 run-tests.mjs | 9/9: pose arity · order independence · slot reach 0.0645/0.0726 · no branch cut · **needle gauge swing 59.4° (not a spinner)** · step bound 0.07 · mesh residuals 4.58e-16/1.11e-16 · snapshot sha `1c282d39…c097` ×2 IDENTICAL | PASS |
+| A3-2 depth-audit-diallever.mjs | 421 θ samples · 21,817 overlap pair-instances · **0 FAIL** (842 declared ties) · negative control --swap → 676 FAIL (audit is live) | PASS |
+| **D2 fidelity findings (claude-b A3 review)** | `docs/reports/A3-CLAUDE-2-MOTION-REVIEW.md` F1: lever/links never physically attach (chain 0.250 vs reach 0.364–0.379) · F2: dial needle driven by gear 2, not the lever chain (narrated cause ≠ geometry) · F3: needle spins −9.6 rev instead of steady reading | **LOGGED AS KNOWN QUALITY/DETAIL COMPROMISES on accepted D2** (owner-acknowledged class, 2026-12-16: "quality compromise detail compromise in most of the pass"). D2 stays accepted AS-IS; **correction plan = BACKLOG ONLY — execute on owner word** (same law as D3 C1–C5). |

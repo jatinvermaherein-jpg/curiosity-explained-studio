@@ -69,9 +69,9 @@ export const PARTS_REGISTER: {id: string; name: string; pose: PoseFn}[] = [
   {id: '08', name: 'flywheel',             pose: (th) => th},
   {id: '09', name: 'lever',                pose: (th) => leverAngle(th)},
   {id: '10', name: 'link A',               pose: (th) => linksOf(th).angle},
-  {id: '11', name: 'link B (end x)',       pose: (th) => linksOf(th).end.x},
+  {id: '11', name: 'link B (elbow x)',      pose: (th) => linksOf(th).points[1].x},
   {id: '12', name: 'dial face (static)',   pose: () => 0},
-  {id: '13', name: 'dial needle',          pose: (th) => dialNeedle(gearAngle(th, 24 / 16, PH2.phi), -2.4)},
+  {id: '13', name: 'dial needle',          pose: (th) => needleAngle(th)},
   {id: '14', name: 'governor belt wheel',  pose: (th) => gearAngle(th, 0.6, 0.77)},
   {id: '15', name: 'escapement anchor',    pose: (th) => linkAngle({x: G4.c[0], y: G4.c[1], angle: gearAngle(gearAngle(gearAngle(th, 24 / 16, PH2.phi), 16 / 32, PH3.phi), 32 / 12, PH4.phi) * 1.1}, [0.16]).angle},
 ];
@@ -80,10 +80,27 @@ function pinAt(th: number): [number, number] { return [G1.c[0] + CRANK_R * Math.
 function leverAngle(th: number): number {
   return linkAngle({x: LEVER.pivot[0], y: LEVER.pivot[1], target: {x: pistonX(th), y: 1.02}}, [LEVER.len]).angle;
 }
+const LINK_L1 = 0.375, LINK_L2 = 0.285;  // F1 fix 2026-12-16: span d(tip→pin) ∈ [0.6145, 0.6293]; elbow side B (clears pivot/pulley/bezel)
 function linksOf(th: number) {
   const a = leverAngle(th);
   const tip = {x: LEVER.pivot[0] + Math.cos(a) * LEVER.len, y: LEVER.pivot[1] + Math.sin(a) * LEVER.len};
-  return linkAngle({x: tip.x, y: tip.y, target: {x: LINK_PIN[0], y: LINK_PIN[1]}}, [0.135, 0.115]);
+  const dx = LINK_PIN[0] - tip.x, dy = LINK_PIN[1] - tip.y;
+  const d = Math.hypot(dx, dy);
+  const pa = (d * d + LINK_L1 * LINK_L1 - LINK_L2 * LINK_L2) / (2 * d);
+  const ph = Math.sqrt(Math.max(0, LINK_L1 * LINK_L1 - pa * pa));
+  const ux = dx / d, uy = dy / d;
+  const elbow = {x: tip.x + ux * pa + uy * ph, y: tip.y + uy * pa - ux * ph};
+  return {
+    angle: Math.atan2(elbow.y - tip.y, elbow.x - tip.x),
+    points: [tip, elbow, {x: LINK_PIN[0], y: LINK_PIN[1]}],
+    end: {x: LINK_PIN[0], y: LINK_PIN[1]},
+  };
+}
+const LEVER_REF = leverAngle(THETA[225]);
+/* F2+F3 fix 2026-12-16: needle is driven by the lever/link chain (narrated cause),
+ * bounded swing ≈ 55° — a gauge reading, not a spinner. Registry + draw share this. */
+function needleAngle(th: number): number {
+  return dialNeedle(leverAngle(th) - LEVER_REF, 8.3);
 }
 
 /* ================= CAMERA (unchanged beats) ================= */
@@ -419,19 +436,6 @@ export function drawScene(ctx: Ctx, frame: number) {
     circle(ctx, cam, pin[0], pin[1], 0.131, 0.020, '#8A8A8A', '#232323', 1.6);
   }
 
-  // ---- lever + links ----
-  {
-    const lA = leverAngle(th);
-    const tip = {x: LEVER.pivot[0] + Math.cos(lA) * LEVER.len, y: LEVER.pivot[1] + Math.sin(lA) * LEVER.len};
-    const links = linksOf(th);
-    bar(ctx, cam, LEVER.pivot[0], LEVER.pivot[1], tip.x, tip.y, 0.023, 0.14, brassGrad(ctx, W * 0.55, H * 0.86, 200), '#2E2109');
-    const p2 = screenOf(cam, [LEVER.pivot[0], LEVER.pivot[1], 0.142]);
-    circle(ctx, cam, LEVER.pivot[0], LEVER.pivot[1], 0.142, 0.034, brassGrad(ctx, p2.x, p2.y, 28), '#2E2109', 2);
-    bar(ctx, cam, links.points[0].x, links.points[0].y, links.points[1].x, links.points[1].y, 0.015, 0.14, '#BFA04B', '#2E2109');
-    bar(ctx, cam, links.points[1].x, links.points[1].y, links.points[2].x, links.points[2].y, 0.015, 0.142, '#BFA04B', '#2E2109');
-    circle(ctx, cam, links.points[1].x, links.points[1].y, 0.144, 0.019, '#3A2C12');
-  }
-
   // ---- dial (rich) ----
   {
     const d2 = screenOf(cam, [DIAL.c[0], DIAL.c[1], 0.13]);
@@ -453,7 +457,7 @@ export function drawScene(ctx: Ctx, frame: number) {
         DIAL.c[0] + Math.cos(a) * DIAL.rFace * 0.97, DIAL.c[1] + Math.sin(a) * DIAL.rFace * 0.97,
         big ? 0.010 : 0.005, 0.134, '#302B26');
     }
-    const nA = dialNeedle(th2, -2.4) + NEEDLE_PHASE;
+    const nA = needleAngle(th) + NEEDLE_PHASE;
     // needle shadow on face + needle + counterweight + hub
     bar(ctx, cam,
       DIAL.c[0] - Math.cos(nA) * DIAL.rFace * 0.16 + 0.012, DIAL.c[1] - Math.sin(nA) * DIAL.rFace * 0.16 - 0.012,
@@ -467,6 +471,21 @@ export function drawScene(ctx: Ctx, frame: number) {
       0.013, 0.15, nG, '#4E1710');
     circle(ctx, cam, DIAL.c[0], DIAL.c[1], 0.152, 0.032, '#2B2118', '#120C06', 1.6);
     circle(ctx, cam, DIAL.c[0] - 0.008, DIAL.c[1] + 0.008, 0.153, 0.011, 'rgba(255,242,205,0.45)');
+  }
+
+  // ---- lever + links (drawn after the dial so the chain + drive stud read over the face; z 0.14 > face 0.13 = z-consistent) ----
+  {
+    const lA = leverAngle(th);
+    const tip = {x: LEVER.pivot[0] + Math.cos(lA) * LEVER.len, y: LEVER.pivot[1] + Math.sin(lA) * LEVER.len};
+    const links = linksOf(th);
+    bar(ctx, cam, LEVER.pivot[0], LEVER.pivot[1], tip.x, tip.y, 0.023, 0.14, brassGrad(ctx, W * 0.55, H * 0.86, 200), '#2E2109');
+    const p2 = screenOf(cam, [LEVER.pivot[0], LEVER.pivot[1], 0.142]);
+    circle(ctx, cam, LEVER.pivot[0], LEVER.pivot[1], 0.142, 0.034, brassGrad(ctx, p2.x, p2.y, 28), '#2E2109', 2);
+    bar(ctx, cam, links.points[0].x, links.points[0].y, links.points[1].x, links.points[1].y, 0.015, 0.14, '#BFA04B', '#2E2109');
+    bar(ctx, cam, links.points[1].x, links.points[1].y, links.points[2].x, links.points[2].y, 0.015, 0.142, '#BFA04B', '#2E2109');
+    circle(ctx, cam, links.points[1].x, links.points[1].y, 0.144, 0.019, '#3A2C12');
+    const p3 = screenOf(cam, [LINK_PIN[0], LINK_PIN[1], 0.143]);
+    circle(ctx, cam, LINK_PIN[0], LINK_PIN[1], 0.143, 0.021, brassGrad(ctx, p3.x, p3.y, 26), '#2E2109', 1.8);
   }
 
   // ---- final grade layers ----

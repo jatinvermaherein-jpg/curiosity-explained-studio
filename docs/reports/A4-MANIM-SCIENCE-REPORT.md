@@ -92,3 +92,39 @@ Remuxed segments (stream copy + faststart): `848872f85970ec6b` (s1, 1,378,210 B)
 
 ---
 _A4 by Arena · verified outputs above · owner acceptance pending · GSAP: proprietary/no-charge, in-project only, never redistributed._
+
+---
+
+# ENGINE v2 addendum (2026-12-16) — multi-segment program engine
+
+**Output:** `production/kits/manim-science-kit/fusion/remotion-demo/out/science-program-v2.mp4` — 890 f (29.67 s), 1080×1920@30, crf 17. **Determinism: `38f9215258cd1b57` byte-identical ×2 (PASS).** Manifest: `fusion/remotion-demo/out/manifest.json`.
+
+## Architecture (what got more advanced)
+
+| File | Role |
+|---|---|
+| `fusion/engine/spec.json` | single source of truth: segment registry (sha256 prefixes + frame counts + cut frames), cards, audio beats, and a 17-channel GSAP keyframe **beatmap** (camera z/x/y per segment, crossfades, annotation draws, card op/scale) |
+| `fusion/engine/sample.mjs` | pure keyframe-channel sampler — `gsap.parseEase` easing language, `sampleChannel/sampleProgram/groupSample`; node-smoke-tested; zero DOM |
+| `fusion/components/journal-kit.tsx` | reusable dressing components (**A5 seed**): `TimecodeChip`, `GearWatermark` (inline-SVG gear, same tooth math as the manim kit), `JournalRules`, `AnnotationCard` (draw-on), `SegmentCamera` (GSAP-eased move), `CaptionChip` |
+| `fusion/remotion-program.tsx` | program assembly: intro card → 3 manim segments w/ eased camera moves + paper-flash crossfades + 3 draw-on margin notes → outro colophon |
+| `tools/build_fusion.py` | one-command orchestrator: **validate** (sha + frame count vs spec) → **sidecar check** → **render ×2 with determinism gate** → **QC strips + manifest** |
+
+## Program beat sheet (30 fps)
+
+| Frames | Content |
+|---|---|
+| 0–57 | intro card ("SCIENCE PLATES" title page) — fades out over s1's opening (page turn) |
+| 45–283 | S1 gears + camera push-in (z 1.0→1.09) + NOTE 01 draws on at 3.4–4.1 s |
+| 283–590 | S2 hearts + 12 f paper-flash crossfade + camera pull-back (z 1.11→1.0) + NOTE 02 |
+| 590–830 | S3 decay + crossfade + slow push (z 1.0→1.08) + NOTE 03 |
+| 830–890 | outro colophon ("END OF PLATE · filed · curiosity explained") |
+
+**Audio sidecar channel (VO-day path proven):** `public/audio/ticks.wav` — self-generated deterministic ticks (ffmpeg sine, `c1dac9b2f9c4744e`…), landed exactly on the 4 cut points (1.500 / 9.433 / 19.667 / 27.667 s). No third-party audio anywhere.
+
+## Engine lessons (recorded)
+
+1. **OffthreadVideo sequences must never exceed their media length** — a `+12` crossfade tail made the extractor request frames past the end. Transitions now fade the NEW segment in over contiguous sequences.
+2. **Remotion `--timeout` default (30 s) is too tight for this sandbox under load** — per-frame `waitForReady` timeouts cascade into bogus compositor "No frame found" errors (verified: the exact frame renders clean in 12 s in isolation; PTS grid of the sources is perfect CFR). Fix: `--timeout=90000` + a 3-attempt retry ladder in `build_fusion.py`; the ×2 byte-determinism gate judges final bytes regardless of retries.
+3. Determinism held across every successful render: v1 dressing `f5a83280…` (2 runs), program v2 `38f92152…` (2 runs, both attempts clean).
+
+_QC strips: `still/program-strip.jpg` (intro · s1+NOTE 01 · s2+NOTE 02 · s3 · outro colophon)._

@@ -1,0 +1,37 @@
+{
+  "name": "science-program-v2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 890,
+  "segments": [
+    {"id": "s1", "file": "segments/s1-gears.mp4",  "sha256_prefix": "848872f85970ec6b", "frames": 238, "from": 45,  "label": "ANTIKYTHERA · GEAR TRAIN"},
+    {"id": "s2", "file": "segments/s2-hearts.mp4", "sha256_prefix": "c29686c4b85375b2", "frames": 307, "from": 283, "label": "THREE HEARTS · OCTOPUS"},
+    {"id": "s3", "file": "segments/s3-halflife.mp4","sha256_prefix": "46f363a75b550e9f", "frames": 240, "from": 590, "label": "HALF-LIFE · DECAY"}
+  ],
+  "cards": {
+    "intro": {"from": 0,   "frames": 57},
+    "outro": {"from": 830, "frames": 60}
+  },
+  "crossfadeFrames": 12,
+  "audio": {"sidecar": "audio/ticks.wav", "beats_ms": [1500, 9433, 19667, 27667]},
+  "channels": [
+    {"id": "intro.op",  "keys": [{"t": 0.0,  "v": 0, "ease": "none"},        {"t": 0.5,  "v": 1, "ease": "power2.out"}, {"t": 1.55, "v": 1, "ease": "none"}, {"t": 1.9, "v": 0, "ease": "power2.in"}]},
+    {"id": "intro.z",   "keys": [{"t": 0.0,  "v": 1.06, "ease": "none"},     {"t": 1.9,  "v": 1.0, "ease": "power2.out"}]},
+    {"id": "cam_s1.z",  "keys": [{"t": 1.5,  "v": 1.0, "ease": "none"},      {"t": 9.43, "v": 1.09, "ease": "power1.inOut"}]},
+    {"id": "cam_s1.x",  "keys": [{"t": 1.5,  "v": 0, "ease": "none"},        {"t": 9.43, "v": -16, "ease": "power1.inOut"}]},
+    {"id": "cam_s1.y",  "keys": [{"t": 1.5,  "v": 10, "ease": "none"},       {"t": 9.43, "v": -10, "ease": "power1.inOut"}]},
+    {"id": "fade_s2",   "keys": [{"t": 9.43, "v": 0, "ease": "none"},        {"t": 9.83, "v": 1, "ease": "power2.out"}]},
+    {"id": "cam_s2.z",  "keys": [{"t": 9.43, "v": 1.11, "ease": "none"},     {"t": 19.67, "v": 1.0, "ease": "power1.inOut"}]},
+    {"id": "cam_s2.x",  "keys": [{"t": 9.43, "v": 14, "ease": "none"},       {"t": 19.67, "v": -14, "ease": "power1.inOut"}]},
+    {"id": "cam_s2.y",  "keys": [{"t": 9.43, "v": -8, "ease": "none"},       {"t": 19.67, "v": 8, "ease": "power1.inOut"}]},
+    {"id": "fade_s3",   "keys": [{"t": 19.67, "v": 0, "ease": "none"},       {"t": 20.07, "v": 1, "ease": "power2.out"}]},
+    {"id": "cam_s3.z",  "keys": [{"t": 19.67, "v": 1.0, "ease": "none"},     {"t": 27.67, "v": 1.08, "ease": "power1.inOut"}]},
+    {"id": "cam_s3.x",  "keys": [{"t": 19.67, "v": -10, "ease": "none"},     {"t": 27.67, "v": 10, "ease": "power1.inOut"}]},
+    {"id": "ann_s1.draw", "keys": [{"t": 3.4, "v": 0, "ease": "none"},   {"t": 4.1, "v": 1, "ease": "power2.out"}]},
+    {"id": "ann_s2.draw", "keys": [{"t": 13.0, "v": 0, "ease": "none"},  {"t": 13.7, "v": 1, "ease": "power2.out"}]},
+    {"id": "ann_s3.draw", "keys": [{"t": 23.4, "v": 0, "ease": "none"},  {"t": 24.1, "v": 1, "ease": "power2.out"}]},
+    {"id": "outro.op",  "keys": [{"t": 27.67, "v": 0, "ease": "none"},   {"t": 28.2, "v": 1, "ease": "power2.out"}]},
+    {"id": "outro.z",   "keys": [{"t": 27.67, "v": 0.97, "ease": "none"},{"t": 29.67, "v": 1.0, "ease": "power1.out"}]}
+  ]
+}

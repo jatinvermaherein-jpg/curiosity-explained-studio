@@ -349,3 +349,8 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | S5 | Hybrid engine demo | `fusion/remotion-demo/out/hybrid-s1-dress.mp4` 8.04 s 1080×1920@30 crf17 — Remotion OffthreadVideo + GSAP-eased dressing RENDERS |
 | S6 | x264 determinism lesson | frame-threaded encode NOT bit-stable (PSNR inf, bitstream jitter) → `threads=1` fix recorded |
 | S7 | GSAP compliance | kit-local vendor + alias, git-ignored, register row updated (never redistributed) |
+
+| S8 | Engine v2 program (890 f / 29.67 s) | **determinism PASS** — `38f9215258cd1b57` byte-identical ×2 (remotion, crf 17) |
+| S9 | build_fusion.py orchestrator | validate (sha+frames) → sidecar → render ×2 gate → QC + manifest — one command, retry ladder for sandbox flakes |
+| S10 | Audio sidecar channel (VO-day path) | self-generated deterministic ticks.wav `c1dac9b2…` on all 4 cut points — no third-party audio |
+| S11 | OffthreadVideo constraint | sequences must not exceed media length (frame-extract error); Remotion --timeout=90000 required under sandbox load — recorded |

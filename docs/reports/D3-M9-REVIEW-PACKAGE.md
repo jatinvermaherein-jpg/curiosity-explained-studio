@@ -32,3 +32,6 @@
 
 ---
 **OWNER VERDICT 2026-12-16: D3 PASSED.** Owner acknowledges quality/detail compromises across most of the pass (f060 framing, flat detail, texture flatness remain real and accepted-with-caveats). C1–C5 correction plan = BACKLOG ONLY, not to be executed unless requested. Future references to D3 must always carry the "accepted with quality/detail compromises" caveat.
+
+---
+**UPDATE 2026-12-16 (later same day): owner ordered "do it" = verdict (b) EXECUTE FULL PLAN.** C1–C5 implemented as specified (see VALIDATION-REGISTER §M2): f060 reframed (CAM_KEYS v3), engraved contours + cross-hatch, seeded multiply washes, cloud swirls + feathered mist grain, sea/river flow-lines + foam ticks. Battery re-run 8/8 (M5 determinism `847b7f44…` ×2 + seg `92e43d7b…` ×2; M7 chain `b84b50ef…` == manifest; tamper loud-reject; M8 491 MB). Originals backed up `-accepted-v1`.

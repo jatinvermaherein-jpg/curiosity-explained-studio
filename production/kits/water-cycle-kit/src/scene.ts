@@ -72,7 +72,7 @@ function riverPoint(u: number): [number, number] {
 // ============================== camera (ADR-0016) ==============================
 export const CAM_KEYS: CamKey[] = [
   {f: 0,   pos: [0.50, 1.55, 8.40], target: [0.10, 1.05, 0.28], fov: 42},   // establish (whole)
-  {f: 60,  pos: [2.30, 1.15, 4.40], target: [1.35, 0.35, 0.32], fov: 43},   // sea + evaporation hero
+  {f: 60,  pos: [1.66, 0.66, 2.35], target: [1.33, 0.30, 0.30], fov: 43},   // sea + evaporation hero (C1 reframe 2026-12-16: close + frontal, sea/plumes fill portrait)
   {f: 135, pos: [0.60, 2.30, 5.20], target: [-0.85, 1.55, 0.32], fov: 41},  // wind band + peaks hero
   {f: 225, pos: [0.30, 1.75, 7.80], target: [0.10, 1.15, 0.28], fov: 42},   // PULLED BACK — whole cross-section (battery item 4)
   {f: 300, pos: [-2.20, 1.95, 4.20], target: [-0.95, 1.35, 0.32], fov: 43}, // rain + snow line hero
@@ -300,14 +300,41 @@ function drawClouds(ctx: CanvasRenderingContext2D, t: number): void {
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(sx + lx * R, sy + ly * R, R * lr, 0, Math.PI * 2); ctx.fill();
     }
+    // C4 soft under-shading (2026-12-16): multiply wash beneath the puff
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    const gu = ctx.createRadialGradient(sx, sy + R * 0.30, 0, sx, sy + R * 0.30, R * 1.25);
+    gu.addColorStop(0, `rgba(120,132,148,${0.10 + 0.05 * hash01(i, 173)})`);
+    gu.addColorStop(1, 'rgba(120,132,148,0)');
+    ctx.fillStyle = gu;
+    ctx.beginPath(); ctx.ellipse(sx, sy + R * 0.30, R * 1.25, R * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     ctx.strokeStyle = 'rgba(48,43,38,0.26)';
     ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.ellipse(sx, sy + R * 0.28, R * 1.15, R * 0.5, 0, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    // C4 engraved swirl lines (2026-12-16): curls following the lobes
+    for (let k = 0; k < 3; k++) {
+      const [lx, ly] = lobes[(k + i) % lobes.length];
+      const cx0 = sx + lx * R * 0.72, cy0 = sy + ly * R * 0.66 - R * 0.12;
+      const rr = R * (0.20 + 0.10 * hash01(i * 3 + k, 179));
+      ctx.strokeStyle = `rgba(48,43,38,${0.30 + 0.14 * hash01(i * 3 + k, 181)})`;
+      ctx.lineWidth = 1.5 + 0.8 * hash01(i * 3 + k, 191);
+      ctx.beginPath();
+      for (let a = -0.6; a <= Math.PI * 1.45; a += 0.14) {
+        const cr = rr * (0.42 + 0.58 * ((a + 0.6) / (Math.PI * 2.05)));
+        const xx = cx0 + Math.cos(a + hash01(i, 193) * 2) * cr;
+        const yy = cy0 + Math.sin(a + hash01(i, 193) * 2) * cr * 0.82;
+        if (a === -0.6) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
     ctx.restore();
   }
 }
 
 function drawMist(ctx: CanvasRenderingContext2D, t: number): void {
+  // C4 mist treatment (2026-12-16): feathered bands + engraved grain (no hard rect edges)
+  const SL = 14;
   for (let b = 0; b < 3; b++) {
     const breathe = 0.10 + 0.06 * Math.sin(t * 0.012 + b * 2.1);
     const y = 0.22 + b * 0.22;
@@ -318,8 +345,25 @@ function drawMist(ctx: CanvasRenderingContext2D, t: number): void {
     g.addColorStop(0, 'rgba(244,240,228,0)');
     g.addColorStop(0.5, `rgba(244,240,228,${breathe + 0.10})`);
     g.addColorStop(1, 'rgba(244,240,228,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(x1, y1 - 34, x2 - x1, 84);
+    for (let sIdx = 0; sIdx < SL; sIdx++) {
+      const feather = Math.sin(Math.PI * (sIdx + 0.5) / SL) ** 0.65;
+      const xa = x1 + (x2 - x1) * (sIdx / SL), xb = x1 + (x2 - x1) * ((sIdx + 1) / SL) + 1;
+      ctx.globalAlpha = feather;
+      ctx.fillStyle = g;
+      ctx.fillRect(xa, y1 - 34, xb - xa, 84);
+    }
+    ctx.globalAlpha = 1;
+    // stipple grain (C4): feathered engraved dots — no hard edges by construction
+    for (let i = 0; i < 90; i++) {
+      const fx = hash01(i, 233 + b), fy = hash01(i, 239 + b);
+      const hfeather = Math.sin(Math.PI * fx) ** 0.65;
+      const vfade = Math.sin(Math.PI * fy) ** 0.8;
+      const a = 0.055 * hfeather * vfade;
+      if (a < 0.006) continue;
+      const xa = x1 + (x2 - x1) * fx, ya = y1 - 34 + 84 * fy;
+      ctx.fillStyle = `rgba(62,54,46,${a})`;
+      ctx.fillRect(xa, ya, 1.6, 1.6);
+    }
   }
 }
 
@@ -381,6 +425,34 @@ function drawTerrainSkin(ctx: CanvasRenderingContext2D, t: number): void {
   landG.addColorStop(0.45, SAGE);
   landG.addColorStop(1, '#5E6E48');
   ctx.fillStyle = landG; ctx.fill();
+  // C3 watercolour wash depth (2026-12-16): layered multiply washes UNDER the ink, seeded
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  for (let i = 0; i < 10; i++) {            // cool shadow washes in the troughs
+    const wx = -1.30 + hash01(i, 131) * 2.35;
+    const wy = profileY(Math.max(-1.5, Math.min(1.6, wx))) - 0.10 - hash01(i, 137) * 0.14;
+    const [sx, sy] = px(wx, wy, FZ);
+    const [ex] = px(wx + 0.34, wy, FZ);
+    const R = Math.abs(ex - sx);
+    const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
+    g.addColorStop(0, `rgba(88,104,122,${0.10 + 0.06 * hash01(i, 139)})`);
+    g.addColorStop(1, 'rgba(88,104,122,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(sx, sy, R, R * 0.62, hash01(i, 149) * 0.7 - 0.35, 0, Math.PI * 2); ctx.fill();
+  }
+  for (let i = 0; i < 8; i++) {             // warm ridge washes on the sunlit tops
+    const wx = -1.36 + hash01(i, 151) * 2.2;
+    const wy = profileY(Math.max(-1.5, Math.min(1.6, wx))) - 0.025 - hash01(i, 157) * 0.06;
+    const [sx, sy] = px(wx, wy, FZ);
+    const [ex] = px(wx + 0.26, wy, FZ);
+    const R = Math.abs(ex - sx);
+    const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
+    g.addColorStop(0, `rgba(196,158,98,${0.09 + 0.05 * hash01(i, 163)})`);
+    g.addColorStop(1, 'rgba(196,158,98,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(sx, sy, R, R * 0.5, hash01(i, 167) * 0.6 - 0.3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
   // skin lower edge engraving
   ctx.beginPath();
   botEdge.forEach(([x, y], i) => { const [sx, sy] = px(x, y, FZ); if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); });
@@ -403,7 +475,21 @@ function drawTerrainSkin(ctx: CanvasRenderingContext2D, t: number): void {
   }
   ctx.restore();
 
-  // hachures on steep slopes (inside the skin)
+  // C2 engraved contours (2026-12-16): topographic lines parallel to the profile, varied weight
+  for (let k = 0; k < 3; k++) {
+    const depth = 0.075 + k * 0.085;
+    ctx.beginPath();
+    for (let i = 0; i <= 110; i++) {
+      const x = SLAB.x0 + (SLAB.x1 - SLAB.x0) * (i / 110);
+      const wob = 0.008 * Math.sin(x * (5.2 + k * 1.7) + k * 2.4);
+      const [sx, sy] = px(x, profileY(x) - depth + wob, FZ);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.strokeStyle = `rgba(48,43,38,${0.40 - k * 0.09})`;
+    ctx.lineWidth = 2.2 - k * 0.5;
+    ctx.stroke();
+  }
+  // hachures on slopes (inside the skin)
   ctx.save();
   ctx.beginPath(); facePath(ctx, topEdge);
   botEdge.slice().reverse().forEach(([x, y]) => { const [sx, sy] = px(x, y, FZ); ctx.lineTo(sx, sy); });
@@ -413,10 +499,18 @@ function drawTerrainSkin(ctx: CanvasRenderingContext2D, t: number): void {
   for (let x = -1.42; x <= 1.0; x += 0.05) {
     const y = profileY(x);
     const slope = (profileY(x + 0.02) - y) / 0.02;
-    if (Math.abs(slope) < 0.30) continue;
+    if (Math.abs(slope) < 0.18) continue;
+    const steep = Math.abs(slope) > 0.55;
     const [x1, y1] = px(x, y - 0.012, FZ);
     const [x2, y2] = px(x + 0.024, y - 0.10, FZ);
+    ctx.lineWidth = steep ? 1.9 : 1.3;
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    if (steep) {                          // C2 cross-hatch on the steepest flanks
+      const [x3, y3] = px(x + 0.012, y - 0.012, FZ);
+      const [x4, y4] = px(x - 0.012, y - 0.088, FZ);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(x3, y3); ctx.lineTo(x4, y4); ctx.stroke();
+    }
   }
   ctx.restore();
 
@@ -525,7 +619,21 @@ function drawUnderground(ctx: CanvasRenderingContext2D, t: number): void {
       const [sx, sy] = px(x, stratY(lv, x), FZ);
       if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
     }
-    ctx.strokeStyle = 'rgba(48,43,38,0.30)'; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.strokeStyle = `rgba(48,43,38,${lv === -0.21 || lv === 0.30 ? 0.42 : 0.30})`;
+    ctx.lineWidth = lv === -0.21 || lv === 0.30 ? 2.1 : 1.3;
+    ctx.stroke();
+  }
+  // C2 flank hatching (2026-12-16): engraved ticks along the band boundaries
+  for (let i = 0; i < 46; i++) {
+    const hx = -1.46 + i * 0.066;
+    for (const lv of [-0.30, 0.30]) {
+      const y0 = stratY(lv, hx);
+      const [x1, y1] = px(hx, y0 + 0.012, FZ);
+      const [x2, y2] = px(hx + 0.018, y0 - 0.042, FZ);
+      ctx.strokeStyle = 'rgba(48,43,38,0.34)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
   }
   // rock stipple (bedrock + rock regions)
   ctx.fillStyle = 'rgba(48,43,38,0.22)';
@@ -601,6 +709,34 @@ function drawSea(ctx: CanvasRenderingContext2D, t: number): void {
     ctx.lineWidth = k === 0 ? 3.4 : 2.2;
     ctx.stroke();
   }
+  // C5 flow-line engraving (2026-12-16): ink-toned current lines following the swell
+  for (let k = 0; k < 7; k++) {
+    const yBase = SEA_Y - 0.020 - k * 0.032;
+    const harm: Array<[number, number, number, number]> = [
+      [0.007 + 0.002 * (k % 3), 5.4 + k * 1.3, 0.030 + k * 0.004, 0.6 + k * 1.1],
+      [0.003, 9.6 + k, 0.043, 2.0 + k * 0.7],
+    ];
+    ctx.beginPath();
+    for (let i = 0; i <= 26; i++) {
+      const x = SEA_X0 + (SLAB.x1 - SEA_X0) * (i / 26);
+      const y = yBase + waveY(x, t, harm);
+      const [sx, sy] = px(x, y, PZ);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.strokeStyle = `rgba(27,78,92,${0.30 + 0.12 * ((k * 5) % 3) / 2})`;
+    ctx.lineWidth = k % 2 ? 1.3 : 2.1;
+    ctx.stroke();
+  }
+  // C5 foam ticks (2026-12-16): engraved chevrons on the crests + shore
+  for (let i = 0; i < 18; i++) {
+    const fx = SEA_X0 + 0.02 + hash01(i, 211) * 0.62;
+    const fy = SEA_Y - 0.012 - 0.028 * ((i * 5) % 4) + waveY(fx, t, [[0.006, 7, 0.03, 0]]);
+    const [sx, sy] = px(fx, fy, PZ);
+    const w = 4 + 4 * hash01(i, 223);
+    ctx.strokeStyle = `rgba(242,250,249,${0.5 + 0.3 * hash01(i, 227)})`;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(sx - w, sy - 2); ctx.lineTo(sx, sy + 2.4); ctx.lineTo(sx + w, sy - 2); ctx.stroke();
+  }
   // sun glint path on the water
   for (let i = 0; i < 12; i++) {
     const gy = SEA_Y - 0.012 - 0.02 * (i % 4);
@@ -673,6 +809,31 @@ function drawRiver(ctx: CanvasRenderingContext2D, t: number): void {
     ctx.lineWidth = 2.6;
     ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy2); ctx.stroke();
+  }
+  // C5 river flow-line engraving (2026-12-16): ink current lines along the ribbon
+  for (let k = 0; k < 3; k++) {
+    const off = (k - 1) * 0.42;
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      const [x, y] = riverPoint(u);
+      const w = 0.016 + 0.032 * u;
+      const [sx, sy] = px(x, y + off * w + 0.003 * Math.sin(u * 26 + k * 2.2), PZ);
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.strokeStyle = `rgba(27,78,92,${0.34 - k * 0.07})`;
+    ctx.lineWidth = k === 1 ? 1.6 : 1.1;
+    ctx.stroke();
+  }
+  // C5 foam ticks at the bends (2026-12-16)
+  for (const u of [0.18, 0.38, 0.58, 0.78, 0.93]) {
+    const [x, y] = riverPoint(u);
+    const w = 0.016 + 0.032 * u;
+    const [sx, sy] = px(x, y, PZ);
+    ctx.strokeStyle = 'rgba(242,250,249,0.72)';
+    ctx.lineWidth = 1.8;
+    const tw = 3 + 7 * w * 22;
+    ctx.beginPath(); ctx.moveTo(sx - tw, sy - 2.5); ctx.lineTo(sx, sy + 2); ctx.lineTo(sx + tw, sy - 2.5); ctx.stroke();
   }
 }
 

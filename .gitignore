@@ -39,3 +39,4 @@ tmp/
 /tmp/
 *.log
 .DS_Store
+production/kits/water-cycle-kit/node_modules

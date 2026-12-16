@@ -251,3 +251,27 @@ Camera beats (CAM_KEYS v2, LITERAL): f0 establish [0.50,1.55,8.40]→[0.10,1.05,
 | N9 | Visual sheet | beats f030/120/200/300/420 | PASS (owner review pending) | `/home/user/d4_contact_sheet.jpg` — establish → truck → bridge occlusion → downriver → sea-mouth |
 
 Build history (honest): 4 render cycles. Cycle 1 = boat trajectory flawed (hull fit inside arch opening; boat exited frame by f350) → fixed `boatWx = -2.1+9.6·T`. Cycle 2 = parallax probe invalid (sun edge-clipped) + sun composition weak → sun wx 4.2→2.2. Cycle 3 = sun perpetually cloud-occluded (cloud lane sweeps disc) → sun emblem drawn in front of clouds (Victorian convention). Cycle 4 = FINAL (all probes 6/6). Parallel renders (2-way+) crash the Remotion bundler on this host — **serial renders only**.
+
+## O. OWNER VERDICTS (binding)
+| Item | Verdict | Recorded caveat (carry in ALL future references) |
+|---|---|---|
+| **D3 water-cycle kit** | **PASSED — owner acceptance 2026-12-16** | Owner states: **there are quality compromises and detail compromises in most of the pass.** D3 is therefore accepted AS-IS WITH CAVEATS — it is NEVER to be cited as an uncompromised quality baseline, and every future reference must carry this caveat. Documented compromises (from M9 review): f060 weak framing · flat engraving detail · water-texture flatness. **Correction plan C1–C5 stays BACKLOG ONLY — do not execute unless the owner requests it** (accepted state is preserved as-is). |
+| **D4 valley kit** | **REVIEW CUT DELIVERED to owner (Drive `1AVunSQHGINPS4TDVlxHYN0XCeom-Y7tu`)** | Owner reviewing; N9 verdict pending. Battery 6/6 = tests only, NOT acceptance. |
+
+## P. D5 — Journal Kit (scene ↔ illustration) — 2026-12-16
+
+| # | Probe | Method | Result | Evidence |
+|---|---|---|---|---|
+| P1 | λ state triple (phys/ill/phys) | teal-hue pixel count + river-band saturation at f0/f225/f449 | PASS | teal px **281,258 → 0 → 282,019**; river-band sat 66.1→32.3 (2.0×) |
+| P1b | Border/labels state-gated | border ink f225 vs f0 | PASS | 10,707 vs 829 (12.9×) |
+| P2 | Spatial continuity (no teleporting) | wheel centroid vs model residual, 13 samples f90→f270 | PASS | max residual jump **3.3px**; max |residual| 13.2px |
+| P3a | Printed stillness | frame-diff wheel region f30–f34 vs f225–f229 | PASS | 16.38 vs 0.11 = **148.7×** |
+| P3b | Diagram life while still | frame-diff arrow band f225–f229 | PASS | 0.33 (arrows march while scene is printed) |
+| P4 | Illustration legibility | paper-family coverage + label chip ink at f225 | PASS | paper-family **89.3%** (f0 = 55.7%); label ink 2,815 / 3,900 |
+| P5 | Determinism | full 450f render ×2 → sha256 | PASS | `7885279110a07510aa89fc308413183d14e73dd0136289c3a89ae6b382a1a247` ×2 identical |
+| P6a | RSS (monitor wrapper) | seg probe render | PASS | **171 MB** peak (≤600 MB) |
+| P6b | RSS (full tree) | ps tree polling | INFO | 882 MB incl. Chrome |
+| P7 | MK-5b chain + tamper | emit-sidecar → assemble → audio-verify → 1-byte flip | PASS | scene id `ec96542414d7705a` · segs 3,112,984 / 2,777,939 / 3,712,325 B · assemble PASS **10,278,740 B** · VO RMS 2579/2581 · **tamper → `ASSEMBLE FAIL: HASH MISMATCH` exit 1** (clean capture) · restore == sidecar `36f08683462e2b15` |
+| P8 | Visual sheet + owner verdict | beats f030/150/225/330/430 | PASS (owner verdict pending) | `/home/user/d5_contact_sheet.jpg` |
+
+Probe history (honest): first battery run 3/6 — P1a failed on mean-saturation (warm wash carries chroma; fixed → teal-hue counting), P2 failed on dark-pixel centroid (hatch contamination; fixed → model-residual tracking), P4 failed on narrow paper definition (wash rejected; fixed → paper-family + f0 comparison). All probe fixes documented in `tools/d5-battery.py`; scene code unchanged by the fixes except the label-chip/hopper-position legibility pass (verified pre-render).

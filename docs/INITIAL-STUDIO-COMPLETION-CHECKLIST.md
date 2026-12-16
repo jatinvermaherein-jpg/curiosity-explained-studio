@@ -3,7 +3,7 @@
 _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (commit/artifact/number), not intent. Status labels: ☐ not started · ◐ in progress · ☑ evidenced · ✗ failed. Nothing is checked without evidence (standing evidence law)._
 
 ## A. Animation & engine
-- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ accepted 2026-12-15 · D2 ☑ accepted 2026-12-15 · D3 ◐ M1–M8 battery PASS, owner verdict pending · D4 ◐ in build · D5 ☐ specified, build next)
+- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ accepted · D2 ☑ accepted · **D3 ☑ PASSED 2026-12-16 — accepted WITH quality/detail compromises (owner-acknowledged; carry caveat everywhere)** · D4 ◐ built + battery 6/6, owner review cut delivered — verdict pending · D5 ◐ spec+kit in progress)
 - ☐ **Core Motion Kernel validated across animation categories** (◐ 9/9 kernel + 36/36 mech + 28/28 hydro PASS; add D4 spatial category evidence)
 - ☐ **Unified 2D/2.5D production architecture operational** (◐ Remotion+kernel pattern proven in D1–D3; unify = sequence item ⑨)
 - ☐ **ManimCE integrated into actual production workflow** (◐ bench deterministic `d1349a6a`; production kit + MK-5b export proof assigned to Claude 1)

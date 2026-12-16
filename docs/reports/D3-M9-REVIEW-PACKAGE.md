@@ -29,3 +29,6 @@
 | C5 | Water surface texture | flow-line engraving + foam ticks on sea band + river | all frames | combined |
 
 **Proposal:** one combined C2–C5 scene pass + C1 camera fix → full re-render ×2 → re-run affected battery (M4 at f225, M5, sheet). Palette/identity preserved (no grading changes). Estimated total ≈ 20–25 min work + ~15 min renders. **Awaiting your verdict: (a) accept as-is, (b) execute full plan, (c) execute subset (specify IDs).**
+
+---
+**OWNER VERDICT 2026-12-16: D3 PASSED.** Owner acknowledges quality/detail compromises across most of the pass (f060 framing, flat detail, texture flatness remain real and accepted-with-caveats). C1–C5 correction plan = BACKLOG ONLY, not to be executed unless requested. Future references to D3 must always carry the "accepted with quality/detail compromises" caveat.

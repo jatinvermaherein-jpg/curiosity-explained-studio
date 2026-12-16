@@ -354,3 +354,13 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | S9 | build_fusion.py orchestrator | validate (sha+frames) → sidecar → render ×2 gate → QC + manifest — one command, retry ladder for sandbox flakes |
 | S10 | Audio sidecar channel (VO-day path) | self-generated deterministic ticks.wav `c1dac9b2…` on all 4 cut points — no third-party audio |
 | S11 | OffthreadVideo constraint | sequences must not exceed media length (frame-extract error); Remotion --timeout=90000 required under sandbox load — recorded |
+
+## §T. A5 2.5D component library spike (2026-12-16) [Measured]
+
+| # | Check | Result |
+|---|---|---|
+| T1 | Inventory w/ provenance | 6/6 components cite accepted demo + file:line evidence (D1 shadowOf+lambert · D2/D3 chain grade · D4 LCG+PAR+gradients · D5 paper) |
+| T2 | Spike composing ≥3 | **all 6 composed** (`component-spikes/src/Spike.tsx`) — 180 f 1080×1920@30 crf17 |
+| T3 | Double-render determinism | **PASS** — `aa6edfd83669670f` byte-identical ×2 (SERIAL) |
+| T4 | Scope law | no new engine · accepted kits untouched · ownership = report + `component-spikes/**` only |
+| T5 | QC | `still/spike-strip.jpg` — depth stack / shadow / grain / grade visible; 1 bug caught+fixed (bare polygon outside SVG → invisible mesas) |

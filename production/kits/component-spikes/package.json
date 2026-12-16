@@ -1,0 +1,6 @@
+{
+  "name": "component-spikes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A5 2.5D visual-component library spike — extracted from accepted D1/D3/D4/D5 demos. No new engine; Remotion lane only."
+}

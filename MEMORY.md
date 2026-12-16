@@ -4,8 +4,8 @@
 ## Right now (2026-12-16 late — synced by full doc audit)
 - **Phase:** Studio development. Stage 5 CLOSED (D1+D2 accepted) · Stage 6 demos D3/D4/D5 ALL built + batteried (D3 PASSED w/ quality-compromise caveat + corrected; D4 N9 + D5 P8 owner verdicts pending). MK-7/8/9 delivered. Colab runbook done + C5 GPU tested on real T4 (lane released by owner).
 - **2026-12-16 gates sweep:** owner "all gate of mine passed" → D1–D5 ALL ACCEPTED (D3 keeps the quality/detail-compromise caveat). Stage 6 CLOSED → Stage 7 engineering STARTED ("start engineering"). SEC-1 rotation = owner-scheduled at full stability.
-- **Active:** A1 PixiJS bench ✅ DONE (**ADR-0026 DEFER**) · **A4 ManimCE kit + hybrid engine ✅ DONE** (3 deterministic segments sha ×2; fusion GSAP+Remotion+skills) · **ENGINE v2 ✅ DONE** (`science-program-v2.mp4` 890 f, byte-determinism `38f92152…` ×2; spec.json beatmap + sampler + journal-kit components + build_fusion.py) → next A5 components (6 seeded) + ⑧⑨⑩ + Colab E1 batch.
-- **Awaiting user:** A4+engine owner acceptance · HF token (optional lane) · SEC-1 FLIP at full stability. GitHub remote LIVE.
+- **Active:** A1 ✅ (ADR-0026 DEFER) · A4 + hybrid engine v1/v2 ✅ (`science-program-v2.mp4` byte-deterministic `38f92152…` ×2) · **A5 2.5D component-library spike ✅** (`production/kits/component-spikes/` — 6 systems from accepted demos, `aa6edfd8…` ×2; `docs/reports/A5-COMPONENT-LIBRARY-REPORT.md`) → next ⑧ integration (adoption decisions) + Colab E1 batch.
+- **Awaiting user:** A5 adoption review (before any wiring) · HF token (optional lane) · SEC-1 FLIP at full stability. GitHub remote LIVE.
 
 ## Authoritative live records
 | Record | Purpose |

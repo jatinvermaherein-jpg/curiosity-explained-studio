@@ -54,3 +54,8 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - **SKILLS ALL MERGED? NO** — 0 external at PRODUCTION-VALIDATED; 2 patterns adopted; 7 installed (logging starts next task); 4 rejected; rest deferred/pending.
 - ✅ 2026-12-16 (earlier): D2 F1–F3 (battery 8/8, §L2) · D3 C1–C5 (battery 8/8, §M2) · MK-7/8/9 (§J2) · T4/C5 PASS · all pushed (`13ecefc`).
 - 🔜 NEXT: A1 PixiJS numeric benchmark (Arena) → bench report + adopt/defer ADR → Colab E1 batch. D4/D5/corrected verdicts = owner queue.
+
+## SESSION-003 CURRENT (2026-12-16, engineering start): A1 PIXIJS BENCH ✅ DONE — ADR-0026 DEFER
+- ✅ Owner: "all gate of mine passed" → **ALL verdicts CLOSED** (D1–D5 + corrected D2/D3) · **Stage 6 CLOSED** · SEC-1 rotation = owner-scheduled at full stability · "start engineering" = Stage 7 opened.
+- ✅ **A1 PixiJS Experiment B EXECUTED** (`experiments/pixi-bench/`, report `docs/reports/A1-PIXIJS-BENCH-REPORT.md`): canvas-2D 5.8–6.2 fps vs PixiJS/swangle 2.5–2.6 fps (≈2.3×), RSS equal; **BOTH byte-deterministic ×2** (canvas `e7184874…`, pixi `a4a268b5…`); cross-lane MAD ≤1.65/255. **Verdict ADR-0026: DEFER PixiJS** — canvas-2D + Motion Kernel stays the deformation lane; re-eval triggers recorded.
+- 🔜 NEXT engineering: A4 ManimCE manim-science-kit (lane owner blocked → Arena builds) → A5 component library → ⑧ integration → ⑨ unified engine → ⑩ first Short · Colab E1 GPU asset batch · restore drill.

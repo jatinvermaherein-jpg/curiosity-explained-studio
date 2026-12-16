@@ -317,3 +317,23 @@ Probe history (honest): first battery run 3/6 — P1a failed on mean-saturation 
 | **MK-8 gen-spec --out + stamps** | `production/engine/gen-spec.py` now takes `--out` + emits `_provenance` {generator, generated, gitRev, scriptSha256, specSha256, beats} (ADR-0014) | `gen-spec.py --out /tmp/mk8-spec-test.json` → 16 beats, git=66becad, specSha 42136fdc…, scriptSha e6f7dbf3… [Verified] |
 | **MK-9 determinism harness** | `production/engine/det-harness.py` (serial double-render of any `{out}` cmd + sha256 compare + det-report.json; fail-loud on DIVERGENT) | real proof: d3 seg-150-300 ×2 → `92e43d7b92bb8d84…32393` both runs (matches the established seg hash), verdict IDENTICAL, walls 56.92s/51.35s [Measured], report `/home/user/productions/mk9/det-report-d3seg150.json` |
 QC/regression consolidation gate in INITIAL-STUDIO-COMPLETION-CHECKLIST moves to ◐ (tools operational; full-battery profile runs happen at each demo close).
+
+## §Q. Owner gate sweep 2026-12-16 (all pending verdicts CLOSED) + Stage transition
+| Gate | Verdict | Date |
+|---|---|---|
+| §L3 corrected D2 (F1–F3) | **OWNER PASS** ("all gate of mine passed") | 2026-12-16 |
+| §M3 corrected D3 (C1–C5; D3 remains accepted WITH quality/detail compromises) | **OWNER PASS** | 2026-12-16 |
+| §N2 D4 Valley Traverse · N9 visual review | **OWNER PASS** | 2026-12-16 |
+| §P2 D5 Journal Kit · P8 visual review | **OWNER PASS** | 2026-12-16 |
+
+**Stage 6 (D3+D4+D5) = CLOSED.** Owner law restated: D3 references always carry the quality/detail-compromise caveat. **Stage 7 (INTEGRATION: A1 + kit exports + pipelines + regression baselines) = STARTED** (owner: "start engineering"). **SEC-1 rotation FLIP = owner-scheduled for "when the project is fully stable"** (owner decision 2026-12-16) — still OUTSTANDING until then; never claim rotated.
+
+## §R. A1 PixiJS Experiment B — numeric bench (2026-12-16) [Measured]
+Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pure curl-math; Remotion 4.0.231 host; pixi 8.23.0 vendored). 90f @1080×1920, ×2 runs per lane.
+| # | Item | Result |
+|---|---|---|
+| R1 | canvas-2D reference: wall/RSS | 21.81 s / 563,756 KB · 17.90 s / 571,096 KB |
+| R2 | PixiJS WebGL (swangle): wall/RSS | 38.93 s / 570,804 KB · 38.34 s / 572,324 KB |
+| R3 | Determinism (mp4 sha ×2 + frames ×5) | **canvas `e7184874…` IDENTICAL · pixi `a4a268b5…` IDENTICAL** |
+| R4 | Cross-lane fidelity MAD | 0.005–1.65/255 (end-state 0.005) — seam rasterisation only |
+| R5 | Verdict | **DEFER (ADR-0026)** — canvas-2D 2.3× faster, no pixi advantage on canonical CPU host |

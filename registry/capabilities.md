@@ -14,6 +14,7 @@
 | Background processes | [Unavailable beyond turn] | turn-scoped lifetime; foreground segmentation required for long jobs |
 | GPU / CUDA (local) | [Unavailable] | software WebGL (SwiftShader) only; heavy 3D impractical |
 | Colab T4 GPU (remote, free-tier) | [Available] | official google-colab-cli 0.8.1; **C5 GPU test PASS 2026-12-16** (Tesla T4, CUDA true); bounded jobs per `docs/COLAB-RUNBOOK.md` only |
+| PixiJS 8.23.0 (WebGL on SwiftShader) | [Available — Benchmarked/Deferred] | A1 bench: deterministic on-host but 2.3× slower than canvas-2D → ADR-0026 DEFER; re-eval triggers in `docs/reports/A1-PIXIJS-BENCH-REPORT.md` §4 |
 | System ffmpeg/ffprobe/sox/docker | [Unavailable] | use bundled binary paths (env doctor reports them) |
 | GitHub connection | [Available] | deploy key live 2026-12-14; pushed to jatinvermaherein-jpg/curiosity-explained-studio (ADR-0011 resolved) |
 | Railway remote workers | [Permission-required]+[Conditional] | Stage 9 only, on measured evidence |

@@ -13,6 +13,7 @@ Release gates: Experimental → Benchmarked → Validated → Production Approve
 | anidoodle engine | 0.10.2 | painterly/mechanism sequences | Animation Lab | Experimental (not provisioned) |
 | cinematic Skia board | — | documentary boards (D4/D5) | Animation Lab | Experimental (dependency missing) |
 | ManimCE (Cairo CPU) | 0.22.1 | scientific-graphics lane | Animation Lab | Benchmarked (deterministic `d1349a6a`/`388e57b7` ×2); production proof = A4 |
+| PixiJS (WebGL/SwiftShader) | 8.23.0 | mesh-deformation candidate (Experiment B) | — | **[Benchmarked — DEFERRED 2026-12-16]** A1: 2.3× slower than canvas-2D, byte-deterministic on-host; ADR-0026 |
 | Three.js (SwiftShader) | — | selective 3D segments (≤10%) | Selective 3D | [Untested] |
 | huashu parametric clips | 1.3.2 | explainer grammars (docs adopted) | reference | docs [Verified]; engine not adopted |
 | lemo pipeline patterns | — | frame pipeline/audio reference | reference | reference only |

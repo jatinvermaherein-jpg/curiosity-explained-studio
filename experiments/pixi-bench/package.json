@@ -1,0 +1,9 @@
+{
+  "name": "pixi-bench",
+  "private": true,
+  "description": "A1 PixiJS Experiment B — numeric bench: identical strip-mesh page-curl task, PixiJS (WebGL/swangle) vs canvas-2D, in the Remotion production host",
+  "scripts": {
+    "pixi": "remotion render src/index.tsx PixiCurl",
+    "canvas": "remotion render src/index.tsx CanvasCurl"
+  }
+}

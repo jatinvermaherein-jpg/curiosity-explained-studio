@@ -1,6 +1,6 @@
 # CURRENT STATE
 
-> **Where we are:** Session-003 OPEN. **Stage 5 CLOSED (D1+D2 accepted). Stage 6 demos ALL BUILT + BATTERIED:** D3 PASSED (accepted WITH quality/detail compromises — caveat on every reference; C1–C5 corrections executed later 2026-12-16) · D4 battery 6/6 (owner N9 pending) · D5 battery 5/5 + chain (owner P8 pending). D2 F1–F3 fidelity corrections executed (owner-ordered). MK-7/8/9 DELIVERED. Colab runbook DONE + **C5 GPU TESTED PASS on real Tesla T4** (owner released the lane). Git `main` **`13ecefc`** pushed. **Synced 2026-12-16 late by full doc audit (`docs/reports/DOC-AUDIT-LATE-2026-12-16.md`).**
+> **Where we are:** Session-003 OPEN. **ALL OWNER GATES PASSED 2026-12-16 ("all gate of mine passed"):** D1 ✓ · D2 ✓ (+F1–F3 corrected, §L3) · D3 ✓ PASSED **WITH quality/detail compromises — standing caveat on every reference** (+C1–C5 corrected, §M3) · D4 ✓ (§N/N9) · D5 ✓ (§P/P8). **Stage 6 CLOSED → Stage 7 ENGINEERING STARTED** (owner: "start engineering") — A1 PixiJS bench first → kit exports + pipelines + regression baselines → unified engine → first Short. MK-7/8/9 DELIVERED · Colab runbook DONE + C5 GPU tested on Tesla T4. **SEC-1 rotation = owner-scheduled at full project stability** (OUTSTANDING; never claim rotated). Git `main` **`e25210a`** pushed. (Doc audit `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.)
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: **2026-12-16** (live audit — full detail in `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md`).
 
 ## Phase

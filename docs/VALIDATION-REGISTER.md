@@ -443,3 +443,11 @@ Score (`score.solar-demo.json`, 4 beats: reveal/proof/consequence/stillness) -> 
 `look_pass_ffmpeg.py` grade -> crf 17 bt709 encode. Type tags: LilitaOne (titles) + Manrope (callouts).
 QC round 1 caught TWO compiler bugs: compiled spec dropped `shot` + `x_from` fields (all beats rendered
 the fallback branch, camera x frozen) — score-compile.py now passes both through. Final hashes at close.
+- AA5 (close): solar demo FINAL `9135ec42a0a91eaac9498e7cfd0949342f1cf14871ded64fff71a8f556fd2648` x2
+  byte-identical (solar-final-a/b.mp4, 21 s / 630 f @30, graded look_pass_ffmpeg + crf 17 bt709);
+  frames `3f72e19e9542412fc14c0cc4316b018baadddc93eb2471eeec9b6dd64ceaaa88` x2. QC frames
+  f120 (title) / f330 (3 callouts) / f450 (e-flow caption) / f600 (endcard) all visually verified.
+  QC iterations logged in CHANGELOG: pass 1 caught score-compile dropped `shot`/`x_from`;
+  pass 2 caught cam_s slot bug (x_pct as scale_to); pass 3 caught caption clip + stillness-beat
+  fade (u==0 -> endcard never appeared; fixed with linear-progress fade). Three x2 renders ran
+  total; every interim pin was itself det x2.

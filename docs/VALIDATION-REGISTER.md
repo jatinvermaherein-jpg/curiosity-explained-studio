@@ -465,3 +465,5 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   stillness settle, breathing-motes, eflow recap sub-cuts, endcard).
 - INCIDENT (recorded in CHANGELOG): first dual run died ENOSPC at f1000 (2x2160x2.4MB PNG
   vs 20GB JuiceFS); recovery = purge hash-recorded frame dirs; disk budgeting rule added.
+- AB2 (delivery): Drive upload `solar-episode-final-72s.mp4` id 1UCVojzDegJCa8KWWrrnAMQB-9PeziZ2k
+  (93,939,280 B == local sha256 b1ed1234c0bb533a... file) https://drive.google.com/file/d/1UCVojzDegJCa8KWWrrnAMQB-9PeziZ2k/view

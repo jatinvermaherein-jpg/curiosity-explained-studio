@@ -101,8 +101,11 @@ def run(spec_path, solar_png, eflow_dir, out_dir):
             frame = over(shf, pl[..., :3])
             frame = over(cardw, frame)
             # tags (depth 1.25 group transform for parallax coherence)
-            def place(timg, px, py, appear=0.0, sp=0.25):
-                a = min(1.0, max(0.0, (u - appear) / sp))
+            lin = i / max(1, n - 1)  # linear beat progress (u is flat-zero on stillness beats)
+
+            def place(timg, px, py, appear=0.0, sp=0.25, prog=None):
+                v = u if prog is None else prog
+                a = min(1.0, max(0.0, (v - appear) / sp))
                 if a <= 0:
                     return
                 t = np.zeros((H, W, 4), 'f4')
@@ -119,9 +122,9 @@ def run(spec_path, solar_png, eflow_dir, out_dir):
                 place(c2, 330, 520, 0.35, 0.15)
                 place(c3, 1050, 780, 0.58, 0.15)
             elif shot == 'eflow-caption':
-                place(cap, 380, 830, 0.15, 0.2)
+                place(cap, 330, 700, 0.15, 0.2)
             elif shot == 'endcard':
-                place(end, 600, 120, 0.10, 0.3)
+                place(end, 600, 120, 0.10, 0.3, prog=lin)
             fgw = np.asarray(Image.fromarray(np.asarray(desk)).transform(
                 (W, H), Image.AFFINE, (1 / s_f, 0, W / 2 - W / (2 * s_f) - x_f / 100 * W, 0, 1, 0), Image.BICUBIC), 'f4')
             fg = np.zeros((H, W, 4), 'f4')

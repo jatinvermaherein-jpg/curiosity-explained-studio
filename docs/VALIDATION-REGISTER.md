@@ -400,3 +400,15 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | W7 | score-compile.py + seam_audit | 4-beat unit spec: **3 cuts, 0 dead stops** (1.2→0.96, 5.0→4.0, stillness 0) vs measured 18/18 dead stops before |
 | W8 | Fresh-agent restore test | round 1 **FAIL** (blanket *.mp4/*.wav hides 4 registry sources) → fix → round 2 **verify: PASS** (`docs/FRESH-AGENT-RESTORATION-TEST.md`) |
 | W9 | Remotion kit Step 0b (Video.tsx) | depth-group wrapper parallax + plate-edge guard + non-blank frame 0 + loud missing-asset warns applied; stills validation QUEUED (render battery next) |
+
+## §X. Step-2 D4 slice — Manim card in kernel camera push (2026-12-17) [Measured]
+
+| # | Check (brief Step 2 acceptance) | Result |
+|---|---|---|
+| X1 | Manim alpha export | **native cairo RGBA via write_frame-queue hook** (lossless PNG sequence, 105 frames @1600×900; `--format=png` = final-frame-only dead end; kill rule NOT needed). Buffer = **premultiplied** alpha (edge probe (98,31,21) = 138·0.713 exact) → packet declares `alpha: premultiplied` |
+| X2 | Manim export determinism | frame-set hash **`20f9215cdc160910…` ×2 identical** |
+| X3 | Layer packet | layer-pack `output_sha256 9a21baa97f0815d7…` · layer-check **PACKET OK** (border 4 px clean, RGBA) |
+| X4 | (i) FG card moves MORE than plate | **card 39.12 px > plate 35.23 px** (template match on real outputs) PASS |
+| X5 | (ii) no alpha fringe at 2× zoom | edge lum 34.1 vs interior 40.5 (Δ6.4 ≪ 26 threshold) PASS |
+| X6 | (iii) double-render determinism | output set sha **`84e8580fac262d4d…` ×2 identical** (frame000 `c99a712a…`, frame029 `22789d31…`) PASS |
+| X7 | (iv) render time/frame | **1605–1614 ms/frame** logged (PIL reference compositor; production compositor = Remotion/kernel path) |

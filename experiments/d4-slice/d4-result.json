@@ -1,0 +1,10 @@
+{
+ "i_card_px": 39.12,
+ "i_plate_px": 35.23,
+ "i_PASS": true,
+ "ii_edge_lum": 34.1,
+ "ii_interior_lum": 40.5,
+ "ii_PASS": true,
+ "iv_ms_per_frame": 1613.7,
+ "output_sha256": "84e8580fac262d4d50057d051e8dbf3d9d078161793ef75fadc1d39f47004a00"
+}

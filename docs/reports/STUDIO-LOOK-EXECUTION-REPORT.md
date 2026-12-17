@@ -26,7 +26,7 @@
 ## 5. Explicitly QUEUED (not claimed done)
 1. D1 ×2 determinism hash re-pin (renders running at report time; hash lands in VALIDATION §W2).
 2. Step 0b stills battery (first/mid/last @ idx 2/13/16 + seams; FG-moves-more assertion).
-3. **Step 2 — Manim card proof (D4 slice):** transparent Manim diagram → layer packet → card at depth 1.25 in a kernel camera push (acceptance: parallax assert, 2× alpha-fringe check, det-harness ×2, render-time log). Kill rule ready: keyed flat colour if alpha export is non-deterministic.
+3. ~~Step 2 — Manim card proof (D4 slice)~~ **DONE 2026-12-17 — ACCEPTANCE PASS** (VALIDATION §X: card 39.1>plate 35.2 px · fringe Δ6.4 · `84e8580f…` ×2 · premultiplied native alpha, kill rule not needed). Motion review by Claude 2 still owed per brief §6.
 4. Step 3 — look-pass in-pipeline wiring + cheap FFmpeg filtergraph variant (vignette/curve/noise/gblur-halation/rgbashift) for full-video cost (0.48 s/frame → 1.8 h/7:40 single-core as delivered).
 5. Step 5 — engraving animation (threshold sweep mask; hatch-spacing no-shimmer test).
 6. Step 6 — baked physics = ADR FIRST, only on a demonstrated beat need (not yet).

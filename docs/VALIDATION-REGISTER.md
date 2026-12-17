@@ -451,3 +451,17 @@ the fallback branch, camera x frozen) — score-compile.py now passes both throu
   pass 2 caught cam_s slot bug (x_pct as scale_to); pass 3 caught caption clip + stillness-beat
   fade (u==0 -> endcard never appeared; fixed with linear-progress fade). Three x2 renders ran
   total; every interim pin was itself det x2.
+
+## §AB. FULL SOLAR EPISODE — 72 s structural cut (2026-12-17) [Measured]
+solar_episode.py: 17 shots / 2160 f @30 locked to docs/SOLAR-EPISODE-SCRIPT-VO-GRID.md shot grid
+(VO-free structural cut; owner narration re-locks per line via the recorded protocol).
+Chain: AF-005/006/007 plates (keyed) + solar card + eflow frames + paper plate + desk fg ->
+compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -an (no audio).
+- Frames `dfde631919d3cabe2a164eed79f7074f3d619967a7a934a6ec92cd7eeda3882a` x2 byte-identical.
+- Graded `solar-episode-final-a.mp4` == `solar-episode-final-b.mp4` =
+  `b1ed1234c0bb533abaf11d36de28a681539db1d9fe5ced93766e1eeb39afc1a0` x2 byte-identical (80.2 MB raw).
+- QC 16/16 sampled frames visually verified across all shot kinds (title, 3-callout set,
+  zoom-through, photon-strike on-twos eflow, current caption, cables/flow/inverter/house beats,
+  stillness settle, breathing-motes, eflow recap sub-cuts, endcard).
+- INCIDENT (recorded in CHANGELOG): first dual run died ENOSPC at f1000 (2x2160x2.4MB PNG
+  vs 20GB JuiceFS); recovery = purge hash-recorded frame dirs; disk budgeting rule added.

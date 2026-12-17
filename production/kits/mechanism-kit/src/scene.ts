@@ -64,7 +64,7 @@ export const PARTS_REGISTER: {id: string; name: string; pose: PoseFn}[] = [
   {id: '03', name: 'gear 3 (N32)',         pose: (th) => gearAngle(gearAngle(th, 24 / 16, PH2.phi), 16 / 32, PH3.phi)},
   {id: '04', name: 'gear 4 (N12)',         pose: (th) => gearAngle(gearAngle(gearAngle(th, 24 / 16, PH2.phi), 16 / 32, PH3.phi), 32 / 12, PH4.phi)},
   {id: '05', name: 'crank wheel',          pose: (th) => th},
-  {id: '06', name: 'connecting rod',       pose: (th) => crankSliderPos(th, CRANK_R, ROD_L).rodAngle},
+  {id: '06', name: 'connecting rod',       pose: (th) => Math.PI - crankSliderPos(th + Math.PI, CRANK_R, ROD_L).rodAngle}, // ADR-0028: world pin→piston angle = π − kernel angle at θ+π (mirrored slider)
   {id: '07', name: 'piston',               pose: (th) => crankSliderPos(th, CRANK_R, ROD_L).x},
   {id: '08', name: 'flywheel',             pose: (th) => th},
   {id: '09', name: 'lever',                pose: (th) => leverAngle(th)},
@@ -75,7 +75,10 @@ export const PARTS_REGISTER: {id: string; name: string; pose: PoseFn}[] = [
   {id: '14', name: 'governor belt wheel',  pose: (th) => gearAngle(th, 0.6, 0.77)},
   {id: '15', name: 'escapement anchor',    pose: (th) => linkAngle({x: G4.c[0], y: G4.c[1], angle: gearAngle(gearAngle(gearAngle(th, 24 / 16, PH2.phi), 16 / 32, PH3.phi), 32 / 12, PH4.phi) * 1.1}, [0.16]).angle},
 ];
-function pistonX(th: number) { return G1.c[0] - crankSliderPos(th, CRANK_R, ROD_L).x; }
+// ADR-0028 fix 2026-12-17: piston mirrors left (G1.c − x) while the pin sits at θ — the kernel must be
+// evaluated at θ+π so the slider lands on the pin's mirrored side; rod length is then exactly ROD_L
+// (was varying 0.23…0.87). Convention per src/tests/scene-gearcrank.ts header.
+function pistonX(th: number) { return G1.c[0] - crankSliderPos(th + Math.PI, CRANK_R, ROD_L).x; }
 function pinAt(th: number): [number, number] { return [G1.c[0] + CRANK_R * Math.cos(th), G1.c[1] + CRANK_R * Math.sin(th)]; }
 function leverAngle(th: number): number {
   return linkAngle({x: LEVER.pivot[0], y: LEVER.pivot[1], target: {x: pistonX(th), y: 1.02}}, [LEVER.len]).angle;

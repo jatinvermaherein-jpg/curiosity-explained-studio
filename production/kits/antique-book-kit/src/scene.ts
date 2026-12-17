@@ -174,14 +174,21 @@ function drawSheet(ctx: CanvasRenderingContext2D, img: HTMLImageElement, st: Pag
     }
   }
   for (let i = 0; i < nu; i++) {
-    const quad: [Vec3, Vec3, Vec3, Vec3] = [world[i][0], world[i + 1][0], world[i + 1][nv], world[i][nv]];
-    const nrm = quadNormal(quad[0], quad[1], quad[2]);
+    // A1-delivery fix 2026-12-17 (F-A3-2): texture EVERY (i,j) cell of the 22×6 grid (was one full-height
+    // quad per strip → affine UV error ≈70 texels mid-sequence). Shading stays per-strip so the accepted
+    // look is unchanged; measured cost −6 % fps, UV error 70→2.6 texels (experiments/pixi-bench §4).
+    for (let j = 0; j < nv; j++) {
+      const quad: [Vec3, Vec3, Vec3, Vec3] = [world[i][j], world[i + 1][j], world[i + 1][j + 1], world[i][j + 1]];
+      const uA = uv0 + (uv1 - uv0) * (i / nu), uB = uv0 + (uv1 - uv0) * ((i + 1) / nu);
+      const vA = vv0 + (vv1 - vv0) * (j / nv), vB = vv0 + (vv1 - vv0) * ((j + 1) / nv);
+      texQuadW(ctx, img, quad, uA, vA, uB, vB, cam);
+    }
+    const strip: [Vec3, Vec3, Vec3, Vec3] = [world[i][0], world[i + 1][0], world[i + 1][nv], world[i][nv]];
+    const nrm = quadNormal(strip[0], strip[1], strip[2]);
     const lam = lambert(nrm);
-    const uA = uv0 + (uv1 - uv0) * (i / nu), uB = uv0 + (uv1 - uv0) * ((i + 1) / nu);
-    texQuadW(ctx, img, quad, uA, vv0, uB, vv1, cam);
     const sh = 1 - (1 - lam) * opts.shade;
     if (sh < 0.999) {
-      const pr = quad.map((p) => project(p, cam, W, H)) as P2[];
+      const pr = strip.map((p) => project(p, cam, W, H)) as P2[];
       poly(ctx, pr, `rgba(30,18,10,${((1 - sh) * 0.55).toFixed(3)})`);
     }
   }

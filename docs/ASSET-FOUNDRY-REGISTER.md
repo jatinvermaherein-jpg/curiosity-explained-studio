@@ -40,6 +40,6 @@ All three: 1536×1024 PNG · style = Victorian field-journal / steel-engraving i
 
 | ID | File | sha256 (head) | Intended use | Behaviour |
 |---|---|---|---|---|
-| AF-002 | production/asset-foundry/solar-cutaway-plate.png | `8d17b5a3…` | solar-panel explainer: hero cutaway card (depth 1.25) | white bg → keyed to transparent layer packet (flood-fill bg-removal); body rigid; electron-arrow motifs draw-on companions generated in Manim |
-| AF-003 | production/asset-foundry/bird-wing-plate.png | `d32c5c4c…` | how-birds-fly: anatomy plate card | white bg → keyed; wing = rigid card; jointed-flap rig = separate per-feather layers to be cut later if articulation needed |
-| AF-004 | production/asset-foundry/europe-1914-map-plate.png | `f2f0538a…` | WW1 explainer: background plate (depth 1.0) | full-bleed plate, no keying; territories are wash regions for per-region tint/arrow overlays at composition |
+| AF-002 | production/asset-foundry/solar-cutaway-plate.png | `a53fe27892f63e6d…` | solar-panel explainer: hero cutaway card (depth 1.25) | white bg → keyed to transparent layer packet (flood-fill bg-removal); body rigid; electron-arrow motifs draw-on companions generated in Manim |
+| AF-003 | production/asset-foundry/bird-wing-plate.png | `97d349172061b6a7…` | how-birds-fly: anatomy plate card | white bg → keyed; wing = rigid card; jointed-flap rig = separate per-feather layers to be cut later if articulation needed |
+| AF-004 | production/asset-foundry/europe-1914-map-plate.png | `2d19b85c07a60a30…` | WW1 explainer: background plate (depth 1.0) | full-bleed plate, no keying; territories are wash regions for per-region tint/arrow overlays at composition |

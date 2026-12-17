@@ -49,7 +49,8 @@ def compile_score(score):
             'id': b.get('id', f'B{idx}'),
             't': [t0, t0 + d],
             'intent': p['intent'],
-            'camera': {'scale': [frm[0], to[0]], 'x_pct': to[1] - frm[1],
+            'shot': b.get('shot', ''),  # pass-through: per-beat shot/layer fields for demo compositors
+            'camera': {'scale': [frm[0], to[0]], 'x_pct': to[1] - frm[1], 'x_from': frm[1],
                        'ease': 'v_profile', 'v_profile': v_profile,
                        'dist_pct': dist, 'dur_s': d},
             'seam_in': b.get('seam_in', {'type': 'hard_cut', 'match': 'velocity'}),

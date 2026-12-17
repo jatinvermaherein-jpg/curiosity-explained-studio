@@ -436,3 +436,10 @@ frame → chain grade eq=saturation=1.07,unsharp=5:5:0.7 crf 17 bt709 +faststart
 | Z2 | determinism | **`7b394a2c816fd842…` ×2 byte-identical** (noise filter fixed-seeded with -filter_complex_threads 1) |
 | Z3 | equivalence vs PIL | side-by-side inspected: warmth/vignette/grain/curve match after halation recalibrated to PIL recipe (blur-highlights × (0.10,0.05,0) add). Per-pixel mean diff 34 = grain/1px-weave differences (perceptually equivalent); accepted approximations: integer-pixel weave (PIL sub-pixel), uniform grain (PIL luminance-weighted), paper-fibre multiply omitted in v1, R/B shift edge sliver cropped |
 | Z4 | audio | filtergraph maps video only; `-an` outputs; VO never touched |
+
+## §AA. Solar explainer demo — "How a solar panel works" (2026-12-17) [Measured]
+Score (`score.solar-demo.json`, 4 beats: reveal/proof/consequence/stillness) -> `score-compile.py`
+(0 dead stops; seam speeds 1.4->1.12, 1.2->0.96, stillness 0) -> `solar_demo.py` composite ->
+`look_pass_ffmpeg.py` grade -> crf 17 bt709 encode. Type tags: LilitaOne (titles) + Manrope (callouts).
+QC round 1 caught TWO compiler bugs: compiled spec dropped `shot` + `x_from` fields (all beats rendered
+the fallback branch, camera x frozen) — score-compile.py now passes both through. Final hashes at close.

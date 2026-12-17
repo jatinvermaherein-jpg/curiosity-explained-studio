@@ -34,3 +34,12 @@ _Authorized by owner master governance update 2026-12-16 §4. Register of foundr
 - Batch generation + QA harness (palette probe + thumbnail law + zero-text law automated per asset).
 - Public-domain source intake (historical/scientific) with rights line per file.
 - Deformation/page-curl asset prep (texture seams, tileable materials — see ASoIaF `tileable2d` crumbs).
+
+## Batch 2026-12-17 — image-generation assets (approved source: gpt-image-2, private mode; EXTERNAL-INPUTS/ADR-0022)
+All three: 1536×1024 PNG · style = Victorian field-journal / steel-engraving identity (no text in-image; labels added at composition) · licence: AI-generated original, no third-party IP · QC'd visually before registration.
+
+| ID | File | sha256 (head) | Intended use | Behaviour |
+|---|---|---|---|---|
+| AF-002 | production/asset-foundry/solar-cutaway-plate.png | `8d17b5a3…` | solar-panel explainer: hero cutaway card (depth 1.25) | white bg → keyed to transparent layer packet (flood-fill bg-removal); body rigid; electron-arrow motifs draw-on companions generated in Manim |
+| AF-003 | production/asset-foundry/bird-wing-plate.png | `d32c5c4c…` | how-birds-fly: anatomy plate card | white bg → keyed; wing = rigid card; jointed-flap rig = separate per-feather layers to be cut later if articulation needed |
+| AF-004 | production/asset-foundry/europe-1914-map-plate.png | `f2f0538a…` | WW1 explainer: background plate (depth 1.0) | full-bleed plate, no keying; territories are wash regions for per-region tint/arrow overlays at composition |

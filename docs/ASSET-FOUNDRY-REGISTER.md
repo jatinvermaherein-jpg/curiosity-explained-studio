@@ -52,3 +52,19 @@ All: PNG · Victorian field-journal / steel-engraving identity (no text in-image
 | AF-005 | production/asset-foundry/solar/inverter-block.png | `2baa4af7bf73e02f6a55556d6361a2ada7d9cccf3b4738fcaf6d84da1a632569` | 1536×1024 | 4115517 | S12 inverter cutaway card (depth 1.25) | paper-bg plate → keyed to transparent layer packet at composition |
 | AF-006 | production/asset-foundry/solar/house-bulb-vignette.png | `066fbf59188f80ba7cbe514a8d760fe47f07d472c5ff6a530f20d46018c5330f` | 1024×1536 | 3965736 | S13 house/bulb vignette (depth 1.25) | vignette card; warm grade accent at composition |
 | AF-007 | production/asset-foundry/solar/sun-earth-plate.png | `d5f4301d88596f3ed0c3c99b522603a1d1da2199f3dc74c6caf24a871ff86661` | 1536×1024 | 3664120 | S1 cold-open sun→earth plate (depth 1.0/1.25) | full-bleed plate; rays region usable for draw-on animation overlay |
+
+## Batch 2026-12-17c — solar PARTS LIBRARY, batch 1 (owner direction: generate all parts, assemble on screen)
+Source: gpt-image-2 via Arena generate_image (approved; EXTERNAL-INPUTS/ADR-0022) · Victorian steel-engraving identity · flat plain cream bg (keying-friendly) · zero text in-image · licence: AI-generated original · sha256 MEASURED before registration. Purpose: solar episode v2 rebuild — parts+assembly replacing single sliced-plate approach (owner review 2026-12-17).
+
+| ID | File | sha256 (full) | Dims | Bytes | Intended use | Behaviour |
+|---|---|---|---|---|---|---|
+| AF-008 | production/asset-foundry/solar/parts/silicon-wafer.png | `c8b2d9c33b08bdb2e8b08631417ce10df1ab75288cecaff7ef82080758eb3a56` | 1536×1024 | 3123279 | S2/S3 silicon wafer part | keyed; rigid card; assembly layer |
+| AF-009 | production/asset-foundry/solar/parts/silicon-lattice.png | `8ea0eee9983d5ed87ddf699878fa2d0d5753e47ad0040e670356b426c731bd07` | 1536×1024 | 3335106 | S3 crystal-lattice plate | keyed; parallax depth layer |
+| AF-010 | production/asset-foundry/solar/parts/ntype-slab.png | `48c369febd12dd7f238a2d1709700900570160d1a85bbdedba5a28271d598c96` | 1536×1024 | 3567031 | S5 N-type slab | keyed; rigid; joins AF-011 at junction shot |
+| AF-011 | production/asset-foundry/solar/parts/ptype-slab.png | `64abfa99b7eeb7a5101b64a9222e4b503d8a55977cb835cd5ae2991400d3ea81` | 1536×1024 | 3310557 | S5 P-type slab | keyed; rigid; joins AF-010 at junction shot |
+| AF-012 | production/asset-foundry/solar/parts/pn-junction.png | `1a15a7d39855438e048b4027d9a7c3a68193dd12b834610a3e72a4c0fae62d61` | 1536×1024 | 3164198 | S5/S6 depletion-zone plate | keyed; field-arrow draw-on overlay region |
+| AF-013 | production/asset-foundry/solar/parts/photon.png | `ed09f05bb3a45ba394d0fe75a1c0eb76812a42824a8e9208e70bdc71ef2ca3bc` | 1536×1024 | 2817981 | S3/S4 photon motif | keyed; moving sprite (travel along path) |
+| AF-014 | production/asset-foundry/solar/parts/electron.png | `d372b316d1ae8be58f8726ac154b1ea3abb90dc74bc9423b4ffbd49bd6a5db0a` | 1536×1024 | 2559353 | S4–S8 electron motif | keyed; moving sprite; loopable trail |
+| AF-015 | production/asset-foundry/solar/parts/electron-hole-pair.png | `95812ca78db8eb70850577ef2c7c07b794d6390ab2087e10a2699c94cf8058b1` | 1536×1024 | 2718879 | S4 pair-generation hero plate | keyed; impact-flash accent region |
+| AF-016 | production/asset-foundry/solar/parts/tempered-glass.png | `8174139324373eb13ba6f7e30825398a06cf6a8fe5b7c67c38a2bc98d3fc639c` | 1536×1024 | 3235736 | S2 stack-assembly glass layer | keyed; assembly layer (top of stack) |
+| AF-017 | production/asset-foundry/solar/parts/silver-busbar-grid.png | `b355983c7efa6c5e74ce1801a5bf6daf7bf0c67b4cad1857ac29c2c3d39f64b8` | 1254×1254 | 3685429 | S7/S8 front-electrode layer | keyed; assembly layer; current-collect overlay |

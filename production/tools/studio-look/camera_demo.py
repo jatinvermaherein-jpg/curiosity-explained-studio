@@ -131,5 +131,8 @@ def run(solar_png, eflow_dir, out_dir):
 
 
 if __name__ == '__main__':
+    if os.environ.get('CGD_NO_LOOK') == '1':
+        import types
+        globals()['look'] = lambda img, frame=0, seed=1914: img  # raw composite mode (reference compare)
     r = run(sys.argv[1], sys.argv[2], sys.argv[3])
     print(json.dumps(r, indent=1))

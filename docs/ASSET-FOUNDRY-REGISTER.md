@@ -43,3 +43,12 @@ All three: 1536×1024 PNG · style = Victorian field-journal / steel-engraving i
 | AF-002 | production/asset-foundry/solar-cutaway-plate.png | `a53fe27892f63e6d…` | solar-panel explainer: hero cutaway card (depth 1.25) | white bg → keyed to transparent layer packet (flood-fill bg-removal); body rigid; electron-arrow motifs draw-on companions generated in Manim |
 | AF-003 | production/asset-foundry/bird-wing-plate.png | `97d349172061b6a7…` | how-birds-fly: anatomy plate card | white bg → keyed; wing = rigid card; jointed-flap rig = separate per-feather layers to be cut later if articulation needed |
 | AF-004 | production/asset-foundry/europe-1914-map-plate.png | `2d19b85c07a60a30…` | WW1 explainer: background plate (depth 1.0) | full-bleed plate, no keying; territories are wash regions for per-region tint/arrow overlays at composition |
+
+## Batch 2026-12-17b — solar episode plates (approved source: gpt-image-2, private mode; EXTERNAL-INPUTS/ADR-0022)
+All: PNG · Victorian field-journal / steel-engraving identity (no text in-image) · licence: AI-generated original, no third-party IP · sha256 MEASURED before registration · for the full solar episode (docs/SOLAR-EPISODE-SCRIPT-VO-GRID.md shots S1/S12/S13).
+
+| ID | File | sha256 (full) | Dims | Bytes | Intended use | Behaviour |
+|---|---|---|---|---|---|---|
+| AF-005 | production/asset-foundry/solar/inverter-block.png | `2baa4af7bf73e02f6a55556d6361a2ada7d9cccf3b4738fcaf6d84da1a632569` | 1536×1024 | 4115517 | S12 inverter cutaway card (depth 1.25) | paper-bg plate → keyed to transparent layer packet at composition |
+| AF-006 | production/asset-foundry/solar/house-bulb-vignette.png | `066fbf59188f80ba7cbe514a8d760fe47f07d472c5ff6a530f20d46018c5330f` | 1024×1536 | 3965736 | S13 house/bulb vignette (depth 1.25) | vignette card; warm grade accent at composition |
+| AF-007 | production/asset-foundry/solar/sun-earth-plate.png | `d5f4301d88596f3ed0c3c99b522603a1d1da2199f3dc74c6caf24a871ff86661` | 1536×1024 | 3664120 | S1 cold-open sun→earth plate (depth 1.0/1.25) | full-bleed plate; rays region usable for draw-on animation overlay |

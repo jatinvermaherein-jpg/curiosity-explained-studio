@@ -412,3 +412,18 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | X5 | (ii) no alpha fringe at 2× zoom | edge lum 34.1 vs interior 40.5 (Δ6.4 ≪ 26 threshold) PASS |
 | X6 | (iii) double-render determinism | output set sha **`84e8580fac262d4d…` ×2 identical** (frame000 `c99a712a…`, frame029 `22789d31…`) PASS |
 | X7 | (iv) render time/frame | **1605–1614 ms/frame** logged (PIL reference compositor; production compositor = Remotion/kernel path) |
+
+## §Y. CGD-1 camera-&-grade demo (2026-12-17) [Measured — result hashes appended at close]
+User brief: camera frames + plane rotation + real-world-shooting feel, finished with grades.
+Chain: AF-002 keyed card (flood-fill bg removal, 8 px safety border) → tilted-plane entrance (perspective
+coeffs, settle 1.0→0.45) → seeded handheld drift ≤0.5 % → paper plate 1.0 + card 1.25 + blurred desk edge
+1.6 (DoF) → velocity-matched hard cut (in = 0.8 × out) → Manim e-flow diagram → look_pass grade on every
+frame → chain grade eq=saturation=1.07,unsharp=5:5:0.7 crf 17 bt709 +faststart -an.
+
+| # | Check | Result |
+|---|---|---|
+| Y1 | QC round 1 | shot B composited OPAQUE BLACK — cause: `manim.cfg` read from CWD (dir had no cfg → `background_opacity=0` lost). Re-rendered transparent (corner α=0 verified); gotcha added to MANIMCE-ILLUSTRATION-WORKFLOW §F |
+| Y2 | graded output determinism | frame-set `e6ad43fddc357f96…` ×2 identical · final mp4 **`36ad184d0f1937237f40e3b70274d531d9e604d01db7e6304ed165bd883fd6e1` ×2 byte-identical** |
+| Y3 | seam velocity match | shot A exit 1.2 %/s → shot B entry 0.96 %/s (ratio 0.8) recorded in d4-result |
+| Y4 | grades on finish | look_pass (weave/grain/halation/misreg/fibre/curve/vignette) on every frame + chain grade eq=saturation=1.07,unsharp=5:5:0.7 crf 17 bt709 +faststart -an |
+| Y5 | camera features in clip | tilted-plane entrance (perspective coeffs, settle) · seeded handheld drift ≤0.5 % · DoF desk-edge foreground (depth 1.6, blur 3) · contact shadows · multiplane parallax |

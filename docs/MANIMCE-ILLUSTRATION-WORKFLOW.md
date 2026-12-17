@@ -28,3 +28,8 @@
 ## E. Voiceover & slides (complementary, per Part 1 D/E)
 - manim-voiceover (MIT): evaluate with **owner WAV authoritative** (never TTS-replace final narration). Requires SoX native dep — verify before adoption.
 - manim-slides (MIT): optional presentation tool; must never become a required dependency of ordinary rendering.
+
+## F. Gotchas (measured)
+- **`manim.cfg` is read from the CWD** — rendering from a directory without the cfg silently falls back to defaults (opaque black background instead of `background_opacity = 0`). Always render from the directory containing the kit `manim.cfg`, or pass `--config_file`. Symptom: "transparent" exports composite as opaque black cards (hit in CGD-1 shot B QC, 2026-12-17).
+- `--format=png` writes only the FINAL frame. Full RGBA sequences: hook the frame-queue `put()` (see `experiments/d4-slice/d4-graph.py`), or the key-colour fallback per STUDIO-LOOK kill rule.
+- The cairo frame buffer is **premultiplied** alpha — declare `alpha: premultiplied` in layer packets and composite with `src + dst·(1−a)`.

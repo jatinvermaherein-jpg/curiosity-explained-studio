@@ -1,0 +1,16 @@
+{
+  "baselines": {
+    "science-program-v2": {
+      "file": "production/kits/manim-science-kit/fusion/remotion-demo/out/science-program-v2.mp4",
+      "sha256": "38f9215258cd1b573cac5fc3991ef8fac88e3359daf787cc558358398d34eea5"
+    },
+    "science-program-v2-1": {
+      "file": "production/kits/manim-science-kit/fusion/remotion-demo/out/science-program-v2.1.mp4",
+      "sha256": "86b759c597936f7eed31fb35adc709bf170b43a8c4a1d1de1297e51c3ec7dd19"
+    },
+    "a5-spike": {
+      "file": "production/kits/component-spikes/out/a5-spike.mp4",
+      "sha256": "aa6edfd83669670f5bf0f1d8ac5a4af960252b0d957a22b434bd14fa842c97ce"
+    }
+  }
+}

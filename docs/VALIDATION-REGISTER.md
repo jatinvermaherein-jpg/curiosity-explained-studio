@@ -364,3 +364,14 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | T3 | Double-render determinism | **PASS** — `aa6edfd83669670f` byte-identical ×2 (SERIAL) |
 | T4 | Scope law | no new engine · accepted kits untouched · ownership = report + `component-spikes/**` only |
 | T5 | QC | `still/spike-strip.jpg` — depth stack / shadow / grain / grade visible; 1 bug caught+fixed (bare polygon outside SVG → invisible mesas) |
+
+## §U. Stage-7 ⑧ integration (2026-12-16) [Measured]
+
+| # | Check | Result |
+|---|---|---|
+| U1 | Component adoption gate | ADR-0027 — 6/6 A5 components ADOPTED w/ recorded adaptations |
+| U2 | Kit exports | `production/registry/` — components.json (12) + assets.json (4 frozen sources, full sha256) |
+| U3 | Pipeline verify | **PASS** — segments ×3 + ticks sha+frames match registry |
+| U4 | Integration render | `science-program-v2-1` (program + adopted grade/grain) — **`86b759c597936f7e` byte ×2 PASS** (retry ladder absorbed 1 flake) |
+| U5 | Regression gate | **`pipeline.py check` PASS** — 4 sources + 3 outputs vs pinned baselines.json |
+| U6 | Identity law | v2.1 QC (`still/v21-f200.png`) — grade/grain subtle, accepted direction untouched |

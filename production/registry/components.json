@@ -1,0 +1,22 @@
+{
+  "registry": "curiosity-explained-studio · component exports (⑧ integration, 2026-12-16)",
+  "law": {
+    "determinism": "pure f(frame) — no Math.random/Date/network/external assets",
+    "palette": "INK #302B26 · PAPER #F5EAD4 · RUST #AD4032 · SAGE #566C5B",
+    "scope": "2D/2.5D only (ADR-0018); no new engine; creative direction gates on owner"
+  },
+  "components": [
+    {"id": "CastShadow", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D1 antique-book shadowOf (scene.ts:8,131)", "kind": "2.5D-material", "status": "ADOPTED (ADR-0027)"},
+    {"id": "MaterialGradient", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D1 lambert + D4 valley gradients (valley scene.ts:157,199)", "kind": "2.5D-material", "status": "ADOPTED (ADR-0027)"},
+    {"id": "DofEdge", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D4 valley PAR depth stack (scene.ts:72)", "kind": "2.5D-depth", "status": "ADOPTED (ADR-0027)"},
+    {"id": "DeterministicGrain", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D4 valley LCG grain (scene.ts:51-59,509)", "kind": "2.5D-texture", "status": "ADOPTED (ADR-0027)"},
+    {"id": "SplitToneGrade", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D2/D3 chain grade (eq=saturation=1.07,unsharp=5:5:0.7)", "kind": "grade", "status": "ADOPTED (ADR-0027, unsharp=contrast stand-in noted)"},
+    {"id": "PaperTexture", "kit": "production/kits/component-spikes", "file": "src/lib.tsx", "origin": "D5 journal paper sky + plate motifs (scene.ts:110)", "kind": "2.5D-texture", "status": "ADOPTED (ADR-0027)"},
+    {"id": "TimecodeChip", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v2 (A4 addendum)", "kind": "chrome", "status": "ENGINE-NATIVE"},
+    {"id": "GearWatermark", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v2 (tooth math shared with manim kit)", "kind": "chrome", "status": "ENGINE-NATIVE"},
+    {"id": "JournalRules", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v1 dressing identity", "kind": "chrome", "status": "ENGINE-NATIVE"},
+    {"id": "AnnotationCard", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v2 draw-on notes", "kind": "chrome", "status": "ENGINE-NATIVE"},
+    {"id": "SegmentCamera", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v2 GSAP-eased camera", "kind": "motion", "status": "ENGINE-NATIVE"},
+    {"id": "CaptionChip", "kit": "production/kits/manim-science-kit/fusion", "file": "components/journal-kit.tsx", "origin": "engine v1 caption identity", "kind": "chrome", "status": "ENGINE-NATIVE"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "curiosity-explained-studio · frozen source assets (ADR-0013) + derived outputs",
+  "sources": [
+    {"id": "s1-gears", "file": "production/kits/manim-science-kit/segments/s1-gears.mp4", "sha256": "848872f85970ec6b54732f52176486b2f2a47c571e5594c26ecbed00077cbbf9", "frames": 238, "spec": "1080x1920@30 h264 crf17 yuv420p -an +faststart", "origin": "ManimCE AntikytheraGears (sha x2 proven)"},
+    {"id": "s2-hearts", "file": "production/kits/manim-science-kit/segments/s2-hearts.mp4", "sha256": "c29686c4b85375b26da48e856cccde274484c292bcc6d8287404644701fc2d6e", "frames": 307, "spec": "1080x1920@30 h264 crf17 yuv420p -an +faststart", "origin": "ManimCE ThreeHearts (sha x2 proven)"},
+    {"id": "s3-halflife", "file": "production/kits/manim-science-kit/segments/s3-halflife.mp4", "sha256": "46f363a75b550e9f6dc42bc3ce3f6772bfe1ff0d849dcaac595fb3b85bf558f1", "frames": 240, "spec": "1080x1920@30 h264 crf17 yuv420p -an +faststart", "origin": "ManimCE HalfLife (sha x2 proven)"},
+    {"id": "ticks", "file": "production/kits/manim-science-kit/fusion/remotion-demo/public/audio/ticks.wav", "sha256": "c1dac9b2f9c4744ee9619f1502aa12890e8803f61bd255b69c20e90bc4789267", "spec": "pcm_s16le 48k stereo (self-generated, no third-party audio)", "origin": "engine v2 audio sidecar channel"}
+  ],
+  "outputs": [
+    {"id": "science-program-v2", "file": "production/kits/manim-science-kit/fusion/remotion-demo/out/science-program-v2.mp4", "sha256": "38f9215258cd1b573cac5fc3991ef8fac88e3359daf787cc558358398d34eea5", "frames": 890, "spec": "1080x1920@30 crf17", "origin": "engine v2 program (byte x2 proven)"},
+    {"id": "a5-spike", "file": "production/kits/component-spikes/out/a5-spike.mp4", "sha256": "aa6edfd83669670f5bf0f1d8ac5a4af960252b0d957a22b434bd14fa842c97ce", "frames": 180, "spec": "1080x1920@30 crf17", "origin": "A5 spike (byte x2 proven)"}
+  ],
+  "note": "outputs are DERIVED baselines; `production/engine/pipeline.py check` verifies sources+outputs against this file and registry/baselines.json"
+}

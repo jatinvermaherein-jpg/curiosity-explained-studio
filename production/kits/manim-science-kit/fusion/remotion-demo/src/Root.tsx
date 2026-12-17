@@ -4,6 +4,8 @@ import {Composition} from 'remotion';
 import {JournalDressing, FUSION_REMOTION_SPEC} from '../../remotion-journal-dressing.tsx';
 // @ts-ignore
 import {ScienceProgram, PROGRAM_SPEC} from '../../remotion-program.tsx';
+// @ts-ignore — ⑧ integration composition (program + adopted A5 treatments)
+import {ScienceProgramIntegrated} from '../../remotion-integrated.tsx';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +21,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id={PROGRAM_SPEC.id}
         component={ScienceProgram}
+        durationInFrames={PROGRAM_SPEC.durationInFrames}
+        fps={PROGRAM_SPEC.fps}
+        width={PROGRAM_SPEC.width}
+        height={PROGRAM_SPEC.height}
+      />
+      <Composition
+        id="science-program-v2-1"
+        component={ScienceProgramIntegrated}
         durationInFrames={PROGRAM_SPEC.durationInFrames}
         fps={PROGRAM_SPEC.fps}
         width={PROGRAM_SPEC.width}

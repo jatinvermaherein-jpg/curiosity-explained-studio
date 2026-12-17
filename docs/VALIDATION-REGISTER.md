@@ -386,3 +386,17 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | V4 | D2 rod-length finding | **CONFIRMED LIVE** `scene.ts:78-79` (rod length ±58 % vs ROD_L) — fix proposed, NOT applied (owner-accepted output; awaiting owner word) — ADR-0028 |
 | V5 | D1 perspective-UV finding | recorded (70.6 texel affine error mid-sequence; `canvas-rows` fix −6 % fps) — D1 maintenance backlog |
 | V6 | Extended-toolkit directive intake | directive canonicalised; 13 candidates registered (MotionPy identity-unconfirmed = no-adopt); runbook v1 + evaluation ledger created |
+
+## §W. STUDIO-LOOK intake + Step-0 base fixes (2026-12-17) [Measured]
+
+| # | Check | Result |
+|---|---|---|
+| W1 | D2 rod fix (ADR-0028, θ+π convention) | rod length **0.55 exact, 6.7e-16 err** (was 0.05–1.15) · full-render determinism `39d91d01e1ca025b…` ×2 · f200 QC legible |
+| W2 | D1 drawSheet rows fix (F-A3-2) | per-cell texturing applied (strip shading preserved) · full-render determinism **`631d3a5a9568f40ec9f7b8d8c44cc9a9f809f5e1742f8f3b5d40571ebfc6acbd` ×2 byte-identical** |
+| W3 | look_pass.py determinism | same frame/seed `296c8a9f…` ×2 identical; frame 8 ≠ frame 7 (grain frame-dependent) ✓ |
+| W4 | engrave.py smoke | runs (Pillow/NumPy only), output `c56c92b5…` |
+| W5 | layer-pack.py ×2 | identical layer.json + output_sha256 `76710e22…` (acceptance: same inputs → same hash) |
+| W6 | layer-check.mjs | positive packet **PACKET OK** (hash + 4 px border + RGBA) · negative packet (RGB, no border) **REJECTED 2 fail** — validator has teeth |
+| W7 | score-compile.py + seam_audit | 4-beat unit spec: **3 cuts, 0 dead stops** (1.2→0.96, 5.0→4.0, stillness 0) vs measured 18/18 dead stops before |
+| W8 | Fresh-agent restore test | round 1 **FAIL** (blanket *.mp4/*.wav hides 4 registry sources) → fix → round 2 **verify: PASS** (`docs/FRESH-AGENT-RESTORATION-TEST.md`) |
+| W9 | Remotion kit Step 0b (Video.tsx) | depth-group wrapper parallax + plate-edge guard + non-blank frame 0 + loud missing-asset warns applied; stills validation QUEUED (render battery next) |

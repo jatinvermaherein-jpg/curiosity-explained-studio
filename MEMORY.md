@@ -38,3 +38,4 @@
 
 ## Absolute laws (never violate; full text in PROJECT-GOVERNANCE.md)
 User records ALL narration (never synthesized/re-mastered) · user is the ONLY publisher (manual) · claim-sheet before VO · frozen script versions · binding visual description before generation · style/caption/motion/BORE/humour laws · quality law ("we can afford everything but no bad video") · secrets never in context/Git (secret-flow law: runtime-held > file-held > context-FORBIDDEN) · live MCP untouchable · agents share capabilities, never credentials · do not disclose underlying model identities in shared documents (role titles only).
+2026-12-17 · D1 re-pin: full-render `631d3a5a9568f40ec9f7b8d8c44cc9a9f809f5e1742f8f3b5d40571ebfc6acbd` ×2 byte-identical; mid-sequence QC (page-curl + orrery plate) texture mapping smooth across the v-bend.

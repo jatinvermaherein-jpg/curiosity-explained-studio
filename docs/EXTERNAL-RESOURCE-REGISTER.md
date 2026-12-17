@@ -80,3 +80,32 @@ _GSAP entry (A2) remains REFERENCE ONLY with verified proprietary licence. Compu
 **Corrections (append-only):** (a) A1 remotion-dev/skills — the skills package itself carries NO licence file; the earlier inference that the Remotion repo licence covers it is SUPERSEDED → **DEFERRED** (licence unverified) until verified at adoption time. (b) Verified-status notes: google-colab-cli 0.8.1 = RUNTIME-TESTED (C1–C4/C6/C7 PASS 2026-12-16, T4 ×4, artifact hash-checked) · ManimCE 0.22.1 = RUNTIME-TESTED (bench `d1349a6a` deterministic ×2) · PixiJS = DISCOVERED (A1 benchmark assigned to Claude 1) · GSAP = DEFERRED (Standard No-Charge licence terms) · Rapier = DEFERRED (ADR-0016).
 
 **A2 addendum (2026-12-16) — STATUS CHANGE: ENGINE-USE SANCTIONED (owner order).** GSAP 3.13.0 is now an **in-project runtime dependency** of the hybrid engine (`production/kits/manim-science-kit/fusion/`), fetched kit-local into `fusion/vendor/gsap-pkg/` + webpack alias. Licence row: **proprietary / no-charge / NEVER redistributed** — `fusion/vendor/gsap-pkg/` is **git-ignored** (never pushed; fetch recipe in A4 report). No redistribution, no republishing, no standalone deliverable. Owner order: "gsap" sanctioned for engine use 2026-12-16. Original A2 terms/timeline above preserved (append-only).
+
+## E. Extended-animation evaluation candidates (owner directive 2026-12-16 — `docs/EXTENDED-ANIMATION-TOOLKIT-DIRECTIVE.md`)
+All entries DISCOVERED 2026-12-16 (register vocabulary; TESTED requires a measured demo per Part 6). Evaluation ≠ production approval.
+
+**E1. HyperFrames** — https://github.com/heygen-com/hyperframes — Apache-2.0. Agent-oriented HTML-to-video (CLI/core/renderer/producer/studio/player; GSAP; shader transitions; seekable anims). **Node 22.19+ required; production Node = 20.20.2 → isolated runtime only; never upgrade production Node.** No paid cloud/models/media APIs. Evaluate local OSS + official agent skills. **Status: DISCOVERED (high priority).**
+
+**E2. Motion Canvas** — https://github.com/motion-canvas/motion-canvas — MIT. TypeScript vector animation. Reopened comparative benchmark vs Remotion (prior primary-replacement rejection stands). **Status: DISCOVERED.**
+
+**E3. Revideo** — https://github.com/midrender/revideo — MIT. Motion-Canvas-derived programmatic video; maintenance warning (dev at Midrender, not fully upstreamed) — verify activity, pin revision, no paid hosted services. **Status: DISCOVERED.**
+
+**E4. FastAnim 0.1.3** — https://pypi.org/project/fastanim/ (github simonhdickson/fastanim) — MIT. Rust+Vello+Typst+Python; equation/code animation. Pin 0.1.3; Python 3.13 + Rust deps to verify. **Status: DISCOVERED.**
+
+**E5. MotionPy** — PyPI motionpy = 0.0.0 (2022, pose/robotics metadata). **IDENTITY UNCONFIRMED — DO NOT ADOPT / DO NOT INSTALL on name alone.** Identify intended repository first. **Status: REJECTED-AS-IDENTIFIED (re-opens on identity proof).**
+
+**E6. Pycairo** — https://pycairo.readthedocs.io/ — LGPL-2.1-only OR MPL-1.1. Cairo bindings: procedural vector/SVG/PNG primitive (not a timeline engine). Native Cairo deps + licence obligations to verify. **Status: DISCOVERED.**
+
+**E7. Gizeh** — https://github.com/Zulko/gizeh — MIT. High-level vector art over Cairo; Python 3.13 + maintenance to verify. **Status: DISCOVERED.**
+
+**E8. OpenToonz** — https://github.com/opentoonz/opentoonz — BSD-3-Clause. Traditional 2D (X-sheet, vector levels, FX). Headless Debian feasibility unknown. **Status: DISCOVERED.**
+
+**E9. OpenToonz MCP** — https://github.com/konkomaji/opentoonz-mcp — MIT (declared). 59 tools/214 tests = REPOSITORY CLAIMS. **Full security + functionality audit required before ANY integration** (source, filesystem, subprocess, rollback, transport, supply chain). Never expose unauthenticated file-write/render. **Status: DISCOVERED.**
+
+**E10. Pencil2D** — https://github.com/pencil2d/pencil — **GPL-2.0** (app; distribution obligations if bundled). Traditional hand-drawn 2D; CLI exporter → PNG sequences. **Status: DISCOVERED.**
+
+**E11. Pencil2D MCP** — https://github.com/chriz-3656/pencil2d-mcp (PyPI pencil2d-mcp) — MIT (declared), 17 tools = claim. **Security + functionality audit required**; native-vs-Pillow-fallback distinction mandatory. **Status: DISCOVERED.**
+
+**E12. manim-voiceover** — https://github.com/ManimCommunity/manim-voiceover — MIT. Complementary WAV/word-timing workflow; owner WAV authoritative (never TTS-replace); verify SoX. **Status: DISCOVERED.**
+
+**E13. manim-slides** — https://github.com/jeertmans/manim-slides — MIT. Optional presentation tool; never a required dependency. **Status: DISCOVERED.**

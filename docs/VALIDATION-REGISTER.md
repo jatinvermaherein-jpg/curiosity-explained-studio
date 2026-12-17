@@ -375,3 +375,14 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | U4 | Integration render | `science-program-v2-1` (program + adopted grade/grain) — **`86b759c597936f7e` byte ×2 PASS** (retry ladder absorbed 1 flake) |
 | U5 | Regression gate | **`pipeline.py check` PASS** — 4 sources + 3 outputs vs pinned baselines.json |
 | U6 | Identity law | v2.1 QC (`still/v21-f200.png`) — grade/grain subtle, accepted direction untouched |
+
+## §V. A1–A3 delivery scan + extended-toolkit intake (2026-12-16) [Measured]
+
+| # | Check | Result |
+|---|---|---|
+| V1 | Drive delivery scan (36 files) | A1-A3-delivery.zip scanned fully — scene + reports + verify harness + pixi bench merged per lane commit list |
+| V2 | gearcrank verifier (reproduced by Arena) | **21 passed / 0 failed**; golden-pose sha `4a266f8f821e3162…` MATCH; fresh-process determinism PASS |
+| V3 | mutation harness | **5/5 mutations killed** (rod stretch · half-tooth · z-order · hidden state · ratio typo) |
+| V4 | D2 rod-length finding | **CONFIRMED LIVE** `scene.ts:78-79` (rod length ±58 % vs ROD_L) — fix proposed, NOT applied (owner-accepted output; awaiting owner word) — ADR-0028 |
+| V5 | D1 perspective-UV finding | recorded (70.6 texel affine error mid-sequence; `canvas-rows` fix −6 % fps) — D1 maintenance backlog |
+| V6 | Extended-toolkit directive intake | directive canonicalised; 13 candidates registered (MotionPy identity-unconfirmed = no-adopt); runbook v1 + evaluation ledger created |

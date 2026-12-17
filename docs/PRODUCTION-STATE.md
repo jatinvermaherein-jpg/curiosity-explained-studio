@@ -1,0 +1,2 @@
+# PRODUCTION-STATE (2026-12-16)
+Production state lives in `CURRENT_STATE.md` + `docs/releases/` (one canonical source per fact). This file exists per the extended-toolkit directive Part 9 as the production-facing status pointer for the future Production Agent: **no released production state yet — studio pre-completion.** The Production Agent operates only after the fresh-agent release gate (`docs/PRODUCTION-AGENT-RENDER-RUNBOOK.md` §1, `docs/RELEASE-MANAGEMENT.md`).

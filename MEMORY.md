@@ -4,8 +4,8 @@
 ## Right now (2026-12-16 late — synced by full doc audit)
 - **Phase:** Studio development. Stage 5 CLOSED (D1+D2 accepted) · Stage 6 demos D3/D4/D5 ALL built + batteried (D3 PASSED w/ quality-compromise caveat + corrected; D4 N9 + D5 P8 owner verdicts pending). MK-7/8/9 delivered. Colab runbook done + C5 GPU tested on real T4 (lane released by owner).
 - **2026-12-16 gates sweep:** owner "all gate of mine passed" → D1–D5 ALL ACCEPTED (D3 keeps the quality/detail-compromise caveat). Stage 6 CLOSED → Stage 7 engineering STARTED ("start engineering"). SEC-1 rotation = owner-scheduled at full stability.
-- **Active:** A1 ✅ (ADR-0026 DEFER) · A4 + engine v1/v2 ✅ · A5 spike ✅ (ADR-0027: 6 components ADOPTED) · **⑧ integration ✅** (registries `production/registry/` + `production/engine/pipeline.py` verify/render×2/baseline/check **GREEN**; `science-program-v2-1` `86b759c5…` byte ×2; `docs/reports/STAGE7-8-INTEGRATION-REPORT.md`) → next ⑨ unified engine + Colab E1 batch.
-- **Awaiting user:** ⑧ owner acceptance · HF token (optional lane) · SEC-1 FLIP at full stability. GitHub remote LIVE.
+- **Active:** A1 ✅ · A4 + engine v1/v2 ✅ · A5 ✅ · ⑧ integration ✅ · **A1–A3 delivery ✅ VERIFIED+MERGED** (gearcrank 21/21 + 5/5 mutations; D2 rod defect CONFIRMED → ADR-0028 owner decision PENDING) · **extended-animation directive INTAKED** (`docs/EXTENDED-ANIMATION-TOOLKIT-DIRECTIVE.md`; runbook v1 + evaluation ledger + 13 candidates registered; Part-7 assignments issued) → next ⑨ unified engine + Lab demos A–G.
+- **Awaiting user:** **ADR-0028 word (fix D2 rod defect or accept)** · ⑧/⑨ acceptance · HF token (optional lane) · SEC-1 FLIP at full stability. GitHub remote LIVE.
 
 ## Authoritative live records
 | Record | Purpose |

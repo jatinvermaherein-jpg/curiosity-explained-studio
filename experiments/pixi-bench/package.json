@@ -1,9 +1,10 @@
 {
   "name": "pixi-bench",
+  "version": "0.1.0",
   "private": true,
-  "description": "A1 PixiJS Experiment B — numeric bench: identical strip-mesh page-curl task, PixiJS (WebGL/swangle) vs canvas-2D, in the Remotion production host",
-  "scripts": {
-    "pixi": "remotion render src/index.tsx PixiCurl",
-    "canvas": "remotion render src/index.tsx CanvasCurl"
-  }
+  "description": "A1 — canvas-2D strip mesh (D1 style) vs PixiJS textured mesh. Isolated experiment; imports nothing into production.",
+  "type": "module",
+  "scripts": { "bench": "node run-bench.mjs" },
+  "dependencies": { "pixi.js": "8.23.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright-core": "1.65.2" }
 }

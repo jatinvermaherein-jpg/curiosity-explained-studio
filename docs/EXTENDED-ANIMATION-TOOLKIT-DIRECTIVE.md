@@ -1,0 +1,99 @@
+# EXTENDED ANIMATION TOOLKIT — OWNER DIRECTIVE (2026-12-16)
+
+**Status: ACTIVE MASTER-SCOPE ADDITION** (adds to existing master directives; does not replace the roadmap).
+**Source:** owner message 2026-12-16 (verbatim below, incl. Pencil2D addendum). Canonical copy per docs discipline.
+**Supersedes:** nothing. **Governs:** Animation Lab evaluation scope, Production Agent runbook, engine routing.
+
+Key standing laws reaffirmed by this directive: do not interrupt stable work or change stable architecture unnecessarily · evaluation candidates ≠ production engines · build actual demonstrations (never README-only verdicts) · no paid cloud/services · MotionPy identity unconfirmed — do not adopt · HyperFrames needs Node 22.19+ (production runs Node 20.20.2 — isolated runtime only, never upgrade production Node to install) · Pencil2D app = GPL-2.0, its MCP = MIT (record separately; verify distribution obligations) · MCP servers need full security audit before integration (no unauthenticated file-write/render exposure) · fresh-agent runbook is the top deliverable · only the user publishes · governance transition only after studio completion + owner acceptance + fresh-agent release gate.
+
+Owner roadmap impact: ⑨ unified engine → ⑩ first Short continue in parallel; this evaluation programme runs alongside (Part 10 governance unchanged).
+
+---
+
+# PART 1 — EXPAND MANIM COMMUNITY EDITION
+
+ManimCE must not be restricted to mathematical diagrams and basic geometric objects. It should become a specialist capable of producing expressive illustrated and cartoon-style 2D scenes.
+
+Official repository: https://github.com/ManimCommunity/manim · Docs: https://docs.manim.community/en/stable/ · Licence: MIT.
+
+## A. SVG cartoon assets
+Use `SVGMobject` to import vector illustrations. Investigate: character components, independent body parts, props and accessories, grouped SVG elements, recolouring, transformations, vector paths, independently animated objects. Do not assume `svg[0]`, `svg[1]` indices correspond to meaningful parts — inspect the imported SVG hierarchy and implement reliable mappings. Prefer deliberately grouped SVGs or individual assets for separately controlled components. Where useful, create animation-ready character structures (body, head, eyes, arms, legs, accessories, props) with stable pivots, anchors and layer relationships.
+
+## B. PNG and raster artwork
+Use `ImageMobject` for transparent illustrations, watercolour/hand-drawn artwork, backgrounds, textures, documentary elements, generated illustrations. Evaluate `MoveAlongPath`, `Rotate`, `ScaleInPlace`, `FadeIn`, `FadeOut`, `Wiggle`, transformations. Prepare separate transparent layers when independent component movement is required; a flattened image does not provide independently controllable components.
+
+## C. Cartoon motion and deformation
+Investigate anticipation, overshoot, settling, bouncing, follow-through, elastic movement, squash-and-stretch, object deformation, expressive easing. Rate functions include `there_and_back` and `wiggle`. Important distinction: a rate function controls timing, not geometry deformation — implement actual geometric/non-uniform scaling where squash-and-stretch is required. Keep movement purposeful rather than random shaking.
+
+## D. Manim Voiceover
+https://github.com/ManimCommunity/manim-voiceover · https://voiceover.manim.community/en/stable/ · Licence: MIT. Evaluate existing WAV input, word-level timing, scene timing, narration bookmarks, visual event sync. The studio owner's original WAV remains authoritative — do not regenerate/replace/modify final narration through TTS. Use the existing faster-whisper workflow where it already satisfies production needs. Complementary workflow, not automatic replacement. Verify native deps (SoX) before integrating.
+
+## E. Manim Slides
+https://github.com/jeertmans/manim-slides — evaluate presentation functionality separately; optional; must not become a required dependency of ordinary YouTube rendering without demonstrated need.
+
+# PART 2 — NEW RENDERING ENGINES AND LIBRARIES TO EVALUATE
+(Animation Lab adds these to the external-resource register. Evaluation candidates, not automatic production-engine replacements.)
+
+1. **HyperFrames** — https://github.com/heygen-com/hyperframes · https://hyperframes.heygen.com/ · Apache-2.0. HIGH PRIORITY. Agent-oriented HTML-to-video framework (HTML/CSS/JS compositions, browser animation, GSAP, shader transitions, seekable animations, CLI preview/lint/render, headless). CLI requires Node 22.19+; production Node = 20.20.2 → evaluate in an ISOLATED runtime; never upgrade production Node; pin deps; test local renderer; measure CPU/RAM; compare determinism with Remotion; test arbitrary-frame reproducibility; check asset/audio handling. NO paid cloud rendering/models/media APIs — local open-source implementation only. Evaluate official agent skills (`npx skills add heygen-com/hyperframes` — verify against current docs). Decision sought: specialist composition engine / research tool / reject (overlap with Remotion).
+2. **Motion Canvas** — https://github.com/motion-canvas/motion-canvas · https://motioncanvas.io/ · MIT. Reopen evaluation (prior rejection as PRIMARY replacement does not prohibit a fresh comparative benchmark). Compare vs Remotion: authoring ease, agent-code quality, vector choreography, camera control, preview, rendering, audio sync, determinism, CPU/RAM. Do not duplicate the production stack without meaningful advantage. Decision: adopt selectively / reference / reject.
+3. **Revideo** — https://github.com/midrender/revideo · https://midrender.com/revideo/docs · MIT. TypeScript programmatic video (Motion Canvas derivative): headless rendering, timeline, media/audio, library-first APIs, dynamic inputs. MAINTENANCE WARNING: development now primarily at Midrender; some work not upstreamed. Verify repo activity, last meaningful upstream release, OSS-supported capabilities; distinguish OSS local rendering from hosted Midrender (no paid services); pin a tested revision. Compare with Remotion/Motion Canvas/HyperFrames; avoid four parallel stacks. Decision: useful library / alternative path / reject.
+4. **FastAnim** — https://pypi.org/project/fastanim/ · https://github.com/simonhdickson/fastanim · MIT. 0.1.3 (verified during research), Python 3.10+. Rust + Vello rendering + Typst typesetting + Python API. Equation transformations, text/code animation, diff-based changes, timeline scrubber, MP4/WebM/GIF/frame output. Pin 0.1.3; inspect source + Rust deps; footprint; Python 3.13 compatibility; benchmark; determinism; SVG/text; compare with ManimCE. Do not replace ManimCE merely for small-benchmark speed. Decision: experimental specialist / scientific 2D component / reject.
+5. **MotionPy — IDENTITY UNCONFIRMED — DO NOT AUTOMATICALLY ADOPT.** PyPI `motionpy` = 0.0.0 (2022), pose/robotics metadata, not established as a 2D animation framework. Verify intended identity, find source repo, inspect API/purpose, maintenance/licensing before ANY use. Do not install merely because the name contains "motion".
+6. **Pycairo** — https://pycairo.readthedocs.io/ · LGPL-2.1-only OR MPL-1.1. Python Cairo bindings: procedural vector drawing, paths, gradients, text, SVG surfaces, PNG. Lower-level rendering primitive (Python scene → Cairo frame/SVG → PNG/SVG sequence → existing pipeline). Not a timeline engine. Introduce only if ManimCE/Remotion cannot already do the requirement. Verify native Cairo deps + LGPL/MPL obligations.
+7. **Gizeh** — https://github.com/Zulko/gizeh · PyPI gizeh · MIT. Higher-level vector graphics over Cairo. Inspect API, maintenance, Cairo dep, Python 3.13 compat; generate a representative illustration + frame sequence; measure time/memory; compare Pycairo/ManimCE. Do not auto-install both Pycairo and Gizeh as mandatory.
+
+# PART 3 — OPENTOONZ AND ITS MCP INTEGRATION
+**OpenToonz** — https://github.com/opentoonz/opentoonz · BSD-3-Clause. Traditional 2D application (frame-by-frame, vector levels, X-sheet, camera, compositing, FX). Not automatically our central engine. **OpenToonz MCP** — https://github.com/konkomaji/opentoonz-mcp · declares MIT. Advertises 59 tools / 214 tests incl. real rendering tests — REPOSITORY CLAIMS; verify by local tests. Intended use: traditional frame-by-frame specialist (hand-drawn cartoon, illustrated historical scenes, ink-and-paint) complementing the vintage field-journal identity (style consistency must be tested).
+Direct MCP integration requested by owner. Investigate: package genuineness/reproducibility, licence/deps, supported OpenToonz version, OS support, auth + filesystem boundaries, Arena MCP transport support, headless capability, native libraries, pipeline assembly. Windows-first; our environment Debian headless → compatibility PROVED, never assumed.
+Security requirements: inspect complete source, all filesystem ops, subprocess execution, scene-write/rollback, path restrictions, error recovery, backups, concurrent modification, supply chain. Local or securely-constrained transport only; never expose unauthenticated file-writing/rendering publicly; separate auth + threat review before any public endpoint. Advertised safety ≠ established security.
+Integration decision: if feasible → small demonstrator, short editable animation, render, verify, transfer into Remotion/Reelforge, measure time/resources. No paid services. If Arena sandbox cannot host it → document exact blocker; consider independently authorised desktop/external env; else defer. Do not let this experiment block anything.
+
+# PART 4 — TOOL SELECTION AND ENGINE ROUTING
+Initial responsibility map (NOT mandatory allocation; choose the engine with least unnecessary complexity; avoid multiple heavy engines simultaneously on limited CPU; never add a second renderer where one already works):
+
+| Requirement | Preferred starting point |
+|---|---|
+| Mathematical equations and geometry | ManimCE |
+| Scientific diagrams | ManimCE |
+| Cartoon-style SVG scenes | ManimCE or OpenToonz |
+| Traditional frame-by-frame drawing | OpenToonz (Pencil2D addendum: Pencil2D) |
+| General 2D compositions | Remotion |
+| HTML/CSS motion graphics | HyperFrames benchmark |
+| TypeScript vector animation | Motion Canvas / Revideo benchmark |
+| Textured 2.5D deformation | Motion Kernel |
+| Specialised mesh animation | PixiJS benchmark |
+| Procedural Python vector art | Pycairo / Gizeh |
+| Experimental mathematical animation | FastAnim |
+| Complex sequencing | GSAP where useful |
+| Final production assembly | Reelforge / FFmpeg |
+
+# PART 5 — COMPLETE FRESH PRODUCTION AGENT RENDER WORKFLOW
+Create and maintain `docs/PRODUCTION-AGENT-RENDER-RUNBOOK.md` — authoritative practical guide for the future independent YouTube Production Agent: actual steps and commands to create a video using the released studio; no historical-development knowledge required. Steps: 1 restore released studio (private repo, exact stable release tag, verify version+commit, read Production Agent instructions + release notes, Environment Doctor, pinned deps, fonts/assets, engine versions, skills/tools discovery, approved image-gen capabilities, narration + rights laws; never use the experimental Lab branch in production) · 2 research and script (topic, credible sources, claim sheet, facts vs interpretation, script, approval, freeze; historical claims = documentary verification) · 3 voiceover (owner supplies final WAV; inspect, verify, word-level timestamps, map narration to scenes, timing manifest; WAV authoritative; no unauthorised rewriting/synthesis/loudness/processing) · 4 visual treatment + shot planning (direction, scene breakdown, beat timings, shot list, assets, engine allocation, movement, camera, transitions; every scene must describe what actually moves; no slideshow-of-static-images) · 5 choose engine (routing guide; only release-registry-stable tools; evaluated ≠ approved) · 6 generate/prepare assets (approved image gen, public-domain, original SVGs, transparent PNGs, licensed artwork, procedural; layers for moving components; manifests with IDs/paths/dimensions/anchors/pivots/masks/textures/licences/behaviour; inspect before scene construction) · 7 build scenes (pinned engines; resolution/framerate/timing/captions/paths/style/determinism consistent with stable release) · 8 preview + visual inspection (preview frames, contact sheets, composition, movement, perspective, shadows/occlusion, continuity, captions, defects, repair, per-scene approval — a successful CLI command is NOT visual acceptance) · 9 render (pinned engines; segmented where appropriate; memory-aware; resource monitoring; deterministic frames; error logging; output hashes; free-tier rules for external compute) · 10 assemble (Reelforge/MK-5b path; sidecars; segment metadata; hashes; assemble; preserve narration; audio verification; fail-loud) · 11 final QC (resolution, fps, duration, missing/blank frames, captions, continuity, animation quality, transitions, VO sync, audio integrity, clipping, hashes, determinism; final contact sheet inspected) · 12 archive + deliver (final video, thumbnail, approved script, claim sheet, sources, VO timing, asset manifest, scene specs, render specs, QC report, hashes, studio version, production log; only the user publishes).
+
+# PART 6 — REQUIRED COMPARATIVE DEMONSTRATIONS
+No README-only evaluations. Representative isolated demos, each with measured result + recommendation:
+Demo A — ManimCE cartoon scene (character SVG/PNG, independent elements, prop, background interaction, expressive motion) · B — HyperFrames (HTML/CSS/JS explainer, frame-accurate render, preview, deterministic output) · C — Motion Canvas (2D explanatory scene; compare authoring/animation/render vs Remotion) · D — Revideo (programmatic scene w/ media or audio sync; compare interface/maintainability) · E — FastAnim (math/code-animation scene; compare ManimCE) · F — Pycairo + Gizeh (procedural vector illustration + animated frame sequence; assets or low-level libs?) · G — OpenToonz MCP (if environment supports: editable traditional 2D animation; validate MCP connectivity, scene edits, vector levels, timing, rendering, output integration; else document exact blocker). Unaccepted prototypes never enter stable production.
+
+# PART 7 — AGENT ASSIGNMENTS
+Arena owns overall evaluation + final integration. Claude 1 and Claude 2 are full development collaborators (actual implementations, not review-only).
+**Claude 1:** ManimCE cartoon pipeline · FastAnim comparison · Pycairo/Gizeh experiments · OpenToonz MCP feasibility/technical integration · reusable drawing systems.
+**Claude 2:** HyperFrames · Motion Canvas · Revideo · visual asset generation and separation · reusable general-purpose 2D compositions.
+**Arena:** engine-routing policy · compatibility matrix · fresh-agent render runbook · production pipeline integration · QC and acceptance · documentation reconciliation.
+Reassign based on actual progress. Avoid simultaneous conflicting writes.
+
+# PART 8 — ASSET GENERATION AND VISUAL CONSISTENCY
+Asset Foundry = permanent studio responsibility. Use image generation for cartoon objects, backgrounds, scientific/historical illustrations, botanical artwork, character components, props, textures, plates, mechanical components. Design images for the animation that will use them. Keep Vintage Scrapbook / Victorian Field-Journal identity; avoid generic AI styles. Track provenance, model/generator, prompt/source, dimensions, segmentation/masks, asset IDs, layer relationships, licensing, production usage. No unlicensed artwork.
+
+# PART 9 — DOCUMENTATION AND STATUS
+Create/update: `docs/PRODUCTION-AGENT-RENDER-RUNBOOK.md`, `docs/MANIMCE-ILLUSTRATION-WORKFLOW.md`, `docs/MANIMCE-PLUGIN-EVALUATION.md`, `docs/EXTENDED-ANIMATION-ENGINE-EVALUATION.md`, `docs/OPENTOONZ-MCP-FEASIBILITY.md`, `docs/FASTANIM-EVALUATION.md`, `docs/PYCAIRO-GIZEH-EVALUATION.md`, `docs/FRESH-AGENT-RESTORATION-TEST.md`. Update: `EXTERNAL-RESOURCE-REGISTER.md`, `SKILL-UTILISATION-REGISTER.md`, `ASSET-FOUNDRY-REGISTER.md`, `ANIMATION-LAB-STATE.md`, `PRODUCTION-STATE.md`, `CURRENT_STATE.md`, `WIP-STATE.md`, `MASTER-ROADMAP.md`, `DECISIONS.md`. No competing sources of truth. Register vocabulary: discovered / inspected / tested / adopted / deferred / rejected.
+
+# PART 10 — FINAL GOVERNANCE
+Current Arena = Studio Builder until initial studio completion and acceptance. After transition: Arena = Animation Lab Lead · Claude 1 = Animation Engineering/Maintenance · Claude 2 = Animation R&D · separate Production Agent runs YouTube production (stable released versions only). Lab remains experimental. Do not execute this transition prematurely.
+
+# ADDENDUM — PENCIL2D + MCP
+**Pencil2D** — https://github.com/pencil2d/pencil · https://www.pencil2d.org/ · GPL-2.0. Traditional hand-drawn 2D (bitmap + vector, onion-skin, camera layers). Specialist frame-by-frame role; NOT a replacement for Remotion/ManimCE/Motion Kernel. Evaluate hand-drawn cartoon scenes, frame-by-frame animation, illustrated documentary sequences, character movement, layers, expressive motion, effects. Native CLI exporter (https://dev.pencil2d.org/class_command_line_exporter.html): `.pclx` projects, frame/layer organisation, image-sequence + video export, transparency, frame ranges, headless Linux — prefer PNG-sequence export into our pipeline; frames must be inspectable before assembly.
+**Pencil2D MCP** — https://github.com/chriz-3656/pencil2d-mcp · PyPI pencil2d-mcp · advertises 17 tools, MIT — **CANDIDATE: SECURITY AND FUNCTIONALITY AUDIT REQUIRED** (full source, tool implementations, filesystem restrictions, subprocess execution, project-file modification, external downloads, deps, export/render behaviour, auth/transport, error recovery; attention to native-vs-Pillow-fallback distinction — a fallback renderer must never be described as the native renderer; no unrestricted filesystem access; no public unauthenticated server). Arena integration: investigate local MCP hosting (Arena → Pencil2D MCP → project → frames/video → workspace); Railway bridge remains the ONLY Arena–Claude communication bridge (never a second bridge). If unsuitable → use the official app + native export instead.
+Required demonstrator: small traditional 2D animation (independent elements, frame-by-frame movement, layers, expressive motion, camera/composition, PNG-sequence or video export, visual inspection, Reelforge/FFmpeg integration) with measured render time, RAM, compatibility, quality. Compare Pencil2D vs OpenToonz side by side (table in the addendum); keep both only if distinct value is demonstrated; one may become the primary traditional specialist. Engine routing addition: Pencil2D = traditional frame-by-frame cartoon (optional, only after inclusion in a stable studio release). Docs: update EXTERNAL-RESOURCE-REGISTER, EXTENDED-ANIMATION-ENGINE-EVALUATION, PRODUCTION-AGENT-RENDER-RUNBOOK, OPENTOONZ-MCP-FEASIBILITY, ANIMATION-LAB-STATE; create `docs/PENCIL2D-EVALUATION.md`, `docs/PENCIL2D-MCP-SECURITY-AUDIT.md`, Pencil2D↔OpenToonz comparison report. Record app GPL-2.0 separately from MCP MIT; verify distribution/dependency obligations before any released-package inclusion.
+
+# FINAL INSTRUCTION
+Expand the studio's animation capabilities with ManimCE cartoon scenes, HyperFrames, Motion Canvas, Revideo, FastAnim, Pycairo, Gizeh and OpenToonz MCP. Evaluate MotionPy's exact identity before using it. Do not install all candidates into the stable engine. Build actual representative demonstrations, compare usefulness, select on measurable results. Most importantly, complete the fresh Production Agent render runbook. Continue existing authorised work in parallel. Do not stop at research or documentation. Ultimate goal: a stable, reproducible, continuously improving 2D/2.5D documentary-animation studio.

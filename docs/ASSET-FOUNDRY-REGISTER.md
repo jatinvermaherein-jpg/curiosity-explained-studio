@@ -68,3 +68,19 @@ Source: gpt-image-2 via Arena generate_image (approved; EXTERNAL-INPUTS/ADR-0022
 | AF-015 | production/asset-foundry/solar/parts/electron-hole-pair.png | `95812ca78db8eb70850577ef2c7c07b794d6390ab2087e10a2699c94cf8058b1` | 1536×1024 | 2718879 | S4 pair-generation hero plate | keyed; impact-flash accent region |
 | AF-016 | production/asset-foundry/solar/parts/tempered-glass.png | `8174139324373eb13ba6f7e30825398a06cf6a8fe5b7c67c38a2bc98d3fc639c` | 1536×1024 | 3235736 | S2 stack-assembly glass layer | keyed; assembly layer (top of stack) |
 | AF-017 | production/asset-foundry/solar/parts/silver-busbar-grid.png | `b355983c7efa6c5e74ce1801a5bf6daf7bf0c67b4cad1857ac29c2c3d39f64b8` | 1254×1254 | 3685429 | S7/S8 front-electrode layer | keyed; assembly layer; current-collect overlay |
+
+## Batch 2026-12-17d — solar PARTS LIBRARY, batch 2 (panel structure & electrical path)
+Source: gpt-image-2 via Arena generate_image (approved) · same identity/law as batch c · sha256 MEASURED before registration · QC spot-checks: inverter-internals / copper-wire-flow / junction-box all PASS.
+
+| ID | File | sha256 (full) | Dims | Bytes | Intended use | Behaviour |
+|---|---|---|---|---|---|---|
+| AF-018 | production/asset-foundry/solar/parts/aluminum-frame.png | `7c1c29d36fbc33efbb2b1137c9b7060651b6a1603a4dad290afaea7ea5f8cad4` | 1536×1024 | 3087097 | S2 stack-assembly frame layer | keyed; rigid; assembles around stack |
+| AF-019 | production/asset-foundry/solar/parts/eva-encapsulant.png | `e0d2711e61b196fa1520038a54c29860990e9d74a113ae0ec2346e0ba4c77f17` | 1536×1024 | 2664540 | S2 stack-assembly EVA layer ×2 | keyed; translucent blend |
+| AF-020 | production/asset-foundry/solar/parts/backsheet.png | `b53c9a0bf353248ee783ae994b6636bbf8a52151208c057a2eb579a29f98613c` | 1536×1024 | 2585641 | S2 stack-assembly back layer | keyed; rigid |
+| AF-021 | production/asset-foundry/solar/parts/junction-box.png | `c1bb85d52156942dd54cb832503fcdd332ad7bf53b659ef94529b59343ec612b` | 1536×1024 | 3446088 | S8 junction box + bypass diode | keyed; rigid; diode accent region |
+| AF-022 | production/asset-foundry/solar/parts/dc-cable-mc4.png | `9b13cd22613ea954ce78b71dc4e91a946115877a02044e699d5b17db6550f218` | 1536×1024 | 3324267 | S8 DC cable run | keyed; rigid; path-draw overlay |
+| AF-023 | production/asset-foundry/solar/parts/copper-wire-flow.png | `8721dffe27cb3133fafdb64838570f79e6e10bdd3a9006183a379a78144283bd` | 1536×1024 | 3363346 | S8/S9 electron-flow hero plate | keyed; bead-drift overlay animates |
+| AF-024 | production/asset-foundry/solar/parts/inverter-internals.png | `03473e698f44ff03263ce5536af68d9754e3a525f89411cbb92c2e9968a19920` | 1536×1024 | 3499941 | S12 inverter stages (MPPT/switches/caps/transformer) | keyed; stage-spotlight overlay L→R |
+| AF-025 | production/asset-foundry/solar/parts/breaker-meter.png | `bb883b5b0a7aef3f71444faabab2535972e67909ca385005fd03f80605040893` | 1024×1536 | 3119656 | S13/S14 meter + breaker | keyed; rigid; needle accent |
+| AF-026 | production/asset-foundry/solar/parts/battery.png | `5559cc2cec845945d5ccc79ba2265e08c311b93a162f1897c12cf9feac5cd48a` | 1536×1024 | 3438541 | S12 night/no-sun battery beat | keyed; rigid |
+| AF-027 | production/asset-foundry/solar/parts/transformer-pole.png | `a6c39d0abf964c159f9cb44bd16dd38f038e84d3823e803287297cd89c68efe9` | 1024×1536 | 2955782 | S13/S14 grid interconnection | keyed; rigid |

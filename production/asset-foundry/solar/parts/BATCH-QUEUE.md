@@ -4,7 +4,7 @@ style anchor per prompt: "Vintage scientific technical illustration, precise ink
 restrained muted colors on flat plain warm cream background, generous empty margin, soft paper texture" + "No text, no letters,
 no numbers, no labels, no watermarks." · After each batch: sha256 + dims MEASURED, then register AF-xxx in ASSET-FOUNDRY-REGISTER.
 
-## Batch 2 (PENDING — fire next turn, 10 images) — panel structure & electrical path
+## Batch 2 (DONE 2026-12-17 → AF-018..027) — panel structure & electrical path
 1. `aluminum-frame.png` — extruded aluminum frame corner section: silver-anodized L-profile, hollow chambers, screw channel, mitered joint.
 2. `eva-encapsulant.png` — translucent EVA film sheet: milky-clear, gentle waves, light passing through, curled edges.
 3. `backsheet.png` — white polymer backsheet laminate sheet, one corner curled to reveal thin multi-layer edge.

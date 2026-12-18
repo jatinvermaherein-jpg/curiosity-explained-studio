@@ -477,3 +477,11 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   Recovery: det re-render run A + hash both sets first. SECOND INCIDENT: two solar_episode v2 processes (pids 7015, 7085) hard-killed silently (no traceback)
   under memory pressure with a third renderer co-resident (f0004 / f0448). Recovery: auto-retry wrapper (3 attempts) + serialized process budget (max 2
   heavy renderers resident). ep2a/ep2b logs; runs relaunched as solar-v2-run-a-retry / solar-v2-run-b-retry.
+
+## §AD — SOLAR EPISODE v2.1 (parts+assembly rebuild; owner direction 2026-12-17)
+- AD1 (FINAL): solar-episode-v2-a.mp4 == solar-episode-v2-b.mp4 = 2b7edc55b2c4da1e600b623aa193bc49937c07609261ae9c6dcf1afe6aee3429 x2
+  (108,477,103 B, GRADED look_pass_ffmpeg + crf17 bt709, 72 s / 2160 f @ 30, -an, VO re-lock later). Frames = 7335f79ff21865a46f83f6223edf4ee82cae8e7d45db503401cb8eeac688302c x2.
+  Raws = 121,700,457 B x2 byte-identical. Generator production/tools/studio-look/solar_episode.py (v2.1, 4eff35d). 17 shots per docs/SOLAR-EPISODE-SCRIPT-VO-GRID.md;
+  ALL visuals from 28-part library AF-008..037 + AF-005/006/007; S3 = parts fly-in assembly -> snap to hero; S7 zoom-through joins N/P slabs into junction.
+  QC strip v21-qc-strip.png 16/16 PASS. v2.0 attempt (final b89310c18064eecb3b089314541a27ceb0a3d7ab6826e8d33c80c231b47d352b, frames f41d6296…) SUPERSEDED: S7 mid-shot
+  QC FAIL (card_a alpha-bleed washed the reveal); fixed 4eff35d; both runs re-rendered det x2.

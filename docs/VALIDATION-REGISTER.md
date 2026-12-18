@@ -467,3 +467,13 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   vs 20GB JuiceFS); recovery = purge hash-recorded frame dirs; disk budgeting rule added.
 - AB2 (delivery): Drive upload `solar-episode-final-72s.mp4` id 1UCVojzDegJCa8KWWrrnAMQB-9PeziZ2k
   (93,939,280 B == local sha256 b1ed1234c0bb533a... file) https://drive.google.com/file/d/1UCVojzDegJCa8KWWrrnAMQB-9PeziZ2k/view
+
+## §AC — MOTION DEMO CGD-3 (5-technique review reel) + v2 render incidents
+- AC1 (motion CGD-3 FINAL): motion-final-a.mp4 == motion-final-b.mp4 = ba5258ba4c87bc2c220b63ba0efae59b05107788c74d645167a9710ee0187c2e x2 (25,111,365 B, GRADED
+  look_pass_ffmpeg + crf17 bt709). Frames = 912cadb4269113304d3d16dff719eceac54f2a8fd4d74c09a2c735c42667e2ed x2 (600f/20s: zoom-through / counter-cut /
+  motion-blur 5-tap / on-twos / speech-breathing). Det PROVEN ACROSS CRASH-RECOVERY: run A re-render matched run B frames byte-for-byte after run A frames
+  were lost (see AC2). motion_demo.py beats x120f; QC strip motion-qc-strip.png.
+- AC2 (INCIDENT, self-inflicted): deleted motion-a frames BEFORE the chain hashed them (hash-before-delete rule violated) -> chain aborted at cd motion-a.
+  Recovery: det re-render run A + hash both sets first. SECOND INCIDENT: two solar_episode v2 processes (pids 7015, 7085) hard-killed silently (no traceback)
+  under memory pressure with a third renderer co-resident (f0004 / f0448). Recovery: auto-retry wrapper (3 attempts) + serialized process budget (max 2
+  heavy renderers resident). ep2a/ep2b logs; runs relaunched as solar-v2-run-a-retry / solar-v2-run-b-retry.

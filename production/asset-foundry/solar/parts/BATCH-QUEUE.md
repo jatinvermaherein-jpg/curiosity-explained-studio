@@ -16,7 +16,7 @@ no numbers, no labels, no watermarks." · After each batch: sha256 + dims MEASUR
 9. `battery.png` — deep-cycle battery with terminals, plate cutaway hint at side.
 10. `transformer-pole.png` — utility pole transformer: cylindrical can on crossarm with insulators and drop lines.
 
-## Batch 3 (reserve) — assembly + closure parts
+## Batch 3 (DONE 2026-12-17 → AF-028..037) — assembly + closure parts
 11. `charge-controller.png` — wall-mounted charge controller, indicator dials and heat-sink fins.
 12. `assembled-panel-hero.png` — complete assembled panel, front view (reference for assembly target).
 13. `panel-exploded-hint.png` — panel with its layers slightly exploded apart in perfect alignment (assembly direction reference; composite animation built from individual parts, NOT this plate).

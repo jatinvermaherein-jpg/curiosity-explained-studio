@@ -84,3 +84,19 @@ Source: gpt-image-2 via Arena generate_image (approved) · same identity/law as 
 | AF-025 | production/asset-foundry/solar/parts/breaker-meter.png | `bb883b5b0a7aef3f71444faabab2535972e67909ca385005fd03f80605040893` | 1024×1536 | 3119656 | S13/S14 meter + breaker | keyed; rigid; needle accent |
 | AF-026 | production/asset-foundry/solar/parts/battery.png | `5559cc2cec845945d5ccc79ba2265e08c311b93a162f1897c12cf9feac5cd48a` | 1536×1024 | 3438541 | S12 night/no-sun battery beat | keyed; rigid |
 | AF-027 | production/asset-foundry/solar/parts/transformer-pole.png | `a6c39d0abf964c159f9cb44bd16dd38f038e84d3823e803287297cd89c68efe9` | 1024×1536 | 2955782 | S13/S14 grid interconnection | keyed; rigid |
+
+## Batch 2026-12-17e — solar PARTS LIBRARY, batch 3 (assembly + closure; completes 28-part library)
+Source: gpt-image-2 via Arena generate_image (approved) · same identity/law as batch c · sha256 MEASURED before registration · QC spot-checks: panel-exploded-hint / assembled-panel-hero / silicon-ingot all PASS.
+
+| ID | File | sha256 (full) | Dims | Bytes | Intended use | Behaviour |
+|---|---|---|---|---|---|---|
+| AF-028 | production/asset-foundry/solar/parts/charge-controller.png | `4298456dff814030ec08b2fe03b2083ecc0245944554adbd95c10abaf062aaec` | 1024×1536 | 3527707 | S12 storage-path beat | keyed; rigid |
+| AF-029 | production/asset-foundry/solar/parts/assembled-panel-hero.png | `41c7491179456f25f0744884a48ebc664e60ad10955d45e1f3341972fd53cced` | 1536×1024 | 3337950 | S2/S15/S17 assembled target + endcard | keyed; rigid; assembly target reference |
+| AF-030 | production/asset-foundry/solar/parts/panel-exploded-hint.png | `414d86c8ae76692688c8c46eb05d2009713b286d95ccbb12ce3ca8df75df93d7` | 1024×1536 | 3096195 | assembly-choreography REFERENCE ONLY (animation built from individual parts) | reference; not composited |
+| AF-031 | production/asset-foundry/solar/parts/sun-spectrum.png | `431d864c11bdd83e864ba8663c221848cf2aa265c468fc07d52bbab79603943f` | 1024×1536 | 3411371 | S1/S4 spectrum rays | keyed; rays region = draw-on overlay |
+| AF-032 | production/asset-foundry/solar/parts/ac-sine-wave.png | `7a9292c646224f82e1a595c58dbbe57f44de90631f29b825c95c1190f3f3f827` | 1536×1024 | 2464097 | S11 DC→AC motif | keyed; sine path-draw overlay |
+| AF-033 | production/asset-foundry/solar/parts/roof-mount.png | `c38957c18ebe190ab32e8675da378df166c185a162ef1934e696548ff785b943` | 1536×1024 | 3343297 | S13/S15 rooftop grounding | keyed; rigid |
+| AF-034 | production/asset-foundry/solar/parts/multimeter.png | `279d5c8ef08a8071ca0384c98f91cfbcf1a02440ff82fb7990f04acca4d07501` | 1024×1536 | 3288156 | S8 current-measurement accent | keyed; needle accent |
+| AF-035 | production/asset-foundry/solar/parts/heat-phonon.png | `bd6addc0f75fcec7b6b61d8652c92aa7378bfeb318a48e43d0e8bd7e62907334` | 1536×1024 | 3209419 | S4 heat-loss accent | keyed; shimmer overlay |
+| AF-036 | production/asset-foundry/solar/parts/silicon-ingot.png | `8ddae2399e1892d0837eccdcf36882fd68982578a14e5ea4ca3495c9a998acca` | 1024×1536 | 3294670 | S2/S3 crystal-growth beat (ingot→wafer) | keyed; rigid |
+| AF-037 | production/asset-foundry/solar/parts/led-bulb.png | `c402ab5d66b1fa4e207f66b956f1dd927d9dbccd9648d0c0c9a11cfe5d7d3ccc` | 1024×1536 | 3367756 | S13 bulb payoff | keyed; glow accent |

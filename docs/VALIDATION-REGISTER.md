@@ -485,3 +485,6 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   ALL visuals from 28-part library AF-008..037 + AF-005/006/007; S3 = parts fly-in assembly -> snap to hero; S7 zoom-through joins N/P slabs into junction.
   QC strip v21-qc-strip.png 16/16 PASS. v2.0 attempt (final b89310c18064eecb3b089314541a27ceb0a3d7ab6826e8d33c80c231b47d352b, frames f41d6296…) SUPERSEDED: S7 mid-shot
   QC FAIL (card_a alpha-bleed washed the reveal); fixed 4eff35d; both runs re-rendered det x2.
+- AD2 (delivery): master 108.5 MB > Drive 100 MB cap -> delivery transcode solar-episode-v2-72s-delivery.mp4 (crf 20 threads=1, 63,788,151 B,
+  sha256 d8f4ea1e942f13532a6fab3e92362eb78cc706ed438bf676fab9a74fab8319ed) uploaded id 1LisejEuGJIMA3wwCmEMYNEN6AsADbvJK
+  https://drive.google.com/file/d/1LisejEuGJIMA3wwCmEMYNEN6AsADbvJK/view · master 2b7edc55… x2 retained as pinned authority.

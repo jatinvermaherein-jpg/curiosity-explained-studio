@@ -97,9 +97,9 @@ def main(out_dir, probe=False):
     pr['frame'] = part('aluminum-frame.png', 0.52)
     pr['ingot'] = part('silicon-ingot.png', 0.34)
     pr['lattice'] = part('silicon-lattice.png', 0.72)
-    pr['ntype'] = part('ntype-slab.png', 0.40)
-    pr['ptype'] = part('ptype-slab.png', 0.40)
-    pr['junction'] = part('pn-junction.png', 0.52)
+    pr['ntype'] = part('ntype-slab.png', 0.46)
+    pr['ptype'] = part('ptype-slab.png', 0.46)
+    pr['junction'] = part('pn-junction.png', 0.58)
     pr['pair'] = part('electron-hole-pair.png', 0.74)
     pr['photon'] = part('photon.png', 0.16, tol=14)
     pr['electron'] = part('electron.png', 0.10, tol=14)
@@ -212,7 +212,6 @@ def main(out_dir, probe=False):
             e = sm(u)
             cam_s = 1.34 + 1.15 * e
             cam_x = -0.4 + 0.7 * e
-            card_a = max(0.0, 1.0 - 2.2 * max(0.0, u - 0.42))
             src = 'zoomthrough'
         elif kind == 'photon-strike':
             e = sm(u)
@@ -332,12 +331,13 @@ def main(out_dir, probe=False):
         elif src == 'lattice':
             paste(card, pr['lattice'], int(W * 0.50), int(H * 0.50), 1.0)
         elif src == 'zoomthrough':
-            paste(card, pr['hero'], int(W * 0.50), int(H * 0.50), 1.0)
+            hero_a = max(0.0, 1.0 - 2.2 * max(0.0, u - 0.38))
+            paste(card, pr['hero'], int(W * 0.50), int(H * 0.50), hero_a)
             join = sm((u - 0.42) / 0.26)
             below = np.zeros((H, W, 4), 'f4')
-            paste(below, pr['ntype'], int(W * (0.30 + 0.14 * join)), int(H * 0.50), join)
-            paste(below, pr['ptype'], int(W * (0.70 - 0.14 * join)), int(H * 0.50), join)
-            dive = sm((u - 0.72) / 0.26)
+            paste(below, pr['ntype'], int(W * (0.30 + 0.12 * join)), int(H * 0.50), join)
+            paste(below, pr['ptype'], int(W * (0.70 - 0.12 * join)), int(H * 0.50), join)
+            dive = sm((u - 0.62) / 0.26)
             if dive > 0:
                 paste(below, pr['junction'], int(W * 0.50), int(H * 0.50), dive)
             bmask = np.clip(1.0 - card[..., 3:4] / 255.0, 0, 1)
@@ -469,7 +469,7 @@ def main(out_dir, probe=False):
         return frame
 
     # probe indices: one mid-frame per key shot (+ assembly snap + S1/S2)
-    PROBES = [66, 189, 321, 374, 500, 620, 850, 972, 1120, 1250, 1373, 1500, 1650, 1800, 1980, 2109]
+    PROBES = [66, 189, 321, 374, 500, 620, 830, 870, 972, 1120, 1250, 1373, 1500, 1650, 1800, 2109]
     outs, tlog, fidx = [], [], 0
     t0_all = time.time()
     for kind, n in shots:

@@ -530,3 +530,18 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 - AF4 (owner-accepted creative direction ingested): CABINET-OF-CURIOSITIES-BRIEF + SOUND-DESIGN-BRIEF
   (user accepted via Claude 1) committed to docs/briefs/ with provenance; ww1-pack-lite bible + script
   v2.5 PROPOSAL committed. Suggestions (a)(b)(c) binding (EXTERNAL-INPUTS 2026-12-19).
+
+## §AG — BATTERY DEMO 1: πr² wedge-rearrangement proof (2026-12-19) [Measured]
+- pi_demo.py + score.pi-demo.json (battery pattern: procedural engraved plates + scored type layers, Step 2b path).
+  Demo: 12-wedge circle cut -> staggered flight -> interlocked strip (base = πr half-circumference, height = r) ->
+  formula A = πr × r = πr² -> stillness endcard. 22 s / 660 f, r=210 phone-legible shapes (owner-accepted suggestion b).
+- layer-check SCORE OK (7 layers; margins at per-beat max scale). Glyph law measured: LilitaOne MANGLES π (fallback glyph)
+  — display fonts carry plain words only; Manrope covers π ² × ≈ · — all math type in Manrope. Registered.
+- det x2: frames c481d8f010f837ac64beeace783d8fa49a62438eec66488ad7a59f50fdcd3d02 x2 (660-line manifests identical)
+  · final 3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 x2 (17,931,578 B, GRADED).
+- QC strip pi-qc-strip.png 6/6 PASS (title+circle · wedge flight · strip formed · formula+dimensions · stillness-beat
+  endcard fade caught mid-ramp · endcard full).
+- Bug log (fixed, all measured): shadow layers MUST be premultiplied under d4_slice.over (flat rgb at zero alpha
+  produced +20 pale boxes); wedge rotation needs apex-at-centre padded canvas (expand=True apex compensation drifts);
+  negative slice starts wrap silently (use lay[ys-by:ye-by, xs-bx:xe-bx]); paper_plate() is zero-arg; shadow_of
+  returns (fullframe, offset) for full-frame cards only.

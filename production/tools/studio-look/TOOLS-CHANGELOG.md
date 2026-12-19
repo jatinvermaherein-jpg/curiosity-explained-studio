@@ -14,3 +14,9 @@
               final  9135ec42… → be453a31ef5d498c4138146f37a7f2ea1bc6839c8faf17e5f8a636cfd1831a62
   motion:     frames 912cadb4… → 04df5a9ebfd5bc95a5dc7a3d89c6a880f0b457cc8009ab83ca769c282c568651
               final  ba5258ba… → 05b217b382403668c09ccc91d57eb7963a99754d8c873ac37a7712eb67fbb9cb
+
+## 2026-12-19 — BATTERY 1: pi_demo.py (πr² wedge proof) + pins
+- NEW pi_demo.py + score.pi-demo.json (22 s/660 f). Procedural engraved wedge plates (hatch law, plates only),
+  apex-anchored rotation, premultiplied shadow fix, scored type layers (Manrope for math glyphs — LilitaOne π is broken).
+- PINS: frames c481d8f010f837ac64beeace783d8fa49a62438eec66488ad7a59f50fdcd3d02 x2 · final
+  3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 x2 (17,931,578 B GRADED).

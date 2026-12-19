@@ -8,19 +8,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from d4_slice import paper_plate, parallax, over, shadow_of
 from camera_demo import find_coeffs, tilted_card
+from type_layers import tag, composite_type  # STEP 2b: tag re-export kept for solar_episode.py
 
 W, H, SEED = 1920, 1080, 1914
 F = 30
 FONT_DIR = '/home/user/.local/share/fonts'
-
-
-def tag(text, w, h, font_file, size, ink=(58, 40, 24), bg=(244, 236, 214, 232)):
-    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], 10, fill=bg, outline=(58, 40, 24, 200), width=3)
-    fnt = ImageFont.truetype(os.path.join(FONT_DIR, font_file), size)
-    d.text((w / 2, h / 2), text, font=fnt, fill=ink, anchor='mm')
-    return np.asarray(im, 'f4')
 
 
 def vpos(u, knots):
@@ -50,12 +42,8 @@ def run(spec_path, solar_png, eflow_dir, out_dir):
     cw = int(ch * solar.size[0] / solar.size[1])
     solar = solar.resize((cw, ch), Image.BICUBIC)
     efiles = sorted(f for f in os.listdir(eflow_dir) if f.endswith('.png'))
-    title_tag = tag('HOW A SOLAR PANEL WORKS', 1080, 130, 'LilitaOne-Regular.ttf', 62)
-    c1 = tag('GLASS COVER', 380, 84, 'Manrope.ttf', 40)
-    c2 = tag('SILICON CELLS', 420, 84, 'Manrope.ttf', 40)
-    c3 = tag('ELECTRONS  ->  CURRENT', 560, 84, 'Manrope.ttf', 40)
-    cap = tag('PHOTONS KNOCK ELECTRONS LOOSE - THE CURRENT FLOWS', 1160, 96, 'Manrope.ttf', 40)
-    end = tag('CURIOSITY EXPLAINED', 720, 110, 'LilitaOne-Regular.ttf', 52)
+    # STEP 2b: all type/tags come from score layers[] (score-only — no hardcoded placements)
+    layers = spec.get('layers', [])
     desk = Image.new('RGBA', (W, 150), (58, 36, 22, 255))
     desk = desk.filter(ImageFilter.GaussianBlur(3))
     outs, tlog = [], []
@@ -100,31 +88,18 @@ def run(spec_path, solar_png, eflow_dir, out_dir):
             shf[off[1]:, off[0]:] = sh[:H - off[1], :W - off[0]]
             frame = over(shf, pl[..., :3])
             frame = over(cardw, frame)
-            # tags (depth 1.25 group transform for parallax coherence)
-            lin = i / max(1, n - 1)  # linear beat progress (u is flat-zero on stillness beats)
-
-            def place(timg, px, py, appear=0.0, sp=0.25, prog=None):
-                v = u if prog is None else prog
-                a = min(1.0, max(0.0, (v - appear) / sp))
-                if a <= 0:
-                    return
-                t = np.zeros((H, W, 4), 'f4')
-                th, tw = timg.shape[:2]
-                t[py:py + th, px:px + tw] = timg * a
-                tw2 = np.asarray(Image.fromarray(np.clip(t, 0, 255).astype('u1')).transform(
-                    (W, H), Image.AFFINE, (1 / s_c, 0, W / 2 - W / (2 * s_c) - x_c / 100 * W, 0, 1 / s_c, H / 2 - H / (2 * s_c) - dy * 1.2), Image.BICUBIC), 'f4')
-                nonlocal frame
-                frame = over(tw2, frame)
-            if shot == 'solar-title':
-                place(title_tag, 420, 96, 0.12, 0.3)
-            elif shot == 'solar-callouts':
-                place(c1, 360, 250, 0.12, 0.15)
-                place(c2, 330, 520, 0.35, 0.15)
-                place(c3, 1050, 780, 0.58, 0.15)
-            elif shot == 'eflow-caption':
-                place(cap, 330, 700, 0.15, 0.2)
-            elif shot == 'endcard':
-                place(end, 600, 120, 0.10, 0.3, prog=lin)
+            # STEP 2b: scored type layers ride the 1.25-depth group parallax (composited after cards)
+            lin = i / max(1, n - 1)  # beat-linear progress (used on stillness beats — u is flat-zero there)
+            items = []
+            for L in layers:
+                if L.get('beat') != b.get('id'):
+                    continue
+                prog = lin if b.get('intent') == 'stillness' else u
+                items.append((L, prog))
+            if items:
+                coeffs = (1 / s_c, 0, W / 2 - W / (2 * s_c) - x_c / 100 * W, 0,
+                          1 / s_c, H / 2 - H / (2 * s_c) - dy * 1.2)
+                frame = composite_type(frame, items, coeffs, (W, H))
             fgw = np.asarray(Image.fromarray(np.asarray(desk)).transform(
                 (W, H), Image.AFFINE, (1 / s_f, 0, W / 2 - W / (2 * s_f) - x_f / 100 * W, 0, 1, 0), Image.BICUBIC), 'f4')
             fg = np.zeros((H, W, 4), 'f4')

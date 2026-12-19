@@ -488,3 +488,26 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 - AD2 (delivery): master 108.5 MB > Drive 100 MB cap -> delivery transcode solar-episode-v2-72s-delivery.mp4 (crf 20 threads=1, 63,788,151 B,
   sha256 d8f4ea1e942f13532a6fab3e92362eb78cc706ed438bf676fab9a74fab8319ed) uploaded id 1LisejEuGJIMA3wwCmEMYNEN6AsADbvJK
   https://drive.google.com/file/d/1LisejEuGJIMA3wwCmEMYNEN6AsADbvJK/view · master 2b7edc55… x2 retained as pinned authority.
+
+## §AE — STEP 2B TYPE-LAYER SCORING (2026-12-19) [Measured]
+- AE1 (score-compile field-audit): `layers[]` passes through VERBATIM with compile-time field-audit diff (exit 2 on change).
+  Measured: `compiled score.solar-demo.json -> 4 beats, 6 layers, layers field-audit OK`.
+- AE2 (layer-check type gate, score mode): font ∈ {LilitaOne-Regular.ttf, Manrope.ttf}; hatch keys FORBIDDEN on type layers;
+  box inside frame ≥24 px margin at max camera scale for layer depth (s_d = camScale^(1+1.15(d−1)) about centre; scale =
+  check_scale ?? beat camera max ?? score camera_scale_max); in/out windows inside beat (u+dur ≤ 1).
+  Positive: score.solar-demo.json SCORE OK (6 layers) · score.motion-demo.json SCORE OK (5 layers).
+  Negative 4/4 REJECTED: t1 hatch key · t2 unpinned font · t3 out-of-frame box at max scale · t4 in outside beat.
+- AE3 (solar demo score-only rebuild, det x2): placements/fades ONLY from score.layers[] (compositor free of hardcoded tags).
+  Fades: linear ease; progress = speed-integral u; BEAT-LINEAR on stillness beats (B4 endcard — verified on the QC strip).
+  '->' -> U+2192 auto-map rasterised clean (no tofu). render_type_layer true-premultiplied -> tag-border pixels differ from the
+  old path: SANCTIONED ONE-TIME re-pin.
+  frames 05b0b92f8f412cf027132be424b365b81dfa0343fa68ef6cbd1e99d7422e5f6d x2 (manifests identical)
+  final  be453a31ef5d498c4138146f37a7f2ea1bc6839c8faf17e5f8a636cfd1831a62 x2 (26,321,348 B, GRADED)
+  QC strip sd2b-qc-strip.png: title mid-fade visible · 3 callouts staggered · caption fade · stillness-beat endcard fade — 4/4 PASS.
+- AE4 (motion demo re-pin, new type path, det x2): tags from score.motion-demo.json layers[]; fade law replaces (u−0.05)/0.2;
+  M1 zoom-through gains out-fade (u 0.32/0.15) so the tag exits clean BEFORE the zoom pass (QC-verified invisible at t=3.2 s).
+  frames 04df5a9ebfd5bc95a5dc7a3d89c6a880f0b457cc8009ab83ca769c282c568651 x2 (manifests identical)
+  final  05b217b382403668c09ccc91d57eb7963a99754d8c873ac37a7712eb67fbb9cb x2 (29,258,698 B, GRADED)
+  Re-pins replace solar demo 9135ec42…/3f72e19e… and motion ba5258ba…/912cadb4… ONCE (sanctioned).
+- Incident log: ffmpeg %05d image2 sequence pattern cannot open files on the JuiceFS mount ("Could find no file or sequence");
+  `-pattern_type glob` works — pinned as the encode path for frame-sequence encodes on this mount.

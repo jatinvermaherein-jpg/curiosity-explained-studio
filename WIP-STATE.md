@@ -59,3 +59,13 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - ✅ Owner: "all gate of mine passed" → **ALL verdicts CLOSED** (D1–D5 + corrected D2/D3) · **Stage 6 CLOSED** · SEC-1 rotation = owner-scheduled at full stability · "start engineering" = Stage 7 opened.
 - ✅ **A1 PixiJS Experiment B EXECUTED** (`experiments/pixi-bench/`, report `docs/reports/A1-PIXIJS-BENCH-REPORT.md`): canvas-2D 5.8–6.2 fps vs PixiJS/swangle 2.5–2.6 fps (≈2.3×), RSS equal; **BOTH byte-deterministic ×2** (canvas `e7184874…`, pixi `a4a268b5…`); cross-lane MAD ≤1.65/255. **Verdict ADR-0026: DEFER PixiJS** — canvas-2D + Motion Kernel stays the deformation lane; re-eval triggers recorded.
 - 🔜 NEXT engineering: A4 ManimCE manim-science-kit (lane owner blocked → Arena builds) → A5 component library → ⑧ integration → ⑨ unified engine → ⑩ first Short · Colab E1 GPU asset batch · restore drill.
+
+## SESSION-004 CURRENT (2026-12-19): STEP 2B TYPE-LAYER SCORING ✅ DONE — ACCEPTANCE 5/5
+- ✅ score-only rebuild: solar_demo placements from score.layers[] (type_layers.composite_type), motion_demo from score.motion-demo.json;
+  score-compile layers[] verbatim + field-audit; layer-check score mode (font pin / hatch ban / margin-at-max-scale / in-out-in-beat).
+- ✅ layer-check rejections 4/4 (hatch · unpinned font · out-of-frame box · in outside beat) — VALIDATION §AE2.
+- ✅ det x2: solar frames 05b0b92f… + final be453a31… (26,321,348 B) · motion frames 04df5a9e… + final 05b217b3… (29,258,698 B) — byte-identical.
+- ✅ QC: solar sd2b-qc-strip.png 4/4 (title fade · callouts · caption · stillness-beat endcard) · motion md2b-qc-strip (M1 out-fade before zoom).
+- ✅ RE-PIN ONCE sanctioned (premultiplied + → glyph + M1 out-fade): solar 9135ec42/3f72e19e → be453a31/05b0b92f · motion ba5258ba/912cadb4 → 05b217b3/04df5a9e.
+- Pinned incident: ffmpeg %05d sequence pattern broken on this JuiceFS mount — use `-pattern_type glob`.
+- 🔜 NEXT: demo battery (πr², WW1, MRI, bombs [mechanism only], birds, spray bottle, LPG) — all on the scored type-layer path · 8 Part-9 docs · ⑨ unified engine · Step 0b stills.

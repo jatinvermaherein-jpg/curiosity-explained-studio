@@ -1,0 +1,205 @@
+{
+ "score_version": 1,
+ "video": "motion-review-cgd3",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "seed": 1914,
+ "camera_scale_max": 1.1,
+ "beats": [
+  {
+   "id": "zoom-through",
+   "intent": "reveal",
+   "dur_s": 4.0
+  },
+  {
+   "id": "counter-cut",
+   "intent": "proof",
+   "dur_s": 4.0
+  },
+  {
+   "id": "motion-blur",
+   "intent": "proof",
+   "dur_s": 4.0
+  },
+  {
+   "id": "on-twos",
+   "intent": "proof",
+   "dur_s": 4.0
+  },
+  {
+   "id": "breathing",
+   "intent": "proof",
+   "dur_s": 4.0
+  }
+ ],
+ "layers": [
+  {
+   "kind": "type",
+   "id": "m1-zoom",
+   "beat": "zoom-through",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "ZOOM-THROUGH",
+   "box": [
+    300,
+    96,
+    520,
+    92
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.05,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "out": {
+    "u": 0.32,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "m2-counter",
+   "beat": "counter-cut",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "COUNTER-CUT",
+   "box": [
+    300,
+    96,
+    520,
+    92
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.05,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "m3-blur",
+   "beat": "motion-blur",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "MOTION BLUR",
+   "box": [
+    300,
+    96,
+    520,
+    92
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.05,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "m4-ontwos",
+   "beat": "on-twos",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "ON TWOS",
+   "box": [
+    300,
+    96,
+    420,
+    92
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.05,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "m5-breathing",
+   "beat": "breathing",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "SPEECH-BREATHING",
+   "box": [
+    300,
+    96,
+    660,
+    92
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.05,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  }
+ ]
+}

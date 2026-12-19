@@ -21,6 +21,47 @@ const fail = (m) => fails.push(m), ok = (m) => oks.push(m);
 
 const p = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
 const req = ['layer_version', 'id', 'producer', 'kind', 'fps', 'frames', 'size', 'alpha', 'anchor_px', 'safe_px', 'output_sha256'];
+
+// ---- STEP 2b: SCORE mode — validate scored TYPE layers (kind:"type") ----
+if (Array.isArray(p.layers)) {
+  const PINNED = new Set(['LilitaOne-Regular.ttf', 'Manrope.ttf']);
+  const frame = Array.isArray(p.size) ? p.size : [1920, 1080];
+  const beatMap = {};
+  for (const b of (p.beats || [])) beatMap[b.id] = b;
+  for (const L of p.layers) {
+    const where = `type layer ${L.id || '?'}`;
+    if (L.kind !== 'type') { fail(`${where}: unknown kind ${L.kind} (scored layers must be kind "type")`); continue; }
+    if ('hatch' in L || 'hatch_mode' in L || 'hatch_px' in L || (L.motion && 'hatch' in L.motion))
+      fail(`${where}: type is NEVER hatched (hatch keys present)`);
+    if (!PINNED.has(L.font)) fail(`${where}: font not pinned: ${L.font}`);
+    const b = beatMap[L.beat];
+    if (!b) fail(`${where}: unknown beat ${L.beat}`);
+    else {
+      const chk = (o, name) => {
+        if (!o) return;
+        if (!(o.u >= 0) || o.u + o.dur > 1.0 + 1e-9) fail(`${where}: ${name} outside beat (u=${o.u} dur=${o.dur})`);
+      };
+      chk(L.in, 'in'); chk(L.out, 'out');
+    }
+    // box inside frame with >=24 px margin at max camera scale for the layer depth
+    const d = L.motion?.depth ?? L.depth ?? 1.25;
+    const beatMax = b?.camera ? Math.max(Math.abs(b.camera.from?.[0] ?? 1), Math.abs(b.camera.to?.[0] ?? 1)) : null;
+    const sUse = L.check_scale ?? beatMax ?? p.camera_scale_max ?? 1.3;
+    const sD = Math.pow(sUse, 1 + 1.15 * (d - 1));
+    const cx = frame[0] / 2, cy = frame[1] / 2;
+    const [x, y, w, h] = L.box;
+    const x0 = cx + (x - cx) * sD, y0 = cy + (y - cy) * sD;
+    const x1 = cx + (x + w - cx) * sD, y1 = cy + (y + h - cy) * sD;
+    if (x0 < 24 || y0 < 24 || x1 > frame[0] - 24 || y1 > frame[1] - 24)
+      fail(`${where}: box out of frame at max scale ${sUse} (depth ${d}) [${x0.toFixed(0)},${y0.toFixed(0)}..${x1.toFixed(0)},${y1.toFixed(0)}]`);
+  }
+  ok(`score layers present (${p.layers.length}); frame ${frame[0]}x${frame[1]}`);
+  for (const m of oks) console.log('PASS ' + m);
+  for (const m of fails) console.log('FAIL ' + m);
+  console.log(fails.length ? `SCORE REJECTED (${fails.length} fail)` : 'SCORE OK');
+  process.exit(fails.length ? 1 : 0);
+}
+
 for (const k of req) if (!(k in p)) fail(`missing field: ${k}`);
 if (p.layer_version !== 1) fail(`layer_version must be 1, got ${p.layer_version}`);
 if (!['straight', 'premultiplied'].includes(p.alpha)) fail(`alpha must be straight|premultiplied, got ${p.alpha}`);

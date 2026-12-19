@@ -7,6 +7,7 @@
   1080
  ],
  "seed": 1914,
+ "camera_scale_max": 1.2,
  "look": {
   "grade": "ivory-ink-v1"
  },
@@ -80,6 +81,200 @@
     ]
    },
    "shot": "endcard"
+  }
+ ],
+ "layers": [
+  {
+   "kind": "type",
+   "id": "title-01",
+   "beat": "B1",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 62,
+   "text": "HOW A SOLAR PANEL WORKS",
+   "box": [
+    420,
+    96,
+    1080,
+    130
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.12,
+    "dur": 0.3,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "callout-glass",
+   "beat": "B2",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "GLASS COVER",
+   "box": [
+    360,
+    250,
+    380,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.12,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "callout-silicon",
+   "beat": "B2",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "SILICON CELLS",
+   "box": [
+    330,
+    520,
+    420,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.35,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "callout-electrons",
+   "beat": "B2",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "ELECTRONS  ->  CURRENT",
+   "box": [
+    1050,
+    780,
+    560,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.58,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "eflow-caption",
+   "beat": "B3",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "PHOTONS KNOCK ELECTRONS LOOSE - THE CURRENT FLOWS",
+   "box": [
+    330,
+    700,
+    1160,
+    96
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.15,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "endcard-title",
+   "beat": "B4",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "CURIOSITY EXPLAINED",
+   "box": [
+    600,
+    120,
+    720,
+    110
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.1,
+    "dur": 0.3,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
   }
  ]
 }

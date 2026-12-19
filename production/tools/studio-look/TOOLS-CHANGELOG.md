@@ -1,0 +1,16 @@
+
+## 2026-12-19 — STEP 2B: type-layer scoring (score-only demos) + sanctioned re-pin
+- NEW type_layers.py: pinned-font type rasteriser (tag() moved verbatim from solar_demo), '->'→U+2192 arrows() auto-map,
+  fade law (in × out, linear/smoothstep, clamp), validate_type_spec (font pin + never-hatched), render_type_layer
+  (TRUE premultiplied full-frame), composite_type (1.25-depth group affine per demo convention).
+- score-compile.py: `layers[]` verbatim passthrough + field-audit diff (exit 2 on mismatch).
+- layer-check.mjs: SCORE mode for kind:"type" layers — font pin, hatch ban, ≥24 px margin at max scale for layer depth
+  (per-beat camera max), in/out inside beat. 4 negative tests registered in §AE2.
+- solar_demo.py: hardcoded tag placements REMOVED; layers[] composited per beat (score-only). `tag` re-export kept
+  (solar_episode.py imports unaffected). progress = speed-integral u; beat-linear on stillness beats.
+- motion_demo.py: tags from score.motion-demo.json layers[] (new score file); M1 gains out-fade before the zoom pass.
+- RE-PIN ONCE (sanctioned: premultiplied borders + → glyph + M1 out-fade):
+  solar demo: frames 3f72e19e… → 05b0b92f8f412cf027132be424b365b81dfa0343fa68ef6cbd1e99d7422e5f6d
+              final  9135ec42… → be453a31ef5d498c4138146f37a7f2ea1bc6839c8faf17e5f8a636cfd1831a62
+  motion:     frames 912cadb4… → 04df5a9ebfd5bc95a5dc7a3d89c6a880f0b457cc8009ab83ca769c282c568651
+              final  ba5258ba… → 05b217b382403668c09ccc91d57eb7963a99754d8c873ac37a7712eb67fbb9cb

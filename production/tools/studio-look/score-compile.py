@@ -59,11 +59,19 @@ def compile_score(score):
         t0 += d
     return {'score_version': score.get('score_version', 1), 'video': score.get('video', 'unnamed'),
             'fps': score.get('fps', 30), 'seed': score.get('seed', 1914),
-            'camera_default': 'v_profile', 'beats': beats}
+            'camera_default': 'v_profile', 'beats': beats,
+            # STEP 2b: scored TYPE/layer entries pass through VERBATIM (QC round 1 lesson: audit the diff)
+            'layers': score.get('layers', [])}
 
 
 if __name__ == '__main__':
     src, dst = sys.argv[1], sys.argv[2]
-    spec = compile_score(json.load(open(src)))
+    score = json.load(open(src))
+    spec = compile_score(score)
     json.dump(spec, open(dst, 'w'), indent=1)
-    print(f'compiled {src} -> {dst}: {len(spec["beats"])} beats, camera_default=v_profile')
+    # STEP 2b field-audit: layers must pass through byte-identical (JSON-equal)
+    if score.get('layers', []) != spec.get('layers', []):
+        print('FIELD-AUDIT FAIL: layers[] not passed through verbatim')
+        sys.exit(2)
+    print(f'compiled {src} -> {dst}: {len(spec["beats"])} beats, {len(spec["layers"])} layers, '
+          f'camera_default=v_profile, layers field-audit OK')

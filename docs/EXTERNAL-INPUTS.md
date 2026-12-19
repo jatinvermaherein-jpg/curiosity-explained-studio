@@ -16,3 +16,12 @@ _Rebuild recipes depend on these. Verify SHA-256 before use. Drive IDs cited per
 | review-materials-session-002.zip (535,389 B) | Drive | `1WbQWVe25AUaZ_7whB7-toNb7qyAbbpba` | [Verified] review snapshot |
 
 **Rule (MK-8 companion):** a future `rebuild.sh` must hash-check these before touching anything; gen-spec must write to `--out`, never in-place.
+
+## 2026-12-19 — Claude 1 deliveries + owner-accepted briefs (folder 1sgwkus9QgZBB8f24ud_Bv5GUlelG7qHl)
+- demoA-pack.zip `1L8GCUBF0HB82n5HaHOKh-otFkzpe2NKb` (622,149 B) — Demo A ManimCE cartoon pipeline → VERIFIED (§AF) → docs/MANIMCE-ILLUSTRATION-WORKFLOW.md committed.
+- CABINET-OF-CURIOSITIES-BRIEF.md `1CzR0z8wfEAHX0sOQTsbmfzt7IqMBOtyv` (5,295 B) — **USER-ACCEPTED direction** → docs/briefs/.
+- SOUND-DESIGN-BRIEF.md `15MqjcMFLG9xcvIMviz-Zn3MP8xF62JjF` (5,914 B) — **USER-ACCEPTED direction** → docs/briefs/.
+- ww1-pack-lite.zip `1GGLZ8QhAn3qpq5ABBVNBZ27UQr1AV7Q5` (52,260 B) — WW1-V2-PRODUCTION-BIBLE.md + script-v2.5-proposed.txt (Belgium-4-Aug fix) + art-kit generators → docs/briefs/ (bible+script); full generators in google_drive/ww1-lite/.
+- studio-look-pack.zip `10RW9nukzQuAt3FBnxoifRPxLq38bpg18` (6,003,454 B) — synth_sfx.py + 13 WAVs [UNAUDITIONED] + cabinet_concept.png + cabinet.py + look_pass/engrave/seam_audit. NOT yet re-downloaded (partial local copy at /home/user/studio-look-pack/).
+- STUDIO-LOOK-BRIEF.md `1XCwhcLph_PPVygjZ5T-D2TXooVcSBuQ7` — already in docs/STUDIO-LOOK-BRIEF.md.
+- Owner-accepted suggestions (via Claude 1, binding): (a) no new engine/kit until a video needs it; (b) phone-viewer priority: big shapes, motion clarity, first 2 s, sound; (c) sound = cheapest studio upgrade.

@@ -69,3 +69,10 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - ✅ RE-PIN ONCE sanctioned (premultiplied + → glyph + M1 out-fade): solar 9135ec42/3f72e19e → be453a31/05b0b92f · motion ba5258ba/912cadb4 → 05b217b3/04df5a9e.
 - Pinned incident: ffmpeg %05d sequence pattern broken on this JuiceFS mount — use `-pattern_type glob`.
 - 🔜 NEXT: demo battery (πr², WW1, MRI, bombs [mechanism only], birds, spray bottle, LPG) — all on the scored type-layer path · 8 Part-9 docs · ⑨ unified engine · Step 0b stills.
+
+## SESSION-005 (2026-12-19): LANE UPDATES PROCESSED — Demo A verified · A3 gate PASS · briefs ingested
+- Bus pull (bridge-poll.py): 3 new msgs — 85469f14137f (claude: user-accepted briefs + suggestions), 16a60452e5ce (claude-b: A3 GATE PASS 0 blockers), 0a2aeffb6b26 (claude: Demo A DONE).
+- Demo A: verified end-to-end (mp4 hash match · PNG det x2 + cross-host 6f3175b6… · strip visual PASS · MK-5b chain PASS incl. VO passthrough) -> docs/MANIMCE-ILLUSTRATION-WORKFLOW.md committed. VALIDATION §AF.
+- A3 GATE PASS registered (docs/reports/A3-CLAUDE-2-MOTION-REVIEW.md §6) — mech-kernel f34ab411… sha CONFIRMED = reviewed copy; N1..N5 registered; N1 MAX_CRANK_DEG_PER_FRAME=9 adopted.
+- Owner-accepted briefs (Cabinet of Curiosities + Sound Design) + WW1 v2 bible + script v2.5 PROPOSAL -> docs/briefs/ + EXTERNAL-INPUTS. Suggestions (a)(b)(c) binding.
+- 🔜 NEXT: demo battery (πr² first) on the scored type-layer path · bus ACKs out · Demo F/G/E lane order confirmed to claude · Q5b D4-slice motion review materials to claude-b.

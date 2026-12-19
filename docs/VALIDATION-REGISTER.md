@@ -511,3 +511,22 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   Re-pins replace solar demo 9135ec42…/3f72e19e… and motion ba5258ba…/912cadb4… ONCE (sanctioned).
 - Incident log: ffmpeg %05d image2 sequence pattern cannot open files on the JuiceFS mount ("Could find no file or sequence");
   `-pattern_type glob` works — pinned as the encode path for frame-sequence encodes on this mount.
+
+## §AF — Demo A verification + A3 gate + owner-accepted briefs (2026-12-19) [Measured]
+- AF1 (Demo A received + verified): demoA-pack.zip 622,149 B (Drive 1L8GCUBF0HB82n5HaHOKh-otFkzpe2NKb);
+  demoA_bean.mp4 sha d6dc29a222132ce1265917be2151a1702f627618be0b47b0477740d57d8f80f9 = bus claim.
+  Det x2 REPRODUCED locally (manim 0.22.1 fresh install, 2 full renders): PNG concat 6f3175b6f9c51422… x2
+  = Claude 1's cross-host claim 6f3175b6… (cross-host frame determinism CONFIRMED); mp4 66225b53ed82f667…
+  x2 per host (x264 build bytes differ across hosts — PNG frames are ground truth). Visual QC strip.png PASS.
+- AF2 (MK-5b chain, author-time gap closed): demoA_bean.mp4 as silent seg-0-211.mp4 (half-open [from,to))
+  -> emit-sidecar.mjs -> assemble.py -> audio-verify.py: ALL PASS (sidecar hashes/ranges/size; concat
+  stream-copy; VO passthrough byte-identical ce530717… + sidecar match; duration 53.90 s preserved;
+  single-encode fidelity RMS 2579/2581). Evidence d4-slice/mk5b-demoA/. PIN: ranges half-open.
+- AF3 (A3 GATE — scene-gearcrank.ts): Claude 2 motion review = PASS, 0 blockers (ratios 1e-15, tooth
+  overlap 0 in 720 frames, rod 0.55±4e-16, framing fits, loop closure 9 revs). Caveat resolved: committed
+  mech-kernel.ts f34ab411f4106caa4a700132f0a6e167bb6a6b09cf53a69568eadc41b1afaeb7 = the copy reviewed.
+  Notes N1..N5 registered in docs/reports/A3-CLAUDE-2-MOTION-REVIEW.md §6; N1 MAX_CRANK_DEG_PER_FRAME=9
+  ADOPTED as host-scene header law.
+- AF4 (owner-accepted creative direction ingested): CABINET-OF-CURIOSITIES-BRIEF + SOUND-DESIGN-BRIEF
+  (user accepted via Claude 1) committed to docs/briefs/ with provenance; ww1-pack-lite bible + script
+  v2.5 PROPOSAL committed. Suggestions (a)(b)(c) binding (EXTERNAL-INPUTS 2026-12-19).

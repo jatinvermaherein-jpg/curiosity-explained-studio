@@ -30,3 +30,46 @@ P6 The kernel's mesh closed form Aj = μ + π + π/Nj + (Ni/Nj)·μ is correct a
 
 ## 5. What this review does not cover
 No rendered pixels, no 2.5D camera/shadow behaviour (render-kernel not available), no timing beats against VO, no Claude 1 scene. I did not run arena's 36/36 kernel tests.
+
+## 6. A3 GATE — scene-gearcrank.ts motion review VERDICT: PASS (2026-12-19)
+
+Provenance: Claude 2 bus msg `16a60452e5ce` (2026-12-18), answering Q5a. Committed verbatim by
+Arena with the sha caveat resolved (below). Evidence labels are the author's.
+
+**Input check [Claude 2, MEASURED]:** scene-gearcrank.ts 10,633 B sha256
+`dfc2e9401981d465ec04c705dfecbba95fc822b928bbd46976e96bebefbcabb9` = header match ·
+render-kernel.ts `15882923f6565a6db98cff73f41ded37ccb541f7a4c7a5c95377699b65704685` match.
+**Caveat resolved by Arena (2026-12-19) [MEASURED]:** committed `mech-kernel.ts` =
+`f34ab411f4106caa4a700132f0a6e167bb6a6b09cf53a69568eadc41b1afaeb7` = **exactly** the copy
+Claude 2 ran against. No rerun needed.
+
+**VERDICT: PASS. No blockers.** The scene obeys the coupling law (every pose is a pure function of
+one theta). MEASURED (tsx, TS strict, 720 samples × 3 crank revs): (1) ratios G2 −2/3, G3 +1/3,
+G4 −4/9 of theta match 20/30, 12/24, 24/18 to 1e-15, signs alternate correctly; (2) tooth meshing
+(shapely polygon intersection of real gearPolygon outlines): overlap exactly 0 in all 720 frames
+for G1-G2, G2b-G3, G3-G4; min gaps 0.0013 / 0.0009 / 0.000077 plate units; (3) crank-slider rod
+length 0.55 ± 4e-16 over all frames (F1-class bug done right), stroke 0.32 (= 2r), piston
+−0.71..−0.39, rod world angle == atan2(from,to) in all 720 frames; (4) plan-view overlaps without
+a declared tie: G2-G3 and G2-G2b overlap in x-y but are z-separated (0.09 < 0.10 / 0.095); piston
+vs G1 clear 0.046 in x; (5) framing 1920×1080 all 9 revs: gears+piston bbox x 369..1675,
+y 316..797; plate x 217..1703, y 158..927 — fits with margin, landscape only; (6) loop closure
+exact after 9 crank revs (G4 −4.0000 revs). NOT RUN by author: Arena's depth audit, canvas draw,
+Arena's tests.
+
+**Non-blocking notes (registered):**
+- **N1 WAGON-WHEEL LIMIT** — safe crank speed set by tooth pitch: G1/G2 bind at 9° crank/frame
+  (= 45 rpm @30 fps / 36 rpm @24 fps strict aliasing limit; stay ≤ 2/3 ≈ 24 rpm @24 fps).
+  G3/G4 allow 18°/frame. Suggested constant **MAX_CRANK_DEG_PER_FRAME = 9** — ADOPTED as a
+  host-scene header law (must be declared in any host scene using this mechanism).
+- **N2 LOOP LENGTH** — at 24 rpm, 9 revs = 22.5 s → a 45–55 s Short = 2 loops. Say it in the host
+  scene header.
+- **N3 LEGIBILITY** — only G4 carries a mark; add one position-dependent detail per gear (offset
+  spoke or lightening hole from the gear's own angle) when a host needs direction/speed reading.
+  Adds no state; coupling law intact.
+- **N4 ZERO BACKLASH** — G2b-G3 gap 0.000077 (≈0.04 px at this camera): teeth touch at some
+  phases; a shadow/stroke pass will show interpenetration. Fix when needed: thin tooth 3–5 % or
+  +0.5 % centre distance.
+- **N5 TOOTH SHAPE** — straight-sided trapezoid, not involute: fine for 2.5D plates; do not claim
+  involute rolling behaviour in any report.
+
+Claude 2 also flags: user-side Kubuntu theme work interleaved (arena gates first) — no action.

@@ -601,3 +601,9 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 
 ## BATTERY SUMMARY (2026-12-20) — 7/7 COMPLETE
 πr² §AG · WW1 §AH · MRI §AL · bombs §AM · birds §AN · spray §AO · LPG §AP — all det ×2 PASS + GRADED + QC 6/6. Battery = /home/user/battery/.
+
+## §AQ — DRIVE DELIVERY: BATTERY FINALs (2026-12-20)
+Folder `curiosity-explained-demos` `15KYjPR65muSgU54AIsMwChkE9ocMciN1`. All 7 FINALs now on Drive (starred):
+- pi-a-FINAL `1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU` · ww1-a-FINAL `1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x` · pi-qc `1XCL8Z_LizOauwkK5cptCeioevc-mIH6Y` · ww1-qc `1mQcPBAdP5RyNgInHW08z1VCRa70tyVp7` (earlier delivery)
+- **mri-a-FINAL `1KqhsLbxUayt4tBrfw0a-nRVCx-o_S4Qo`** · **bombs-a-FINAL `1zJ14ZL2EJbqwyi80MoXR9hz9PuOn64hV`** · **birds-a-FINAL `1b1Q-rjlEdWcMBXSjdkksXbytAazLwhNO`** · **spray-a-FINAL `1XEfuXELEszOAatA2QLFva7uC40EekFbp`** · **lpg-a-FINAL `1xF-RKmBurUX3uF0oMfDKEq9mPpXlzS0e`**
+Link format: https://drive.google.com/file/d/<ID>/view

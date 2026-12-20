@@ -545,3 +545,18 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
   produced +20 pale boxes); wedge rotation needs apex-at-centre padded canvas (expand=True apex compensation drifts);
   negative slice starts wrap silently (use lay[ys-by:ye-by, xs-bx:xe-bx]); paper_plate() is zero-arg; shadow_of
   returns (fullframe, offset) for full-frame cards only.
+
+## Section AH — battery demo 2: WW1 alliance-domino (2026-12-20)
+
+- **ww1_demo.py** (`production/tools/studio-look/`) + **score.ww1-demo.json** (layer-check PASS 7 layers @ depth 1.25, camera_scale_max 1.2; B1 circle-reveal 6 s · B2 domino 8 s · B3 aftermath 5 s · B4 endcard 3 s = 22 s/660 f). 6 engraved slabs POWERS AUSTRIA→SERBIA→RUSSIA→GERMANY→FRANCE→BRITAIN, staggered topple −62° about the bottom-right tipping edge (`_pad_pivot`, pivot=(TW−6, TH)), alliance ink lines + bracket, spark at chain start, aftermath dimension line, seal endcard.
+- **DET ×2 PINS:** frames `ww1-a-frames.txt` = `ww1-b-frames.txt` (cmp clean, 660 lines, sha256-manifest) · final mp4 `164ad7ed7f6a02e70b852ba12d3d7acea04b5735831cd86b656215a137cba80b` ×2 (19,944,698 bytes) — GRADED (3-stage chain crf17 + look_pass seed 1914 + saturation 1.07/unsharp, bt709). QC strip `ww1-qc-strip.png` 6/6 PASS (title+spark · domino wave mid-fall · full cascade + dim line · aftermath captions · endcard mid-fade · endcard full).
+- **INCIDENT (logged):** first det attempt died at frame 429/426 with `ENOSPC` — JuiceFS 20 GB full (frame PNGs ~1.6 GB/run × all retained demo dirs). Recovery: deleted REGISTERED frame dirs only (sd2b/md2b/pi ×2, manifests §AF/§AG preserved; broken ww1 partials) → 14 GB free → rerun with fail-fast (`PNGS-660` gate) + frame-dir cleanup in chain. RULE: demo chains now delete frame dirs after manifest+final; frames.txt IS the det evidence.
+- **NOTE:** ffmpeg `xstack` 6-input layout string dropped 2 tiles — QC strips built with PIL montage (deterministic).
+- **NOTE 2 (tooling bug):** python `str.replace()` doc-append with a non-matching marker fails SILENTLY (§AH first landed empty in `932ee47`; re-appended here via `cat >>`). Register appends must use direct append + `grep -c` verification.
+
+## Section AI — Drive delivery: demo battery links (2026-12-20)
+
+- Folder **curiosity-explained-demos** `15KYjPR65muSgU54AIsMwChkE9ocMciN1` — https://drive.google.com/drive/folders/15KYjPR65muSgU54AIsMwChkE9ocMciN1
+- pi-a.mp4 `1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU` — https://drive.google.com/file/d/1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU/view?usp=drivesdk (sha256 3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 §AG)
+- ww1-a.mp4 `1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x` — https://drive.google.com/file/d/1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x/view?usp=drivesdk (sha256 164ad7ed7f6a02e70b852ba12d3d7acea04b5735831cd86b656215a137cba80b §AH)
+- pi-qc-strip.png `1XCL8Z_LizOauwkK5cptCeioevc-mIH6Y` · ww1-qc-strip.png `1mQcPBAdP5RyNgInHW08z1VCRa70tyVp7` (6/6 PASS each).

@@ -29,3 +29,4 @@
 - FIXED per §AL: type boxes widened (text clipping), slice reveal-mask direction, arrow size 124 px, noise/vig float32, /tmp ban on frame PNGs.
 - bombs_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AM). birds_demo.py + score.birds-demo.json WRITTEN (battery 5/6, chain pending).
 - birds_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AN). spray_demo.py + lpg_demo.py + scores WRITTEN (batteries 6-7, chains pending).
+- spray_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AO).

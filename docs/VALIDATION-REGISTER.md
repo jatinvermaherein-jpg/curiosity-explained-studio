@@ -588,3 +588,8 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 **Scope:** `birds_demo.py` + `score.birds-demo.json` — wing pushes air down/back → Newton lift+thrust → angle of attack (stall warning) → stroke integrates to climb+speed → soaring on thermals/ridge lift. 22 s / 660 f. Smoke fixes: `(int(...))`→1-tuple TypeError in thermal dots; bird sprites ×1.35 for phone scale.
 **Det:** frames-a.txt = frames-b.txt = `b6ade6c596d75a6f…` (660 lines) — PASS. **FINAL `44b6e4f58a082033…` 17,433,942 B** (raw `6d443ce4a2a3c979…` 17,117,828 B). QC strip `dd0d6a9e977afc98…` 6/6 PASS.
 **Artifacts:** /home/user/battery/birds/{birds-a-FINAL.mp4, birds-a-raw.mp4, frames-a.txt, frames-b.txt, birds-a-qc-strip.jpg}.
+
+## §AO — SPRAY BOTTLE DEMO (2026-12-20, battery 6/6)
+**Scope:** `spray_demo.py` + `score.spray-demo.json` — cutaway trigger sprayer: trigger=pump → pressure→speed → Rayleigh-Plateau break-up → valve refill; mist = falling spheres, evaporation=cool feel. 22 s / 660 f. Smoke: clean first pass (cutaway + break-up beat validated on sheet).
+**Det:** frames-a.txt = frames-b.txt = `444803b035fbbaf3…` (660 lines) — PASS. **FINAL `aadbb06a04057e69…` 15,014,576 B** (raw `36ddc16cea8cf269…` 13,788,502 B). QC strip `4da3630743a53ace…` 6/6 PASS.
+**Artifacts:** /home/user/battery/spray/{spray-a-FINAL.mp4, spray-a-raw.mp4, frames-a.txt, frames-b.txt, spray-a-qc-strip.jpg}.

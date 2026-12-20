@@ -21,3 +21,9 @@
 - PINS: frames c481d8f010f837ac64beeace783d8fa49a62438eec66488ad7a59f50fdcd3d02 x2 · final
   3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 x2 (17,931,578 B GRADED).
 - 2026-12-20 (DEMO #2) **ww1_demo.py** + **score.ww1-demo.json** added (battery 2/6: WW1 alliance-domino): 6 labelled slabs topple −62° about the bottom-right tipping edge (`_pad_pivot`), spark at chain start, aftermath dimension line, seal endcard. Shots `circle-reveal|domino|aftermath|endcard`, seed 1914. DET ×2 pins `164ad7ed7f6a02e70b852ba12d3d7acea04b5735831cd86b656215a137cba80b` (VALIDATION §AH). Chain discipline: frame dirs deleted after manifest (ENOSPC incident §AH).
+
+## 2026-12-20 — battery chain v1 + MRI demo + bombs demo
+- NEW `battery_chain.py` — one-command demo pipeline: render ×2 → 660-line PNG manifests → PNGS-660 gate → frame self-clean → det compare → look_pass_ffmpeg → eq grade (sat 1.07 + unsharp, crf 17, bt709) → PIL QC strip (ffprobe-free). Disk gate ≥3 GB free first.
+- NEW `mri_demo.py` + `score.mri-demo.json` — MRI mechanism (battery 3/6). First demo on the memory-safe region-compositing engine (see §AL memory engineering).
+- NEW `bombs_demo.py` + `score.bombs-demo.json` — detonation mechanism ONLY (battery 4/6), reuses mri_demo region toolkit. Written; chain pending.
+- FIXED per §AL: type boxes widened (text clipping), slice reveal-mask direction, arrow size 124 px, noise/vig float32, /tmp ban on frame PNGs.

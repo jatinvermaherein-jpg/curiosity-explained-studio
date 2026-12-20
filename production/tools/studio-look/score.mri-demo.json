@@ -1,0 +1,309 @@
+{
+ "score_version": 1,
+ "video": "mri-mechanism-demo",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "seed": 1973,
+ "camera_scale_max": 1.2,
+ "beats": [
+  {
+   "id": "B1",
+   "intent": "reveal",
+   "dur_s": 6,
+   "camera": {
+    "move": "push_in",
+    "from": [
+     1.04,
+     -1.0
+    ],
+    "to": [
+     1.12,
+     0.6
+    ]
+   },
+   "shot": "reveal",
+   "exit_speed_pct_s": 1.4
+  },
+  {
+   "id": "B2",
+   "intent": "proof",
+   "dur_s": 8,
+   "camera": {
+    "move": "drift",
+    "from": [
+     1.1,
+     -0.6
+    ],
+    "to": [
+     1.18,
+     0.8
+    ]
+   },
+   "shot": "chain",
+   "exit_speed_pct_s": 1.2
+  },
+  {
+   "id": "B3",
+   "intent": "consequence",
+   "dur_s": 5,
+   "camera": {
+    "move": "pull_out",
+    "from": [
+     1.16,
+     0.9
+    ],
+    "to": [
+     1.06,
+     1.6
+    ]
+   },
+   "shot": "slice",
+   "exit_speed_pct_s": 1.0
+  },
+  {
+   "id": "B4",
+   "intent": "stillness",
+   "dur_s": 3,
+   "camera": {
+    "from": [
+     1.05,
+     0
+    ],
+    "to": [
+     1.05,
+     0
+    ]
+   },
+   "shot": "endcard"
+  }
+ ],
+ "layers": [
+  {
+   "kind": "type",
+   "id": "title-01",
+   "beat": "B1",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 62,
+   "text": "A MAGNET SEES INSIDE YOU.",
+   "box": [
+    420,
+    96,
+    1080,
+    130
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.1,
+    "dur": 0.3,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "c0-mri",
+   "beat": "B1",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "MRI - HOW THE MACHINE SEES SOFT TISSUE",
+   "box": [
+    180,
+    860,
+    900,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.32,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "c1-chain",
+   "beat": "B2",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "FOUR STEPS - FROM PROTONS TO A PICTURE",
+   "box": [
+    300,
+    210,
+    920,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.06,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "c2-nocut",
+   "beat": "B3",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 40,
+   "text": "NO CUTS. NO RADIATION. JUST SIGNALS.",
+   "box": [
+    280,
+    210,
+    900,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.12,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "c3-why",
+   "beat": "B3",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 38,
+   "text": "TISSUES RELAX AT DIFFERENT SPEEDS - THAT IS THE CONTRAST",
+   "box": [
+    220,
+    880,
+    1240,
+    84
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.55,
+    "dur": 0.15,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "endcard-title",
+   "beat": "B4",
+   "depth": 1.25,
+   "font": "LilitaOne-Regular.ttf",
+   "size_px": 52,
+   "text": "CURIOSITY EXPLAINED",
+   "box": [
+    600,
+    120,
+    720,
+    110
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.1,
+    "dur": 0.3,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  },
+  {
+   "kind": "type",
+   "id": "endcard-sub",
+   "beat": "B4",
+   "depth": 1.25,
+   "font": "Manrope.ttf",
+   "size_px": 36,
+   "text": "MAGNET + RADIO + MATH = THE PICTURE",
+   "box": [
+    560,
+    810,
+    800,
+    90
+   ],
+   "fill": "#3A2818",
+   "bg": [
+    244,
+    236,
+    214,
+    232
+   ],
+   "border_px": 3,
+   "in": {
+    "u": 0.35,
+    "dur": 0.2,
+    "ease": "linear"
+   },
+   "motion": {
+    "group": "parallax",
+    "depth": 1.25
+   }
+  }
+ ]
+}

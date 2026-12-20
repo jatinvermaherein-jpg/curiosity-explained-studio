@@ -82,3 +82,10 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - DET ×2: frames identical (660-line manifests) · final `164ad7ed7f6a…` ×2 (19,944,698 B) GRADED · QC 6/6.
 - ENOSPC incident: frame dirs freed (registered only) + chains now self-clean frames; rule in VALIDATION §AH.
 - Battery queue next: MRI (3/6) → bombs mechanism (4/6) → birds (5/6) → spray bottle (6/6) → LPG extra.
+
+## STATE SYNC 2026-12-20 (post-MRI chain)
+- MRI DONE: FINAL `0a01aab55abaf4ac…` 17,077,630 B, det ×2 `01dff149ad6d389a…`, QC 6/6, §AL. battery_chain.py v1 in repo (reusable for all remaining demos).
+- studio-look-pack.zip PULLED from Drive (6 MB, zip `82d485670545d6a9…`) → studio-look-pack/ complete incl. synth_sfx.py `74dfa41a94191f31…`, cabinet.py `460e52290651aeab…`, 13 sfx WAVs.
+- Part-9 docs 4/4 missing ones WRITTEN: FASTANIM-EVALUATION (DEFER — GPU renderer fails headless; abi3 wheel installs, no rust), PYCAIRO-GIZEH-EVALUATION (ADOPTED lab plates — gizeh 1920×1080 in 0.078 s), MANIMCE-PLUGIN-EVALUATION (manim-slides ADOPTED review role — pptx export 77 KB; manim-voiceover DEFER policy), OPENTOONZ-MCP-FEASIBILITY (DEFER-CONDITIONAL — no login-free Linux binary; konkomaji source audit pass 1 clean-ish; 4-way name collision mapped).
+- NEXT: bombs chain (code ready) → birds → spray bottle → LPG → ⑨ unified engine → Step 0b stills → Pencil2D addendum docs.
+- LESSONS: /tmp = 992 MB RAM tmpfs (never frame PNGs there) · region compositing for 2 GB RAM · pipe exit codes mask python failures (run bare).

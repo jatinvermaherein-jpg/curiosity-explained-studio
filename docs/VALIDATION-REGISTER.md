@@ -583,3 +583,8 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 **Scope:** `bombs_demo.py` + `score.bombs-demo.json` — detonation MECHANISM ONLY (no construction content): hot spot → subsonic burn front → compression → shock+chemistry lock-in → 5–9 km/s wave. 22 s / 660 f. Smoke QC fixes: spark 90→150 px (phone visibility), c2 callout box 1180→1250.
 **Det:** frames-a.txt = frames-b.txt = `5bfef2948569facf…` (660 lines) — PASS. **FINAL `7d91cafefe643ae2…` 15,959,711 B** (raw `bbd8b2673d620c0d…` 15,173,741 B). QC strip `e8d4b47ee9c78a3c…` 6/6 PASS.
 **Artifacts:** /home/user/battery/bombs/{bombs-a-FINAL.mp4, bombs-a-raw.mp4, frames-a.txt, frames-b.txt, bombs-a-qc-strip.jpg}.
+
+## §AN — BIRDS FLIGHT DEMO (2026-12-20, battery 5/6)
+**Scope:** `birds_demo.py` + `score.birds-demo.json` — wing pushes air down/back → Newton lift+thrust → angle of attack (stall warning) → stroke integrates to climb+speed → soaring on thermals/ridge lift. 22 s / 660 f. Smoke fixes: `(int(...))`→1-tuple TypeError in thermal dots; bird sprites ×1.35 for phone scale.
+**Det:** frames-a.txt = frames-b.txt = `b6ade6c596d75a6f…` (660 lines) — PASS. **FINAL `44b6e4f58a082033…` 17,433,942 B** (raw `6d443ce4a2a3c979…` 17,117,828 B). QC strip `dd0d6a9e977afc98…` 6/6 PASS.
+**Artifacts:** /home/user/battery/birds/{birds-a-FINAL.mp4, birds-a-raw.mp4, frames-a.txt, frames-b.txt, birds-a-qc-strip.jpg}.

@@ -181,7 +181,7 @@ def scene_frame(i, n, b, sp):
             r = 120 + 11 * k
             x0 = 320 + r * math.cos(a0)
             y0 = 760 - 12 * k
-            d.ellipse([x0 - 7, y0 - 7, x0 + 7, y0 + 7], fill=RED + (int(150 + 80 * math.sin(a0))),)
+            d.ellipse([x0 - 7, y0 - 7, x0 + 7, y0 + 7], fill=RED + (int(150 + 80 * math.sin(a0)),))
         # ridge line
         d.polygon([(0, 820), (240, 560), (520, 700), (900, 500), (1199, 640), (1199, 899), (0, 899)],
                   fill=(222, 210, 184, 255), outline=INK + (230,))
@@ -243,9 +243,15 @@ def run(spec_path, out_dir):
     for k in range(4):
         noise[k, ..., 0] = rng.standard_normal((H, W), 'f4') * np.float32(2.1)
 
+    body = body_sprite()
+    wing = wing_sprite()
+    body = np.asarray(Image.fromarray(np.clip(body, 0, 255).astype('u1'), 'RGBA')
+                      .resize((int(body.shape[1] * 1.35), int(body.shape[0] * 1.35)), Image.LANCZOS), 'f4')
+    wing = np.asarray(Image.fromarray(np.clip(wing, 0, 255).astype('u1'), 'RGBA')
+                      .resize((int(wing.shape[1] * 1.35), int(wing.shape[0] * 1.35)), Image.LANCZOS), 'f4')
     sp = {
-        'bodypad': pad_pivot(body_sprite(), (110, 50)),
-        'wingpad': pad_pivot(wing_sprite(), (40, 20)),
+        'bodypad': pad_pivot(body, (148, 67)),
+        'wingpad': pad_pivot(wing, (54, 27)),
         'sealpad': pad_pivot(seal_sprite(), (180, 180)),
         'base_plate': paper_plate().astype('u1'),
         'base_end': endcard_base().astype('u1'),

@@ -593,3 +593,11 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 **Scope:** `spray_demo.py` + `score.spray-demo.json` — cutaway trigger sprayer: trigger=pump → pressure→speed → Rayleigh-Plateau break-up → valve refill; mist = falling spheres, evaporation=cool feel. 22 s / 660 f. Smoke: clean first pass (cutaway + break-up beat validated on sheet).
 **Det:** frames-a.txt = frames-b.txt = `444803b035fbbaf3…` (660 lines) — PASS. **FINAL `aadbb06a04057e69…` 15,014,576 B** (raw `36ddc16cea8cf269…` 13,788,502 B). QC strip `4da3630743a53ace…` 6/6 PASS.
 **Artifacts:** /home/user/battery/spray/{spray-a-FINAL.mp4, spray-a-raw.mp4, frames-a.txt, frames-b.txt, spray-a-qc-strip.jpg}.
+
+## §AP — LPG VAPOUR-CLOUD DEMO (2026-12-20, battery 7/7)
+**Scope:** `lpg_demo.py` + `score.lpg-demo.json` — mechanism-only: LPG boils at room temperature (liquid under pressure) → released gas expands hundreds of times → the cloud must reach the flammable window → one spark runs the front through the cloud; confinement piles pressure (fire→blast). 22 s / 660 f.
+**Det:** frames-a.txt = frames-b.txt = `7f7b1b40ac2beb4b…` (660 lines) — PASS. **FINAL `aef4743a2624053a…` 15,844,559 B** (raw `a31809f60f579bb6…` 15,478,107 B). QC strip `98cda71d2e8ff9f6…` 6/6 PASS.
+**Artifacts:** /home/user/battery/lpg/{lpg-a-FINAL.mp4, lpg-a-raw.mp4, frames-a.txt, frames-b.txt, lpg-a-qc-strip.jpg}.
+
+## BATTERY SUMMARY (2026-12-20) — 7/7 COMPLETE
+πr² §AG · WW1 §AH · MRI §AL · bombs §AM · birds §AN · spray §AO · LPG §AP — all det ×2 PASS + GRADED + QC 6/6. Battery = /home/user/battery/.

@@ -89,3 +89,9 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - Part-9 docs 4/4 missing ones WRITTEN: FASTANIM-EVALUATION (DEFER — GPU renderer fails headless; abi3 wheel installs, no rust), PYCAIRO-GIZEH-EVALUATION (ADOPTED lab plates — gizeh 1920×1080 in 0.078 s), MANIMCE-PLUGIN-EVALUATION (manim-slides ADOPTED review role — pptx export 77 KB; manim-voiceover DEFER policy), OPENTOONZ-MCP-FEASIBILITY (DEFER-CONDITIONAL — no login-free Linux binary; konkomaji source audit pass 1 clean-ish; 4-way name collision mapped).
 - NEXT: bombs chain (code ready) → birds → spray bottle → LPG → ⑨ unified engine → Step 0b stills → Pencil2D addendum docs.
 - LESSONS: /tmp = 992 MB RAM tmpfs (never frame PNGs there) · region compositing for 2 GB RAM · pipe exit codes mask python failures (run bare).
+
+## SESSION-2026-12-20 — DEMO BATTERY COMPLETE (7/7)
+- 2026-12-20 · **Demo battery 7/7 COMPLETE, all det ×2 PASS + GRADED + QC 6/6:** πr² `3ad7a30b…` (§AG) · WW1 `164ad7ed…` (§AH) · MRI `0a01aab5…` 17.1 MB (§AL) · bombs `7d91cafe…` 16.0 MB (§AM) · birds `44b6e4f5…` 17.4 MB (§AN) · spray `aadbb06a…` 15.0 MB (§AO) · LPG `aef4743a…` 15.8 MB (§AP). Workdirs `/home/user/battery/{mri,bombs,birds,spray,lpg}` + `/home/user/d4-slice/{pi-a,ww1-a}.mp4`.
+- Pipeline: `battery_chain.py` render ×2 → PNGS-660 gate → DET PNG manifests → glob crf17 threads=1 → `look_pass_ffmpeg` → eq sat 1.07 + unsharp crf17 bt709 → 6-grab QC strip + sha256. Memory-safe region engine (AFFINE −origin fix) on the 2-GB host; /tmp RAM-tmpfs never holds frames.
+- Part-9 toolkit docs 8/8 (`5b1e3f3`): FastAnim DEFER · Gizeh LAB-ADOPTED · manim-slides OK/voiceover deferred · OpenToonz DEFER-CONDITIONAL. Addendums pending: Pencil2D ×3.
+- NEXT: ⑨ unified engine + Step 0b stills → Pencil2D addendums → Drive uploads of FINALs (user wants links) → demo_e.py → lab-probes. GitHub live at origin/main `1384b2c`.

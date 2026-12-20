@@ -1,7 +1,14 @@
 # MEMORY — institutional memory entry point (COMPACT)
 **Rule: this file is an entry point and index, not an archive.** Details live in the linked records. Update the pointers and the "right now" block after every substantial milestone.
 
-## Right now (2026-12-16 late — synced by full doc audit)
+## Right now (2026-12-20 — DEMO BATTERY 7/7 COMPLETE; live on GitHub)
+- **Phase:** Studio engineering. Demo battery COMPLETE: πr² §AG · WW1 §AH · MRI §AL · bombs §AM · birds §AN · spray §AO · LPG §AP — every one det ×2 PASS + GRADED (look_pass_ffmpeg → crf17 → eq sat 1.07/unsharp bt709) + QC 6/6. Artifacts `/home/user/battery/` + `/home/user/d4-slice/`.
+- **Chain:** …→`0c04d0a` (docs sweep) →`5b1e3f3` (MRI + Part-9 docs) →`3f60c55` (bombs) →`cae7314` (birds + spray/LPG code) →`c90473d` (spray) →`1384b2c` (LPG, BATTERY 7/7) = origin/main.
+- **Engineering:** `battery_chain.py` (render ×2 → PNGS gate → DET manifests → glob crf17 threads=1 → look_pass_ffmpeg → eq bt709 → 6-grab QC) · memory-safe region-compositing engine for the 2-GB host (region AFFINE −origin, u1 bases, tile noise, ~0.9 s/frame) · `/tmp` = RAM tmpfs, NEVER holds frame PNGs.
+- **Remaining queue:** ⑨ unified engine + Step 0b stills → Pencil2D addendum docs ×3 (PENCIL2D-EVALUATION + PENCIL2D-MCP-SECURITY-AUDIT + Pencil2D↔OpenToonz) → Drive uploads of all FINALs (user wants links) → `demo_e.py` → `experiments/lab-probes/`.
+- **Owner-accepted doctrine unchanged:** zero-spend · 2D/2.5D (ADR-0018) · kernel scope ADR-0016/0021 · user VO never processed · only user publishes · phone-viewer priority (big shapes, first 2 s) · sound = cheapest studio upgrade · Cabinet + Sound briefs accepted (docs/briefs/).
+
+## Prior snapshot (2026-12-16 late — synced by full doc audit)
 - **Phase:** Studio development. Stage 5 CLOSED (D1+D2 accepted) · Stage 6 demos D3/D4/D5 ALL built + batteried (D3 PASSED w/ quality-compromise caveat + corrected; D4 N9 + D5 P8 owner verdicts pending). MK-7/8/9 delivered. Colab runbook done + C5 GPU tested on real T4 (lane released by owner).
 - **2026-12-16 gates sweep:** owner "all gate of mine passed" → D1–D5 ALL ACCEPTED (D3 keeps the quality/detail-compromise caveat). Stage 6 CLOSED → Stage 7 engineering STARTED ("start engineering"). SEC-1 rotation = owner-scheduled at full stability.
 - **Active:** A1 ✅ · A4 + engine v1/v2 ✅ · A5 ✅ · ⑧ integration ✅ · **A1–A3 delivery ✅ VERIFIED+MERGED** (gearcrank 21/21 + 5/5 mutations; D2 rod defect CONFIRMED → ADR-0028 owner decision PENDING) · **extended-animation directive INTAKED** (`docs/EXTENDED-ANIMATION-TOOLKIT-DIRECTIVE.md`; runbook v1 + evaluation ledger + 13 candidates registered; Part-7 assignments issued) → next ⑨ unified engine + Lab demos A–G.

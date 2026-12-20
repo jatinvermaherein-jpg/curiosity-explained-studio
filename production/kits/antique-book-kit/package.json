@@ -5,7 +5,7 @@
   "scripts": {
     "still": "remotion still src/index.ts AntiqueBook",
     "render": "remotion render src/index.ts AntiqueBook",
-    "test": "tsc src/kernel/motion-kernel.ts --outDir build/kernel --module commonjs && node src/kernel/kernel.test.mjs"
+    "test": "tsc src/kernel/motion-kernel.ts --outDir build/kernel --module commonjs --target ES2020 && node src/kernel/kernel.test.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.537",

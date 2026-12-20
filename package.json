@@ -1,0 +1,8 @@
+{
+  "name": "curiosity-explained-studio-tools",
+  "private": true,
+  "description": "Workspace-level dev tooling (declare deps used by repo-root experiments/tools so clean checkouts resolve them).",
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

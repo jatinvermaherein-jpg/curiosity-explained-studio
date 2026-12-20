@@ -7,7 +7,7 @@ _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (comm
 - ☐ **Core Motion Kernel validated across animation categories** (◐ 9/9 kernel + 36/36 mech + 28/28 hydro PASS; add D4 spatial category evidence)
 - ☐ **Unified 2D/2.5D production architecture operational** (◐ Remotion+kernel pattern proven in D1–D3; unify = sequence item ⑨)
 - ☐ **ManimCE integrated into actual production workflow** (◐ bench deterministic `d1349a6a`; production kit + MK-5b export proof assigned to Claude 1)
-- ☐ **PixiJS evaluated + adoption decision documented** (☐ A1 benchmark NOT STARTED — owner reallocated to Claude 2, both lanes now blocked; **Arena picking it up 2026-12-16**; decision = ADR entry after numbers)
+- ☑ **PixiJS evaluated + adoption decision documented** — A1 bench executed (Arena, 2026-12-16): canvas-2D ≈2.3× faster than PixiJS 8.23.0/SwiftShader on the canonical host, both lanes byte-deterministic, no fidelity advantage → **ADR-0026 DEFER PixiJS** (re-eval triggers recorded). Reports: `docs/reports/A1-PIXIJS-BENCH-REPORT.md` + `A1-PIXIJS-BENCH-REPORT-CLAUDE-1.md` (UV-accuracy probe: D1 affine 70.6-texel error → canvas-rows fix landed in studio-look Step 0).
 - ☐ **Reusable animation component library established** (☐ A5 assigned to Claude 2)
 - ☐ **Asset Foundry + image-generation workflow operational** (◐ ASoIaF pipeline proved decompose/heal/key/QA; `docs/ASSET-FOUNDRY-REGISTER.md` opened; formalise foundry ops = Lab charter §5)
 - ☐ **Animation QC + visual regression system operational** (◐ batteries + depth-audit + palette probes + determinism hashing; **MK-7/8/9 consolidation DELIVERED 2026-12-16: gate profiles d2–d5 + run-gates.py + det-harness.py — proven**; full-battery profile runs happen at each demo close)

@@ -98,3 +98,4 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 
 ## FLOW BRIDGE (2026-12-20) — design + M1 harness READY, deploy OWNER-GATED
 docs/FLOW-BRIDGE-DESIGN.md (constraints C1-C7 mapped to standing laws) + infrastructure/flow-bridge/{probe.py, server_skeleton.py}. Sandbox HTTPS egress PROVEN (npm/pip/git-push) → plan's "make-or-break" resolved; open = C1 Railway waiver + C2 spend authorization + C3 ToS risk acceptance + worker host. Nothing deployed. NEXT: owner M0 decisions → M1 deploy+probe matrix.
+- M0 recorded + PROVISION FINDING: Railway free plan exhausted ("provision limit exceeded"); Railway-hosted API+worker need PAID plan = billable → owner re-decision pending (pay vs own-machine+tunnel vs pause). New project NOT created; nothing deployed; existing project untouched.

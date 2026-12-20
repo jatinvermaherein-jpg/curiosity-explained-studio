@@ -20,6 +20,11 @@ Secret channel = the **established pattern** (same law as the existing Colab bri
   deploy host, saved by the owner into the workspace file. It is never pasted into this chat.
 - If the token leaks: rotate by regenerating on the host and rewriting the file.
 
+## 0b. M0 DECISIONS (owner, 2026-12-20) + PROVISION FINDING
+- C1 = **WAIVED for a new separate Railway service** (existing `energetic-miracle` project untouched).
+- Worker = **Railway-hosted** (owner choice) · C2-C4 = **accepted** (owner credits, automation risk known, non-commercial out stands).
+- **PROVISION FINDING (2026-12-20):** `railway init --name flow-bridge` → *"Free plan resource provision limit exceeded."* The free plan has no provisionable resources left (existing service holds the allowance). **Railway-hosted API + Railway-hosted worker both require a PAID Railway plan** (billable → needs explicit spend authorization under zero-spend). Free alternative = API + worker on owner machine behind a free tunnel (cloudflared), Google session local.
+
 ## 1. Constraint collisions with standing laws (OWNER DECISIONS REQUIRED)
 | # | Law | Collision | Resolution needed |
 |---|---|---|---|

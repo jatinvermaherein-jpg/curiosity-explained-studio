@@ -1,0 +1,1 @@
+# flow-bridge M1: stdlib only — no third-party deps (auditability).

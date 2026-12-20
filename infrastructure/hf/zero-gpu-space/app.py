@@ -13,7 +13,9 @@ import gradio as gr
 import spaces
 
 GPU_BUDGET_S = float(os.environ.get('GPU_BUDGET_S', 260))  # ~4.3 min, under the free quota
-_used = [0.0]
+_used = [0.0]  # LIMITATION (Builder Brief P1-6): process-local, resets on restart/worker
+               # swap, charged AFTER execution — cannot prevent an overrun. This is a
+               # courtesy counter, not a hard quota; the platform enforces the real one.
 
 
 def _charge(dt: float) -> None:
@@ -29,16 +31,10 @@ def _usage() -> str:
 
 @spaces.GPU
 def upscale(img):
-    t0 = time.time()
-    if img is None:
-        raise gr.Error('no image')
-    try:  # GPU upscale via diffusers (installed on Space); graceful if unavailable
-        from PIL import Image  # noqa: F401  (proof the PIL path exists)
-        # PLACEHOLDER: swap in an ESRGAN/SDXL-refiner upscale call here
-    except Exception as e:
-        raise gr.Error(f'upscale backend unavailable: {e}')
-    _charge(time.time() - t0)
-    return img, _usage()
+    # Builder Brief P1-6 (2026-12-20): this was a PLACEHOLDER that silently returned the
+    # input while CHARGING GPU quota. Honest state: NOT IMPLEMENTED — disabled, charges
+    # nothing. Swap in a real ESRGAN/SDXL-refiner call here before re-enabling.
+    raise gr.Error('upscale is NOT IMPLEMENTED (placeholder disabled 2026-12-20) — use generate().')
 
 
 @spaces.GPU

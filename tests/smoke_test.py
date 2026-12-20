@@ -45,6 +45,11 @@ def main() -> int:
                        capture_output=True, text=True, timeout=300)
     check("doctor:exit-zero", p.returncode == 0, f"exit={p.returncode}")
 
+    # kernel acceptance suites build + run clean-checkout (Builder Brief P1-4)
+    p2 = subprocess.run(["bash", str(STUDIO / "tests/run-kernel-tests.sh")],
+                        capture_output=True, text=True, timeout=900)
+    check("kernel-tests:pass", p2.returncode == 0, f"exit={p2.returncode}")
+
     # migrated engine code parses (syntax only — non-destructive)
     for rel in ["production/engine/reelforge.py", "production/engine/build_check.py",
                 "production/engine/gen-spec.py", "tools/environment_doctor.py"]:

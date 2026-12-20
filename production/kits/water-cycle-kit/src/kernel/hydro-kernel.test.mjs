@@ -1,7 +1,9 @@
-// hydro-kernel.test.mjs — compiled to CJS first: tsc hydro-kernel.ts --outDir /tmp/hydrobuild --module commonjs
+// hydro-kernel.test.mjs — build: npm test (tsc → build/kernel, CJS)
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const K = require('/tmp/hydrobuild/hydro-kernel.js');
+// kernel resolves from the kit-local build dir (clean-checkout safe; KBUILD env override)
+const KBUILD = process.env.KBUILD || new URL('../../build/kernel/', import.meta.url).pathname;
+const K = require(KBUILD + 'hydro-kernel.js');
 
 let pass = 0, fail = 0;
 const ok = (name, cond) => { if (cond) pass++; else { fail++; console.log('FAIL', name); } };

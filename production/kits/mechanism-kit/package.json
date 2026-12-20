@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "still": "remotion still src/index.ts MechanismDemo",
-    "render": "remotion render src/index.ts MechanismDemo"
+    "render": "remotion render src/index.ts MechanismDemo",
+    "test": "tsc src/kernel/mech-kernel.ts --outDir build/kernel --module commonjs && node src/kernel/mech-kernel.test.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.537",

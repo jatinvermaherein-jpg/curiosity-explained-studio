@@ -4,7 +4,9 @@
  */
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
-const K = require('/tmp/kbuild/motion-kernel.js');
+// kernel resolves from the kit-local build dir (clean-checkout safe; KBUILD env override)
+const KBUILD = process.env.KBUILD || new URL('../../build/kernel/', import.meta.url).pathname;
+const K = require(KBUILD + 'motion-kernel.js');
 
 let pass = 0, fail = 0;
 const ok = (name, cond, extra = '') => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${name} ${extra}`); cond ? pass++ : fail++; };

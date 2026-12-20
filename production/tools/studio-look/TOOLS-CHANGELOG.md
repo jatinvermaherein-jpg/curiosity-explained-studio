@@ -31,3 +31,4 @@
 - birds_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AN). spray_demo.py + lpg_demo.py + scores WRITTEN (batteries 6-7, chains pending).
 - spray_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AO).
 - lpg_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AP). DEMO BATTERY 7/7 COMPLETE.
+- step0b_stills.py battery PASS (§AS — 16 stills, paper-edge 0px, FG-moves-more 3/3). unified_demo.py chain labels fixed (330/24). unified.py + demo spec committed (§AR).

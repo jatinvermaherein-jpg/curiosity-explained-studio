@@ -399,7 +399,7 @@ Executed by Arena (lanes blocked). Harness `experiments/pixi-bench/` (shared pur
 | W6 | layer-check.mjs | positive packet **PACKET OK** (hash + 4 px border + RGBA) · negative packet (RGB, no border) **REJECTED 2 fail** — validator has teeth |
 | W7 | score-compile.py + seam_audit | 4-beat unit spec: **3 cuts, 0 dead stops** (1.2→0.96, 5.0→4.0, stillness 0) vs measured 18/18 dead stops before |
 | W8 | Fresh-agent restore test | round 1 **FAIL** (blanket *.mp4/*.wav hides 4 registry sources) → fix → round 2 **verify: PASS** (`docs/FRESH-AGENT-RESTORATION-TEST.md`) |
-| W9 | Remotion kit Step 0b (Video.tsx) | depth-group wrapper parallax + plate-edge guard + non-blank frame 0 + loud missing-asset warns applied; stills validation QUEUED (render battery next) |
+| W9 | Remotion kit Step 0b (Video.tsx) | depth-group wrapper parallax + plate-edge guard + non-blank frame 0 + loud missing-asset warns applied; **stills battery PASSED 2026-12-20 (§AS)** |
 
 ## §X. Step-2 D4 slice — Manim card in kernel camera push (2026-12-17) [Measured]
 
@@ -612,3 +612,8 @@ Link format: https://drive.google.com/file/d/<ID>/view
 **Scope:** spec-driven assembly replacing the pipeline composition table (STAGE7-8-INTegration-report ⑨). `production/engine/unified.py` (validate/audit/emit) + `production/tools/studio-look/unified_demo.py` (generic archetypes: title/chain/diagram/consequence/endcard on the region engine) + `production/specs/unified-short-demo.json`.
 **Rules enforced (fail-loud):** R1 scene bounds · R2 camera scale ≤1.6/depth · R3 seam velocity match ≤0.9 pct/s (stillness-arrival exception ≤1.6) · R4 zero speed only on still/endcard · R5 letters NEVER per-letter animate · R6 LilitaOne no π · R7 exit ≤2.0 pct/s (phone limit).
 **Evidence:** VALIDATE PASS on demo spec (seams 1.0→1.5→1.2→1.0→stillness) · NEGATIVE-TEST PASS (teleport move + per-letter + exit 9.0 rejected ×4) · program `production/registry/programs/unified-short-demo.program.json` spec_sha256 `90cf787c69b612ce…` · smoke 144 f rendered + sheet QC (chain-label overlap found → fixed width 640→330/size 30→24, re-smoke clean) · pipeline.py now loads `production/registry/compositions.json` (spec-driven comps extend the table; baselines check GREEN).
+
+## §AS — STEP 0B STILLS BATTERY: PASS (2026-12-20) — motion-review closing test
+**Scope:** REMOTION-KIT-V1-MOTION-REVIEW acceptance: stills at first/mid/last of idx 2 (A03 truck_left), 13 (A14 truck_left), 16 (A17 pull) + all 6 seam pairs + frame 0. Tool `step0b_stills.py` (4 sequence-range renders via Remotion --sequence --gl=swangle --timeout=240000 --concurrency=1; Chrome-launch timeout at default 60 s fixed by the flag).
+**Assertions (16 stills):** no-blank PASS (std 54.6–66.1; frame 0 std 54.6) · **paper-edge 0 px on every still** (was ≤59 px at idx13 pre-fix = plate-edge guard VERIFIED) · FG-moves-more 3/3 PASS (mean|Δ| fg vs plate: 28.08>8.67 · 36.85>5.85 · 21.15>8.33).
+**Artifacts:** /home/user/battery/step0b/{step0b-report.json, step0b-sheet.jpg, span-*/}. **W9 queue item CLOSED.** Note: secondary phase-correlation plate shifts on quiet texture patches are noisy (beat13 peak latched) — mean|Δ| is the primary assertion.

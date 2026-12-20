@@ -169,6 +169,8 @@ def run(out):
         d_pl = float(np.abs(np.asarray(i1.convert('RGB'), 'f4')[pl] - np.asarray(i0.convert('RGB'), 'f4')[pl]).mean())
         s_fg = shift(np.asarray(im.convert('L'), 'f4')[fg], np.asarray(i0.convert('L'), 'f4')[fg])
         s_pl = shift(np.asarray(im.convert('L'), 'f4')[pl], np.asarray(i0.convert('L'), 'f4')[pl])
+        s_fg = (int(s_fg[0]), int(s_fg[1]))
+        s_pl = (int(s_pl[0]), int(s_pl[1]))
         ok = d_fg > d_pl * 1.10
         fails += not ok
         report['beats'][bi] = {'label': label, 'fg_delta': round(d_fg, 2), 'plate_delta': round(d_pl, 2),

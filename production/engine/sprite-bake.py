@@ -1,3 +1,5 @@
+import os as _os
+PRODUCTIONS = _os.environ.get('STUDIO_PRODUCTIONS', '/home/user/productions')
 #!/usr/bin/env python3
 """v4 sprite bake (visual-agreement item 5): cut sprites from sheets -> white-key
 alpha -> CONTACT SHADOW (blur 6-14px, offset 8px lower-right, ~30%) + baked DoF
@@ -5,7 +7,7 @@ blur by layer role. Also renders the 3 count-up formula cards (STIX lockup)."""
 from PIL import Image, ImageFilter, ImageDraw, ImageFont
 import numpy as np, os
 
-A = '/home/user/productions/wrinkly-fingers/artwork'
+A = (PRODUCTIONS + '/wrinkly-fingers/artwork')
 F = '/home/user/hinglish-channel-pack-v2/tools/fonts'
 
 def key_white(im):

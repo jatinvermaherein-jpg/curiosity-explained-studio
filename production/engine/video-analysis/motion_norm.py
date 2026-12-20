@@ -1,3 +1,5 @@
+import os as _os
+GDRIVE = _os.environ.get('STUDIO_GDRIVE', '/home/user/google_drive')
 #!/usr/bin/env python3
 """Scale-invariant motion continuity.
 Fixes the flaw in the old metric: mean-abs-diff compared against a FIXED threshold
@@ -38,7 +40,7 @@ def analyse(p,fps=8,w=160,rel=REL):
 if __name__=="__main__":
     out={}
     for k,f in V.items():
-        r=analyse("/home/user/google_drive/"+f)
+        r=analyse((GDRIVE + '/')+f)
         out[k]=r
         print(f"{k:10s} longest={r['longest_run']:6.2f}s  moving={r['moving_pct']:5.1f}%  "
               f"ref={r['ref']:5.2f} thr={r['thr']:5.3f}  dur={r['dur']}s")

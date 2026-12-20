@@ -1,3 +1,5 @@
+import os as _os
+PRODUCTIONS = _os.environ.get('STUDIO_PRODUCTIONS', '/home/user/productions')
 #!/usr/bin/env python3
 """assemble.py — MK-5b assembler side (docs/REELFORGE-REMOTION-CONTRACT.md §2).
 Validates sidecar + segments (hashes, ranges, formats — FAIL LOUD on any violation),
@@ -57,7 +59,7 @@ def main():
     spec = importlib.util.spec_from_file_location('rf', Path(__file__).parent / 'reelforge.py')
     rf = importlib.util.module_from_spec(spec); spec.loader.exec_module(rf)
     vo = Path('productions/wrinkly-fingers/vo.wav')  # integration fixture (MK-5b test only)
-    if not vo.exists(): vo = Path('/home/user/productions/wrinkly-fingers/vo.wav')
+    if not vo.exists(): vo = Path((PRODUCTIONS + '/wrinkly-fingers/vo.wav'))
     mix = d / 'vo-mix.wav'
     rf.audio_mix(vo, mix, None)
     if sha256(mix) != sha256(vo): fail("audio passthrough NOT byte-identical")

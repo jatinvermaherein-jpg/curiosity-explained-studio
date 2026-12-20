@@ -1,3 +1,4 @@
+import os as _os
 #!/usr/bin/env python3
 """step0b_stills.py — Step 0b acceptance stills battery (motion-review closing test).
 
@@ -18,7 +19,8 @@ import json, os, subprocess, sys, time
 import numpy as np
 from PIL import Image
 
-KIT = '/home/user/curiosity-explained-studio/production/kits/airplane-remotion-kit'
+from pathlib import Path as _Path
+KIT = _os.environ.get('STUDIO_KIT_AIRPLANE') or str(_Path(__file__).resolve().parents[2] / 'kits/airplane-remotion-kit')
 COMP = 'AeroplaneKit'
 FPS = 30
 # (span-label, first-frame, last-frame) — covers idx2/13/16 first/mid/last + all six

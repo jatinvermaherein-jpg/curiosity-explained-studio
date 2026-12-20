@@ -1,3 +1,4 @@
+import os, shutil
 #!/usr/bin/env python3
 """tools/build_fusion.py — hybrid-engine build orchestrator (run from kit root).
 
@@ -15,7 +16,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent.parent
 DEMO = KIT / "fusion" / "remotion-demo"
 SPEC = json.loads((KIT / "fusion" / "engine" / "spec.json").read_text())
-FFMPEG = "/home/user/bin/ffmpeg"
+FFMPEG = os.environ.get("STUDIO_FFMPEG") or shutil.which("ffmpeg") or "/home/user/bin/ffmpeg"
 
 
 def sha256(p: Path) -> str:

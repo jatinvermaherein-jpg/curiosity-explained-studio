@@ -1,12 +1,14 @@
+import os as _os
+GDRIVE = _os.environ.get('STUDIO_GDRIVE', '/home/user/google_drive')
 #!/usr/bin/env python3
 """Art-zone-only motion continuity. Captions excluded, so caption motion cannot
 flatter the score. This is the honest 'is it video?' test."""
 import subprocess, numpy as np, imageio_ffmpeg, json
 FF=imageio_ffmpeg.get_ffmpeg_exe()
-V={"circle":"/home/user/google_drive/Reel 01 - Circle ka area pi r squared kyun - FINAL.mp4",
-   "microwave":"/home/user/google_drive/Reel 04 - Microwave story - V3 full REVIEW.mp4",
-   "monalisa":"/home/user/google_drive/Reel 05 - Mona Lisa theft - FINAL V3.mp4",
-   "octopus":"/home/user/google_drive/Reel 06 - Octopus - FINAL.mp4"}
+V={"circle":(GDRIVE + '/Reel 01 - Circle ka area pi r squared kyun - FINAL.mp4'),
+   "microwave":(GDRIVE + '/Reel 04 - Microwave story - V3 full REVIEW.mp4'),
+   "monalisa":(GDRIVE + '/Reel 05 - Mona Lisa theft - FINAL V3.mp4'),
+   "octopus":(GDRIVE + '/Reel 06 - Octopus - FINAL.mp4')}
 CAP=0.78  # top 78% = art, bottom 22% = caption band
 res={}
 for k,p in V.items():

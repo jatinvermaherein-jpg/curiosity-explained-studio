@@ -1,10 +1,12 @@
+import os as _os
+PRODUCTIONS = _os.environ.get('STUDIO_PRODUCTIONS', '/home/user/productions')
 #!/usr/bin/env python3
 """Card-ify diagram sprites: re-cut clean (no baked shadow) + paper backing -> opaque
 pinned-diagram cards. Staged swaps = cover trick (later card hides earlier)."""
 from PIL import Image, ImageFilter, ImageDraw
 import numpy as np
 
-A = '/home/user/productions/wrinkly-fingers/artwork'
+A = (PRODUCTIONS + '/wrinkly-fingers/artwork')
 
 def key_white(im):
     im = im.convert('RGBA')

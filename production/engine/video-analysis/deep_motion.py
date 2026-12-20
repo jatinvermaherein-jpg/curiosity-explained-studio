@@ -1,12 +1,14 @@
+import os as _os
+GDRIVE = _os.environ.get('STUDIO_GDRIVE', '/home/user/google_drive')
 #!/usr/bin/env python3
 """Why does one read as 'video' and another as 'slides'?
 Region-aware motion + true-freeze detection + motion continuity."""
 import subprocess, numpy as np, imageio_ffmpeg, json
 FF=imageio_ffmpeg.get_ffmpeg_exe()
-V={"circle":"/home/user/google_drive/Reel 01 - Circle ka area pi r squared kyun - FINAL.mp4",
-   "microwave":"/home/user/google_drive/Reel 04 - Microwave story - V3 full REVIEW.mp4",
-   "monalisa":"/home/user/google_drive/Reel 05 - Mona Lisa theft - FINAL V3.mp4",
-   "octopus":"/home/user/google_drive/Reel 06 - Octopus - FINAL.mp4"}
+V={"circle":(GDRIVE + '/Reel 01 - Circle ka area pi r squared kyun - FINAL.mp4'),
+   "microwave":(GDRIVE + '/Reel 04 - Microwave story - V3 full REVIEW.mp4'),
+   "monalisa":(GDRIVE + '/Reel 05 - Mona Lisa theft - FINAL V3.mp4'),
+   "octopus":(GDRIVE + '/Reel 06 - Octopus - FINAL.mp4')}
 
 def frames(p,fps=8,w=96,h=170):
     raw=subprocess.run([FF,"-v","error","-i",p,"-vf",f"fps={fps},scale={w}:{h}:flags=area,format=gray",

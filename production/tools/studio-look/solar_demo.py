@@ -1,3 +1,5 @@
+import os as _os
+from pathlib import Path as _Path
 #!/usr/bin/env python3
 """solar_demo.py — first full graded episode demo: "How a solar panel works" (VO-free structural demo).
 Chain: score.solar-demo.json -> score-compile.py (velocity-matched) -> this compositor (raw frames) ->
@@ -12,7 +14,10 @@ from type_layers import tag, composite_type  # STEP 2b: tag re-export kept for s
 
 W, H, SEED = 1920, 1080, 1914
 F = 30
-FONT_DIR = '/home/user/.local/share/fonts'
+FONT_DIR = next((d for d in (_os.environ.get('STUDIO_FONTS'),
+    str(_Path(__file__).resolve().parents[2] / 'kits/airplane-remotion-kit/public/fonts'),
+    str(_Path.home() / '.local/share/fonts'), '/home/user/.local/share/fonts')
+    if d and _os.path.isfile(_os.path.join(d, 'LilitaOne-Regular.ttf'))), '/home/user/.local/share/fonts')
 
 
 def vpos(u, knots):

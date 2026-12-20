@@ -1,3 +1,5 @@
+import os as _os
+D4SLICE = _os.environ.get('STUDIO_D4_SLICE', '/home/user/d4-slice')
 #!/usr/bin/env python3
 """motion_demo.py — motion-review items 5-8 proof reel (CGD-3).
 Beats: M1 zoom-through · M2 counter-cut · M3 motion blur (sub-frame taps) ·
@@ -22,7 +24,7 @@ def eased(u):
 
 def main(out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    solar = Image.open('/home/user/d4-slice/solar-card.png').convert('RGBA')
+    solar = Image.open((D4SLICE + '/solar-card.png')).convert('RGBA')
     ch = int(H * 0.52)
     cw = int(ch * solar.size[0] / solar.size[1])
     solar = solar.resize((cw, ch), Image.BICUBIC)
@@ -33,8 +35,8 @@ def main(out_dir):
         efiles[min(len(efiles) - 1, max(0, i))])
     plate_rgba = np.dstack([paper_plate(), np.full((H, W), 255, 'f4')])
     plate = Image.fromarray(np.clip(plate_rgba, 0, 255).astype('u1'))
-    desk = Image.open('/home/user/d4-slice/desk-fg.png').convert('RGBA').resize((W, 220), Image.BICUBIC) \
-        if os.path.exists('/home/user/d4-slice/desk-fg.png') else None
+    desk = Image.open((D4SLICE + '/desk-fg.png')).convert('RGBA').resize((W, 220), Image.BICUBIC) \
+        if os.path.exists((D4SLICE + '/desk-fg.png')) else None
 
     # STEP 2b: tags come from score.motion-demo.json layers[] (score-only placements)
     _score_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(

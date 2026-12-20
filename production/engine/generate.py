@@ -146,6 +146,13 @@ def make_concept(seed, lens, n):
     return concept
 
 def load():
+    if not SEEDS.exists():
+        raise SystemExit(
+            f"generate.py: seed bank missing: {SEEDS}\n"
+            "  Provide data/seeds.csv (DictReader columns: id, title, core_mystery, status, region, ...)\n"
+            "  and optionally data/hooks.csv (seed_id, hook_hinglish, story_line_hinglish).\n"
+            "  The original data files were lost outside the repo — restore from the Drive memory\n"
+            "  snapshot or supply a fresh seed bank. This tool will not invent seeds.")
     with open(SEEDS, newline="", encoding="utf-8") as f:
         seeds = list(csv.DictReader(f))
     hooks = {}

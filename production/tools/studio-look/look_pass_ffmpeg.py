@@ -1,3 +1,4 @@
+import os, shutil
 #!/usr/bin/env python3
 """look_pass_ffmpeg.py — cheap full-video grade: the STUDIO-LOOK look pass rebuilt as one FFmpeg
 filtergraph (brief Step 3: vignette, filmic curve, noise grain, gblur halation, rgbashift
@@ -29,7 +30,7 @@ if __name__ == '__main__':
     a = sys.argv
     src, dst = a[1], a[2]
     seed = int(a[a.index('--seed') + 1]) if '--seed' in a else 1914
-    cmd = ['/home/user/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', src,
+    cmd = [os.environ.get('STUDIO_FFMPEG') or shutil.which('ffmpeg') or '/home/user/bin/ffmpeg', '-y', '-loglevel', 'error', '-i', src,
            '-filter_complex_threads', '1', '-filter_complex', graph(seed),
            '-map', '[out]', '-c:v', 'libx264', '-crf', '17', '-threads', '1',
            '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',

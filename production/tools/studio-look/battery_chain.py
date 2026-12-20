@@ -23,7 +23,7 @@ import subprocess
 import sys
 import shutil
 
-FFMPEG = '/home/user/bin/ffmpeg'
+FFMPEG = os.environ.get("STUDIO_FFMPEG") or shutil.which("ffmpeg") or "/home/user/bin/ffmpeg"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

@@ -18,7 +18,8 @@ SAGE = (86, 108, 91)
 BRASS = (184, 137, 58)
 WOOD_A, WOOD_B = (112, 73, 42), (84, 54, 30)
 LABEL = (241, 231, 206)
-F = '/home/user/curiosity-explained-studio/production/kits/airplane-remotion-kit/public/fonts/'
+from pathlib import Path as _Path
+F = str(_Path(__file__).resolve().parents[2] / 'kits/airplane-remotion-kit/public/fonts') + '/'
 FONTS = {
     'title': F + 'LilitaOne-Regular.ttf',
     'sans': F + 'Manrope.ttf',

@@ -13,3 +13,6 @@ for kit in antique-book-kit airplane-remotion-kit mechanism-kit valley-kit water
   (cd "$d" && npm ci --no-audit --no-fund)
 done
 echo "ALL KIT DEPS INSTALLED"
+# mirror frozen manim segments into the fusion demo's public dir (Brief P2-10)
+mkdir -p production/kits/manim-science-kit/fusion/remotion-demo/public/segments
+cp -f production/kits/manim-science-kit/segments/*.mp4 production/kits/manim-science-kit/fusion/remotion-demo/public/segments/

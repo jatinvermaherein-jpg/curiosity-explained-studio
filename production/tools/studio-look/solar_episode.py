@@ -1,3 +1,5 @@
+import os as _os
+D4SLICE = _os.environ.get('STUDIO_D4_SLICE', '/home/user/d4-slice')
 #!/usr/bin/env python3
 """solar_episode.py — v2 PARTS+ASSEMBLY "How a Solar Panel Works" episode (72 s / 2160 f @ 30).
 
@@ -126,8 +128,8 @@ def main(out_dir, probe=False):
     plate_rgba = np.dstack([paper_plate(), np.full((H, W), 255, 'f4')])
     plate = Image.fromarray(np.clip(plate_rgba, 0, 255).astype('u1'))
     desk = Image.fromarray(np.asarray(
-        Image.open('/home/user/d4-slice/desk-fg.png').convert('RGBA').resize((W, 220), Image.BICUBIC), 'f4')) \
-        if os.path.exists('/home/user/d4-slice/desk-fg.png') else None
+        Image.open((D4SLICE + '/desk-fg.png')).convert('RGBA').resize((W, 220), Image.BICUBIC), 'f4')) \
+        if os.path.exists((D4SLICE + '/desk-fg.png')) else None
 
     T = lambda txt, w, h, f, s: tag(txt, w, h, f, s)
     t_title = T('HOW A SOLAR PANEL WORKS', 1080, 130, 'LilitaOne-Regular.ttf', 62)

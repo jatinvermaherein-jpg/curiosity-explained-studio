@@ -9,8 +9,8 @@ Usage: python3 render_scene.py <ClassName> <segment-name>
 import glob, hashlib, json, os, resource, shutil, subprocess, sys, time
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MANIM = '/home/user/.manim-tools/bin/manim'
-FFMPEG = '/home/user/bin/ffmpeg'
+MANIM = os.environ.get("STUDIO_MANIM") or shutil.which("manim") or "/home/user/.manim-tools/bin/manim"
+FFMPEG = os.environ.get("STUDIO_FFMPEG") or shutil.which("ffmpeg") or "/home/user/bin/ffmpeg"
 SCENES = os.path.join(KIT, 'scenes', 'science_scenes.py')
 MEDIA = os.path.join(KIT, 'media')
 SEG = os.path.join(KIT, 'segments')

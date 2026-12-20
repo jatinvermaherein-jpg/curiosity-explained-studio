@@ -1,3 +1,5 @@
+import os as _os
+PRODUCTIONS = _os.environ.get('STUDIO_PRODUCTIONS', '/home/user/productions')
 #!/usr/bin/env python3
 """§19 plate blend: torn-edge masks + paper-texture multiply 0.30 + Color 0.92
 + warm multiply 0.22 + soft ellipse vignette + alpha blur 2.2 (photo printed
@@ -5,9 +7,9 @@ INTO the book page). Also builds B-roll cards, copies props, pins elara."""
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageEnhance, ImageOps
 import numpy as np, random, os, shutil
 
-SRC = '/home/user/productions/wrinkly-fingers/plates'
-DST = '/home/user/productions/wrinkly-fingers/artwork'
-KIT = '/home/user/productions/reference/shared-kit/kit'
+SRC = (PRODUCTIONS + '/wrinkly-fingers/plates')
+DST = (PRODUCTIONS + '/wrinkly-fingers/artwork')
+KIT = (PRODUCTIONS + '/reference/shared-kit/kit')
 os.makedirs(DST, exist_ok=True)
 paper = Image.open(f'{KIT}/PAPER-book.jpg').convert('RGB')
 
@@ -94,7 +96,7 @@ print('props copied')
 
 # elara spritesheet -> both mascot lookup paths
 el = '/home/user/hinglish-channel-pack-v2/knowledge/reference-pipeline/fourth-video/shared/elara/spritesheet.webp'
-for d in ['/home/user/productions/wrinkly-fingers/shared/elara',
+for d in [(PRODUCTIONS + '/wrinkly-fingers/shared/elara'),
           '/home/user/hinglish-channel-pack-v2/tools/elara']:
     os.makedirs(d, exist_ok=True)
     shutil.copy(el, f'{d}/spritesheet.webp')

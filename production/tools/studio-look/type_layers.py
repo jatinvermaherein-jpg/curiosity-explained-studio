@@ -1,3 +1,5 @@
+import os as _os
+from pathlib import Path as _Path
 #!/usr/bin/env python3
 """type_layers.py — STEP 2b first-class TYPE LAYERS (STUDIO-LOOK).
 Type/tags become scored layers instead of per-demo hardcoded placements.
@@ -16,7 +18,10 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-FONT_DIR = '/home/user/.local/share/fonts'
+FONT_DIR = next((d for d in (_os.environ.get('STUDIO_FONTS'),
+    str(_Path(__file__).resolve().parents[2] / 'kits/airplane-remotion-kit/public/fonts'),
+    str(_Path.home() / '.local/share/fonts'), '/home/user/.local/share/fonts')
+    if d and _os.path.isfile(_os.path.join(d, 'LilitaOne-Regular.ttf'))), '/home/user/.local/share/fonts')
 PINNED_FONTS = ('LilitaOne-Regular.ttf', 'Manrope.ttf')
 
 

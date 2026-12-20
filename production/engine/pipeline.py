@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 REG = ROOT / "production" / "registry"
 ASSETS = json.loads((REG / "assets.json").read_text())
 BASELINES = REG / "baselines.json"
-FFMPEG = "/home/user/bin/ffmpeg"
+import os, shutil
+FFMPEG = os.environ.get("STUDIO_FFMPEG") or shutil.which("ffmpeg") or "/home/user/bin/ffmpeg"
 
 COMPOSITIONS = {
     "science-program-v2": {
@@ -92,6 +93,26 @@ def render(comp_id: str) -> None:
     c = COMPOSITIONS[comp_id]
     out = ROOT / c["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
+    if c.get("kind") == "python-unified" or c.get("program"):
+        # ⑨ dispatch (Builder Brief P2-10): python-unified comps render through the
+        # studio-look battery chain — render x2 + PNG-manifest DET gate (byte-identical
+        # frames, stronger than mp4-level) + grade + QC strip, all inside battery_chain.
+        spec = ROOT / c["spec"] if c.get("spec") else ROOT / c["program"]
+        workdir = ROOT / "production" / "out" / f"{comp_id}-chain"
+        workdir.mkdir(parents=True, exist_ok=True)
+        cmd = [sys.executable, str(ROOT / "production/tools/studio-look/battery_chain.py"),
+               str(ROOT / "production/tools/studio-look/unified_demo.py"), str(spec),
+               str(workdir), comp_id]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        print(r.stdout[-2000:])
+        if r.returncode != 0:
+            print(r.stderr[-1500:])
+            sys.exit(f"render failed: {comp_id}")
+        import shutil as _sh
+        _sh.copyfile(workdir / f"{comp_id}-FINAL.mp4", out)
+        print(f"det x2 gate: PNG manifests identical ({workdir}/frames-a.txt == frames-b.txt)")
+        print(f"output sha256: {sha256(out)}")
+        return
     base = ["node_modules/.bin/remotion", "render", c["entry"], c["comp"], str(out),
             "--crf=17", "--timeout=90000"]
     shas = []

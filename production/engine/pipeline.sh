@@ -2,9 +2,9 @@
 # wrinkly-fingers v3 STYLE 2.0 pipeline: render -> grade+sub -> QC -> gate
 set -x
 export PATH=/home/user/bin:$PATH PYTHONPATH=/home/user/.pydeps
-cd /home/user/productions/wrinkly-fingers
+cd "${STUDIO_PRODUCTIONS:-/home/user/productions}/wrinkly-fingers"
 FF=/home/user/bin/ffmpeg
-KIT=/home/user/productions/reference/shared-kit
+KIT="${STUDIO_PRODUCTIONS:-/home/user/productions}/reference/shared-kit"
 
 echo "=== 1. RENDER (reelforge circle mode) ==="
 python3 /home/user/hinglish-channel-pack-v2/tools/reelforge.py build-spec.json vo.wav render-base.mp4 --no-loudnorm || exit 1

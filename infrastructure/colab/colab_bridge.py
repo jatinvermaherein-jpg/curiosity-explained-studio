@@ -27,8 +27,8 @@ JOB_TIMEOUT_S = 3300  # stay under Colab's limits; resume = re-drop the job
 JOBS = {
     'health': 'echo bridge-ok; date -Is; nvidia-smi -L 2>/dev/null || echo no-gpu; python3 -V',
     'gpu-info': 'python3 -c "import torch;print(torch.cuda.get_device_name(0));print(torch.cuda.get_device_properties(0))"',
-    'transcribe': 'echo PLACEHOLDER: paste faster-whisper batch command here',
-    'render-segment': 'echo PLACEHOLDER: paste remotion segment command here',
+    'transcribe': 'echo "NOT IMPLEMENTED (Builder Brief P2-10): paste faster-whisper batch command here" >&2; exit 1',
+    'render-segment': 'echo "NOT IMPLEMENTED (Builder Brief P2-10): paste remotion segment command here" >&2; exit 1',
 }
 
 

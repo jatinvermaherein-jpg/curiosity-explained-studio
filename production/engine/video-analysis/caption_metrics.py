@@ -1,3 +1,5 @@
+import os as _os
+GDRIVE = _os.environ.get('STUDIO_GDRIVE', '/home/user/google_drive')
 #!/usr/bin/env python3
 """Caption-plate metrics. The plate is found as the DARK BAR in the bottom 25%
 (verified against extracted frames: all four reels use a dark caption plate).
@@ -20,7 +22,7 @@ def load(p,fps=4):
 
 out={}
 for k,f in V.items():
-    g,fps,(fw,fh)=load("/home/user/google_drive/"+f); n,H,Wd=g.shape
+    g,fps,(fw,fh)=load((GDRIVE + '/')+f); n,H,Wd=g.shape
     lo=int(H*0.75)
     # per-frame: rows in bottom 25% darker than 110 = caption plate
     rowsets=[]

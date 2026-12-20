@@ -8,7 +8,8 @@ Generic scene archetypes on the memory-safe region engine (ADR-0018, 2D/2.5D):
   consequence  expanding rings / wave fronts + stacked labels
   endcard      seal + title/sub (stillness — camera speed 0)
 
-Usage: python3 unified_demo.py <spec.json> <out-dir>   (f%04d.png per frame)
+Usage: python3 unified_demo.py <spec.json|program.json> <out-dir>   (f%04d.png per frame)
+Accepts the short-spec OR the unified.py-emitted program (key-compatible).
 Deterministic (seed from spec). Types via type_layers; plates via d4_slice.
 """
 import gc, json, math, os, sys, time
@@ -192,7 +193,7 @@ def run(spec_path, out_dir):
     t0 = time.time()
     fi = 0
     for scene in spec['scenes']:
-        n = int(round(scene['dur_s'] * spec['fps']))
+        n = int(round(scene['dur_s'] * spec.get('fps', 30)))
         for i in range(n):
             fr, cs, cx = scene_frame(i, n, scene, sp, spec)
             fr *= vig

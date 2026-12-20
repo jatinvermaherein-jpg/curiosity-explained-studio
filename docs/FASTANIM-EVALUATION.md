@@ -18,7 +18,7 @@
 | Canonical usage (PyPI README) | `title = s.add(text(...)); s.play(write(title))` — `s.add()` returns the animatable handle. Hand-written usage that passes factory output straight to `fade_in()` raises `not an instance of 'Mobject'` — **usage error, not an engine defect** (recorded to prevent re-litigating). |
 
 ## Representative demo
-`experiments/lab-probes/demo_e.py` (text + circle + `write/create/rotate/transform_diff`) — scripted, deterministic, ready to re-run on a GPU host. Probe artifacts: `demo-e.mp4` (261 B — the failure evidence), `demo-e-error.txt`, `fastanim-api.txt`.
+`experiments/lab-probes/demo_e.py` (text + circle + `write/create/rotate/transform_diff`) — **rebuilt 2026-12-20** from the canonical usage above (original source lost to /tmp wipe; DECISION: rebuild-and-reprobe over restore-point, since the doc spec was complete). Reprobe on this host reproduced the failure signature exactly: `demo-e.mp4` = **261 bytes** (zero-frame container), `python -m fastanim render` rc=1 with traceback → `demo-e-error.txt`. Ready to re-run on a GPU host.
 
 ## Recommendation
 1. **Engine routing:** ManimCE remains the PRODUCTION-APPROVED 2D canvas; FastAnim = **LAB ONLY (deferred)** per runbook vocabulary. Do not install in the stable engine set.

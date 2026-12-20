@@ -1,1 +1,13 @@
-'Shape' object is not an instance of 'Mobject' | 'Shape' object is not an instance of 'Mobject'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/labvenv/lib/python3.13/site-packages/fastanim/__main__.py", line 93, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/labvenv/lib/python3.13/site-packages/fastanim/__main__.py", line 71, in main
+    s.render(args.output, quality=args.quality, section=args.section)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "demo_e.py", line 16, in demo
+    c = s.add(circle())
+              ~~~~~~^^
+TypeError: circle() missing 1 required positional argument: 'radius'

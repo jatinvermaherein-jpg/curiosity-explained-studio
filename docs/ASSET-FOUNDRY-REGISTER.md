@@ -100,3 +100,13 @@ Source: gpt-image-2 via Arena generate_image (approved) · same identity/law as 
 | AF-035 | production/asset-foundry/solar/parts/heat-phonon.png | `bd6addc0f75fcec7b6b61d8652c92aa7378bfeb318a48e43d0e8bd7e62907334` | 1536×1024 | 3209419 | S4 heat-loss accent | keyed; shimmer overlay |
 | AF-036 | production/asset-foundry/solar/parts/silicon-ingot.png | `8ddae2399e1892d0837eccdcf36882fd68982578a14e5ea4ca3495c9a998acca` | 1024×1536 | 3294670 | S2/S3 crystal-growth beat (ingot→wafer) | keyed; rigid |
 | AF-037 | production/asset-foundry/solar/parts/led-bulb.png | `c402ab5d66b1fa4e207f66b956f1dd927d9dbccd9648d0c0c9a11cfe5d7d3ccc` | 1024×1536 | 3367756 | S13 bulb payoff | keyed; glow accent |
+
+## COIN-SHORT-2026-12 (2026-12-20, gpt-image-2 via Arena generate_image, sha256-before-register ✓, provenance: AI-generated studio-owned)
+| AF-038 | production/assets/coin-short-2026-12/plate_workbench.png | `14f9eb6843e44e78b7e61a58a9d89766096628ffefdc8ea3961c605a71c934f2` | 1024x1536 | 4273286 | coin-short S1-S7 PLATE (depth 0.85) | engraved workbench, blank center page; cover-fit 9:16 |
+| AF-039 | production/assets/coin-short-2026-12/drawer_open.png | `c8d755aef5b6d9c6528930a4ab19d4c6adf18e4425fb8587ff624167d5a2029e` | 1536x1024 | 2725378 | coin-short S1/S8 PROP cabinet drawer | white-key cut-out + drop shadow; branding opener/closer |
+| AF-040 | production/assets/coin-short-2026-12/velvet_bed.png | `156c6deefe8c097b7f53e3a57309a80df9372784839a61264e1b1049b1c5e696` | 1536x1024 | 2877599 | coin-short S1 PROP velvet insert | white-key cut-out |
+| AF-041 | production/assets/coin-short-2026-12/coin_spin.png | `481dd21a2aacb409a6906ee8a8fa0039a9faf4c75d8ec371cf45fb11400edd2e` | 1254x1254 | 2289134 | coin-short S1/S2 MECH spin state | white-key; red rim glint |
+| AF-042 | production/assets/coin-short-2026-12/coin_wobble.png | `6a82462729e79b810e76541355d56c66f3ad3722f6f597afe587a0d7262c6a24` | 1254x1254 | 1831660 | coin-short S3/S4 MECH wobble state | white-key |
+| AF-043 | production/assets/coin-short-2026-12/coin_roll.png | `0dab03d33ea9ae5c66b6e8ff558d93e0678aa9fd638a7833e0dfeea84f8f7792` | 1536x1024 | 1107382 | coin-short S5 MECH edge-roll state | white-key |
+| AF-044 | production/assets/coin-short-2026-12/coin_rest.png | `251e72dba725447cd751c8ccc4921caf60251bd836d963836188eb9a4d310f90` | 1254x1254 | 1996431 | coin-short S6/S7 MECH at-rest state | white-key |
+| AF-045 | production/assets/coin-short-2026-12/wax_seal.png | `8faee8c9a2cfc7ddfc0eeaa96df80987e4c1dc87589319cf0188ddd23fe3365a` | 1254x1254 | 2788084 | coin-short S8 seal endcard | white-key; red wax = stamp action |

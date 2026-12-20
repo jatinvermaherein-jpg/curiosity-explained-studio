@@ -2,25 +2,81 @@
   "short_version": 1,
   "id": "coin-short-2026-12",
   "fps": 30,
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "seed": 20261220,
   "scenes": [
     {
       "id": "S1-hook",
       "archetype": "title",
       "dur_s": 5.0,
-      "camera": { "move": "hold_then_push", "from": [1.0, 0.0], "to": [1.35, 0.0] },
-      "art": { "hero": "coin_spin", "props": ["drawer_open", "velvet_bed"], "red": "coin_edge_glint" },
+      "camera": {
+        "move": "hold_then_push",
+        "from": [
+          1.0,
+          0.0
+        ],
+        "to": [
+          1.35,
+          0.0
+        ]
+      },
+      "art": {
+        "hero": "coin_spin",
+        "props": [
+          "drawer_open",
+          "velvet_bed"
+        ],
+        "red": "coin_edge_glint"
+      },
       "type": [
         {
-          "text": "YEH SIKKA GIRNE WALA HAI.",
+          "text": "YEH SIKKA",
           "font": "LilitaOne-Regular.ttf",
-          "size_px": 88,
-          "box": [80, 300, 920, 220],
+          "size_px": 84,
+          "box": [
+            90,
+            240,
+            900,
+            170
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.36, "dur": 0.3 }
+          "in": {
+            "u": 0.36,
+            "dur": 0.3
+          }
+        },
+        {
+          "text": "GIRNE WALA HAI.",
+          "font": "LilitaOne-Regular.ttf",
+          "size_px": 84,
+          "box": [
+            70,
+            415,
+            940,
+            170
+          ],
+          "fill": "#3A2818",
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
+          "border_px": 3,
+          "in": {
+            "u": 0.42,
+            "dur": 0.3
+          }
         }
       ],
       "entry_speed_pct_s": 1.2,
@@ -30,28 +86,70 @@
       "id": "S2-question",
       "archetype": "title",
       "dur_s": 5.0,
-      "camera": { "move": "drift", "from": [1.35, 0.0], "to": [1.3, -0.5] },
-      "art": { "hero": "coin_wobble", "props": ["tilt_arc"], "red": "wobble_axis" },
+      "camera": {
+        "move": "drift",
+        "from": [
+          1.35,
+          0.0
+        ],
+        "to": [
+          1.3,
+          -0.5
+        ]
+      },
+      "art": {
+        "hero": "coin_wobble",
+        "props": [
+          "tilt_arc"
+        ],
+        "red": "wobble_axis"
+      },
       "type": [
         {
           "text": "PAR AKHIR KYUN?",
           "font": "LilitaOne-Regular.ttf",
-          "size_px": 96,
-          "box": [100, 760, 880, 180],
+          "size_px": 92,
+          "box": [
+            80,
+            700,
+            920,
+            175
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.25, "dur": 0.3 }
+          "in": {
+            "u": 0.25,
+            "dur": 0.3
+          }
         },
         {
-          "text": "THE FALL IS NOT THE MYSTERY — THE SOUND IS.",
+          "text": "THE FALL IS NOT THE MYSTERY.",
           "font": "Manrope.ttf",
-          "size_px": 40,
-          "box": [90, 1580, 900, 70],
+          "size_px": 34,
+          "box": [
+            90,
+            1585,
+            900,
+            62
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.5, "dur": 0.15 }
+          "in": {
+            "u": 0.5,
+            "dur": 0.15
+          }
         }
       ],
       "entry_speed_pct_s": 0.9,
@@ -61,28 +159,94 @@
       "id": "S3-energy",
       "archetype": "diagram",
       "dur_s": 8.5,
-      "camera": { "move": "truck_left", "from": [1.25, 0.8], "to": [1.25, -0.8] },
-      "art": { "hero": "coin_rings", "rings": 4, "props": ["cross_section_chip"], "red": "energy_rings" },
+      "camera": {
+        "move": "truck_left",
+        "from": [
+          1.25,
+          0.8
+        ],
+        "to": [
+          1.25,
+          -0.8
+        ]
+      },
+      "art": {
+        "hero": "coin_rings",
+        "rings": 4,
+        "props": [
+          "cross_section_chip"
+        ],
+        "red": "energy_rings"
+      },
       "type": [
         {
-          "text": "ENERGY KAHIN JA RAHI HAI.",
+          "text": "ENERGY KAHIN",
           "font": "LilitaOne-Regular.ttf",
-          "size_px": 72,
-          "box": [90, 280, 900, 180],
+          "size_px": 76,
+          "box": [
+            90,
+            240,
+            900,
+            150
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.15, "dur": 0.3 }
+          "in": {
+            "u": 0.15,
+            "dur": 0.3
+          }
         },
         {
-          "text": "RING → SOUND + HEAT",
+          "text": "JA RAHI HAI.",
+          "font": "LilitaOne-Regular.ttf",
+          "size_px": 76,
+          "box": [
+            90,
+            392,
+            900,
+            150
+          ],
+          "fill": "#3A2818",
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
+          "border_px": 3,
+          "in": {
+            "u": 0.2,
+            "dur": 0.3
+          }
+        },
+        {
+          "text": "RING -> SOUND + HEAT",
           "font": "Manrope.ttf",
           "size_px": 40,
-          "box": [90, 1580, 900, 70],
+          "box": [
+            90,
+            1585,
+            900,
+            62
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.4, "dur": 0.15 }
+          "in": {
+            "u": 0.4,
+            "dur": 0.15
+          }
         }
       ],
       "entry_speed_pct_s": 0.8,
@@ -92,18 +256,71 @@
       "id": "S4-trade",
       "archetype": "diagram",
       "dur_s": 8.5,
-      "camera": { "move": "push_in", "from": [1.25, 0.0], "to": [1.5, 0.0] },
-      "art": { "hero": "coin_precession", "dashed_arc": true, "props": ["height_marks"], "red": "trade_arrow" },
+      "camera": {
+        "move": "push_in",
+        "from": [
+          1.25,
+          0.0
+        ],
+        "to": [
+          1.5,
+          0.0
+        ]
+      },
+      "art": {
+        "hero": "coin_precession",
+        "dashed_arc": true,
+        "props": [
+          "height_marks"
+        ],
+        "red": "trade_arrow"
+      },
       "type": [
         {
-          "text": "JITNA JHUKTA HAI, UTNA TEZ DOLTA HAI.",
+          "text": "JITNA JHUKTA HAI,",
           "font": "LilitaOne-Regular.ttf",
-          "size_px": 64,
-          "box": [90, 300, 900, 260],
+          "size_px": 62,
+          "box": [
+            70,
+            250,
+            940,
+            130
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.2, "dur": 0.3 }
+          "in": {
+            "u": 0.2,
+            "dur": 0.3
+          }
+        },
+        {
+          "text": "UTNA TEZ DOLTA HAI.",
+          "font": "LilitaOne-Regular.ttf",
+          "size_px": 62,
+          "box": [
+            70,
+            385,
+            940,
+            130
+          ],
+          "fill": "#3A2818",
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
+          "border_px": 3,
+          "in": {
+            "u": 0.26,
+            "dur": 0.3
+          }
         }
       ],
       "entry_speed_pct_s": 1.3,
@@ -113,18 +330,47 @@
       "id": "S5-roll",
       "archetype": "consequence",
       "dur_s": 5.5,
-      "camera": { "move": "truck_right", "from": [1.5, -0.5], "to": [1.42, 0.7] },
-      "art": { "hero": "coin_roll", "props": ["table_edge"], "red": "roll_path" },
+      "camera": {
+        "move": "truck_right",
+        "from": [
+          1.5,
+          -0.5
+        ],
+        "to": [
+          1.42,
+          0.7
+        ]
+      },
+      "art": {
+        "hero": "coin_roll",
+        "props": [
+          "table_edge"
+        ],
+        "red": "roll_path"
+      },
       "type": [
         {
           "text": "AAKHRI DAUD.",
           "font": "LilitaOne-Regular.ttf",
           "size_px": 80,
-          "box": [90, 280, 900, 160],
+          "box": [
+            90,
+            260,
+            900,
+            160
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.3, "dur": 0.3 }
+          "in": {
+            "u": 0.3,
+            "dur": 0.3
+          }
         }
       ],
       "entry_speed_pct_s": 1.7,
@@ -134,18 +380,45 @@
       "id": "S6-still",
       "archetype": "title",
       "dur_s": 2.5,
-      "camera": { "move": "still", "from": [1.42, 0.7], "to": [1.42, 0.7] },
-      "art": { "hero": "coin_hum", "props": [], "red": "hum_ring" },
+      "camera": {
+        "move": "still",
+        "from": [
+          1.42,
+          0.7
+        ],
+        "to": [
+          1.42,
+          0.7
+        ]
+      },
+      "art": {
+        "hero": "coin_hum",
+        "props": [],
+        "red": "hum_ring"
+      },
       "type": [
         {
           "text": "SUNO.",
           "font": "LilitaOne-Regular.ttf",
           "size_px": 120,
-          "box": [240, 840, 600, 200],
+          "box": [
+            240,
+            840,
+            600,
+            200
+          ],
           "fill": "#AD4032",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.15, "dur": 0.2 }
+          "in": {
+            "u": 0.15,
+            "dur": 0.2
+          }
         }
       ],
       "entry_speed_pct_s": 0.0,
@@ -155,28 +428,93 @@
       "id": "S7-payoff",
       "archetype": "consequence",
       "dur_s": 5.0,
-      "camera": { "move": "hold_then_push", "from": [1.42, 0.7], "to": [1.55, 0.3] },
-      "art": { "hero": "coin_impact", "props": ["table_edge"], "red": "impact_ring" },
+      "camera": {
+        "move": "hold_then_push",
+        "from": [
+          1.42,
+          0.7
+        ],
+        "to": [
+          1.55,
+          0.3
+        ]
+      },
+      "art": {
+        "hero": "coin_impact",
+        "props": [
+          "table_edge"
+        ],
+        "red": "impact_ring"
+      },
       "type": [
         {
-          "text": "WOH AWAAZ COUNTDOWN HAI.",
+          "text": "WOH AWAAZ",
           "font": "LilitaOne-Regular.ttf",
-          "size_px": 72,
-          "box": [90, 700, 900, 240],
+          "size_px": 74,
+          "box": [
+            90,
+            660,
+            900,
+            150
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.25, "dur": 0.3 }
+          "in": {
+            "u": 0.25,
+            "dur": 0.3
+          }
+        },
+        {
+          "text": "COUNTDOWN HAI.",
+          "font": "LilitaOne-Regular.ttf",
+          "size_px": 74,
+          "box": [
+            80,
+            815,
+            920,
+            150
+          ],
+          "fill": "#3A2818",
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
+          "border_px": 3,
+          "in": {
+            "u": 0.3,
+            "dur": 0.3
+          }
         },
         {
           "text": "the hum rises as the coin falls.",
-          "font": "DMSerifItalic.ttf",
-          "size_px": 48,
-          "box": [90, 1120, 900, 90],
-          "fill": "#566C5B",
-          "bg": [244, 236, 214, 220],
-          "border_px": 2,
-          "in": { "u": 0.55, "dur": 0.15 }
+          "font": "Manrope.ttf",
+          "size_px": 42,
+          "box": [
+            90,
+            1120,
+            900,
+            80
+          ],
+          "fill": "#3A2818",
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
+          "border_px": 3,
+          "in": {
+            "u": 0.55,
+            "dur": 0.15
+          }
         }
       ],
       "entry_speed_pct_s": 0.0,
@@ -186,28 +524,71 @@
       "id": "S8-seal",
       "archetype": "endcard",
       "dur_s": 5.5,
-      "camera": { "move": "pull_out", "from": [1.3, 0.0], "to": [1.0, 0.0] },
-      "art": { "hero": "wax_seal", "props": ["drawer_close", "stamp"], "red": "seal_wax" },
+      "camera": {
+        "move": "static",
+        "from": [
+          1.15,
+          0.0
+        ],
+        "to": [
+          1.15,
+          0.0
+        ]
+      },
+      "art": {
+        "hero": "wax_seal",
+        "props": [
+          "drawer_close",
+          "stamp"
+        ],
+        "red": "seal_wax"
+      },
       "type": [
         {
           "text": "CURIOSITY EXPLAINED",
           "font": "LilitaOne-Regular.ttf",
           "size_px": 64,
-          "box": [140, 1500, 800, 120],
+          "box": [
+            140,
+            1500,
+            800,
+            120
+          ],
           "fill": "#3A2818",
-          "bg": [244, 236, 214, 232],
+          "bg": [
+            244,
+            236,
+            214,
+            232
+          ],
           "border_px": 3,
-          "in": { "u": 0.35, "dur": 0.3 }
+          "in": {
+            "u": 0.35,
+            "dur": 0.3
+          }
         },
         {
-          "text": "SUNO — GIRNE SE PEHLE.",
+          "text": "SUNO \u2014 GIRNE SE PEHLE.",
           "font": "Manrope.ttf",
           "size_px": 40,
-          "box": [140, 1630, 800, 70],
+          "box": [
+            140,
+            1630,
+            800,
+            70
+          ],
           "fill": "#566C5B",
-          "bg": [244, 236, 214, 220],
+          "bg": [
+            244,
+            236,
+            214,
+            220
+          ],
           "border_px": 2,
-          "in": { "u": 0.55, "dur": 0.15 }
+          "in": {
+            "u": 0.55,
+            "dur": 0.15
+          }
         }
       ],
       "entry_speed_pct_s": 0.0,

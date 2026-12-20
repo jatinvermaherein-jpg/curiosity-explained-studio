@@ -95,3 +95,6 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - Pipeline: `battery_chain.py` render ×2 → PNGS-660 gate → DET PNG manifests → glob crf17 threads=1 → `look_pass_ffmpeg` → eq sat 1.07 + unsharp crf17 bt709 → 6-grab QC strip + sha256. Memory-safe region engine (AFFINE −origin fix) on the 2-GB host; /tmp RAM-tmpfs never holds frames.
 - Part-9 toolkit docs 8/8 (`5b1e3f3`): FastAnim DEFER · Gizeh LAB-ADOPTED · manim-slides OK/voiceover deferred · OpenToonz DEFER-CONDITIONAL. Addendums DONE 2026-12-20: PENCIL2D-EVALUATION + PENCIL2D-MCP-SECURITY-AUDIT + PENCIL2D-OPENTOONZ-ROUTING (audit verdict: MCP server NOT approved; library LAB-only; both engines DEFER).
 - NEXT: ⑨ unified engine + Step 0b stills → Pencil2D addendums → Drive uploads of FINALs (user wants links) → demo_e.py → lab-probes. GitHub live at origin/main `1384b2c`.
+
+## FLOW BRIDGE (2026-12-20) — design + M1 harness READY, deploy OWNER-GATED
+docs/FLOW-BRIDGE-DESIGN.md (constraints C1-C7 mapped to standing laws) + infrastructure/flow-bridge/{probe.py, server_skeleton.py}. Sandbox HTTPS egress PROVEN (npm/pip/git-push) → plan's "make-or-break" resolved; open = C1 Railway waiver + C2 spend authorization + C3 ToS risk acceptance + worker host. Nothing deployed. NEXT: owner M0 decisions → M1 deploy+probe matrix.

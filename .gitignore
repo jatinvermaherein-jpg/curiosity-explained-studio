@@ -40,3 +40,6 @@ tmp/
 *.log
 .DS_Store
 production/kits/water-cycle-kit/node_modules
+.flow-bridge-endpoint
+.flow-bridge-token
+.bridge-secret.next

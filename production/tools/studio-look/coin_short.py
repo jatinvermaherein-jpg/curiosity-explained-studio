@@ -365,13 +365,13 @@ def run(spec_path, out_dir):
 
     plate = plate_canvas(W, H)
     sp = {
-        'drawer': np.asarray(load_sprite('drawer_open.png', 1000)),
-        'velvet': np.asarray(load_sprite('velvet_bed.png', 760)),
-        'coin_spin': np.asarray(load_sprite('coin_spin.png', 500)),
-        'coin_wobble': np.asarray(load_sprite('coin_wobble.png', 500)),
-        'coin_roll': np.asarray(load_sprite('coin_roll.png', 400)),
-        'coin_rest': np.asarray(load_sprite('coin_rest.png', 500)),
-        'wax_seal': np.asarray(load_sprite('wax_seal.png', 420)),
+        'drawer': load_sprite('drawer_open.png', 1000),
+        'velvet': load_sprite('velvet_bed.png', 760),
+        'coin_spin': load_sprite('coin_spin.png', 500),
+        'coin_wobble': load_sprite('coin_wobble.png', 500),
+        'coin_roll': load_sprite('coin_roll.png', 400),
+        'coin_rest': load_sprite('coin_rest.png', 500),
+        'wax_seal': load_sprite('wax_seal.png', 420),
         'seal_scale': 1.0,
     }
     chips = {sc['id']: cache_type_chips(sc) for sc in spec['scenes']}

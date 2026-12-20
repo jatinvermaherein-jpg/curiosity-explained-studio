@@ -76,3 +76,9 @@ Owner: "read ech and every docs line by line and scyn all… are you sure what i
 - A3 GATE PASS registered (docs/reports/A3-CLAUDE-2-MOTION-REVIEW.md §6) — mech-kernel f34ab411… sha CONFIRMED = reviewed copy; N1..N5 registered; N1 MAX_CRANK_DEG_PER_FRAME=9 adopted.
 - Owner-accepted briefs (Cabinet of Curiosities + Sound Design) + WW1 v2 bible + script v2.5 PROPOSAL -> docs/briefs/ + EXTERNAL-INPUTS. Suggestions (a)(b)(c) binding.
 - 🔜 NEXT: demo battery (πr² first) on the scored type-layer path · bus ACKs out · Demo F/G/E lane order confirmed to claude · Q5b D4-slice motion review materials to claude-b.
+
+## 2026-12-20 update — demo battery 2/6 (WW1) SHIPPED
+- ww1_demo.py + score.ww1-demo.json — alliance-domino mechanism: 6 slabs topple −62° about tipping edge, spark, aftermath, seal endcard.
+- DET ×2: frames identical (660-line manifests) · final `164ad7ed7f6a…` ×2 (19,944,698 B) GRADED · QC 6/6.
+- ENOSPC incident: frame dirs freed (registered only) + chains now self-clean frames; rule in VALIDATION §AH.
+- Battery queue next: MRI (3/6) → bombs mechanism (4/6) → birds (5/6) → spray bottle (6/6) → LPG extra.

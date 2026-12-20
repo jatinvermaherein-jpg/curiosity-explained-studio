@@ -20,3 +20,4 @@
   apex-anchored rotation, premultiplied shadow fix, scored type layers (Manrope for math glyphs — LilitaOne π is broken).
 - PINS: frames c481d8f010f837ac64beeace783d8fa49a62438eec66488ad7a59f50fdcd3d02 x2 · final
   3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 x2 (17,931,578 B GRADED).
+- 2026-12-20 (DEMO #2) **ww1_demo.py** + **score.ww1-demo.json** added (battery 2/6: WW1 alliance-domino): 6 labelled slabs topple −62° about the bottom-right tipping edge (`_pad_pivot`), spark at chain start, aftermath dimension line, seal endcard. Shots `circle-reveal|domino|aftermath|endcard`, seed 1914. DET ×2 pins `164ad7ed7f6a02e70b852ba12d3d7acea04b5735831cd86b656215a137cba80b` (VALIDATION §AH). Chain discipline: frame dirs deleted after manifest (ENOSPC incident §AH).

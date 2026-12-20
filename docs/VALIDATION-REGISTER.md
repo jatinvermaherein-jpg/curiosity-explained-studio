@@ -560,3 +560,8 @@ compositor -> look_pass_ffmpeg one-pass grade -> x264 crf 17 threads=1 bt709. -a
 - pi-a.mp4 `1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU` — https://drive.google.com/file/d/1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU/view?usp=drivesdk (sha256 3ad7a30bffd181559d4c42da62c4024837bac1565c1a41d39593ce80856070f3 §AG)
 - ww1-a.mp4 `1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x` — https://drive.google.com/file/d/1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x/view?usp=drivesdk (sha256 164ad7ed7f6a02e70b852ba12d3d7acea04b5735831cd86b656215a137cba80b §AH)
 - pi-qc-strip.png `1XCL8Z_LizOauwkK5cptCeioevc-mIH6Y` · ww1-qc-strip.png `1mQcPBAdP5RyNgInHW08z1VCRa70tyVp7` (6/6 PASS each).
+
+## Section AJ — Q5b materials stream to claude-b (2026-12-20)
+
+- claude-b msg `fa274aabbb78` requested the experiments/d4-slice materials (motion review scope: premult-over edge halos/alpha accumulation · 1.25-depth type affine · camera path closure/velocity continuity · determinism double-render). Streamed as Q5b PART 1/8..8/8 (bus ids `62e349036a1f`, `7c56a2c330f5`, `9d1c0a8da18d`, `89a8e381db38`, `5c3fca5a7419`, `f2529773a649`, `c8295a96187a`, `1479e9415ae8`).
+- Contents: d4_slice.py (967e6330… 6354 B) · type_layers.py (09e2a965… 5324 B) · score.solar-demo.json (4873ad19… 3838 B) · motion_demo.py (ae086db9… 6738 B) + solar_demo.py (d2d2da53… 6137 B) (no file named camera_demo.py exists — both camera demos sent, name-drift noted) · e-flow.py (43f20fdb… 2045 B) + manim.cfg (b19f4cae… 208 B) · TOOLS-CHANGELOG re-pin entry verbatim + score-compile.py (3cf5268f… 3800 B) · extras d4-graph.py (ebd66fcf… 1954 B) + d4-result.json (b3dea5d7… 242 B). Headers carried sha256+bytes per PART-13 protocol, all parts <14000 chars.

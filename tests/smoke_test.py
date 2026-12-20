@@ -43,7 +43,7 @@ def main() -> int:
     # doctor runs and core is OK
     p = subprocess.run([sys.executable, str(STUDIO / "tools/environment_doctor.py"), "--quiet"],
                        capture_output=True, text=True, timeout=300)
-    check("doctor:exit-zero", p.returncode in (0, 2), f"exit={p.returncode}")
+    check("doctor:exit-zero", p.returncode == 0, f"exit={p.returncode}")
 
     # migrated engine code parses (syntax only — non-destructive)
     for rel in ["production/engine/reelforge.py", "production/engine/build_check.py",

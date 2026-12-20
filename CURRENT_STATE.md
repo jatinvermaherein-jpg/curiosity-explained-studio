@@ -1,5 +1,13 @@
 # CURRENT STATE
 
+> ⚠️ **SNAPSHOT-LAG NOTICE (2026-12-20, sync pass):** sections below that stop at 2026-12-16 are
+> HISTORICAL SNAPSHOTS. Corrections since: **A1 PixiJS CLOSED** (ADR-0026 DEFER) · **D1–D5 ALL
+> owner-accepted** ("all gate of mine passed", 2026-12-16 — D3 keeps its quality caveat) ·
+> **demo battery 7/7 COMPLETE** + Drive-delivered (πr²/WW1/MRI/bombs/birds/spray/LPG, §AG–§AP) ·
+> **⑨ unified engine v1** (§AR) · **Step 0b PASS** (§AS) · **Visual direction ACCEPTED**
+> (`docs/VISUAL-DIRECTION.md`) · git `main` = `95ee971c`+. Live truth: `WIP-STATE.md` + `MEMORY.md`
+> + `docs/VALIDATION-REGISTER.md` + `docs/GROUND-TRUTH-CAPABILITY-AUDIT-2026-12-20.md`.
+
 > **Where we are:** Session-003 OPEN. **ALL OWNER GATES PASSED 2026-12-16 ("all gate of mine passed"):** D1 ✓ · D2 ✓ (+F1–F3 corrected, §L3) · D3 ✓ PASSED **WITH quality/detail compromises — standing caveat on every reference** (+C1–C5 corrected, §M3) · D4 ✓ (§N/N9) · D5 ✓ (§P/P8). **Stage 6 CLOSED → Stage 7 ENGINEERING STARTED** (owner: "start engineering") — A1 PixiJS bench first → kit exports + pipelines + regression baselines → unified engine → first Short. MK-7/8/9 DELIVERED · Colab runbook DONE + C5 GPU tested on Tesla T4. **SEC-1 rotation = owner-scheduled at full project stability** (OUTSTANDING; never claim rotated). Git `main` **`e25210a`** pushed. (Doc audit `docs/reports/DOC-AUDIT-LATE-2026-12-16.md`.)
 **Authoritative status snapshot. Updated at every substantial milestone.** Last update: **2026-12-16** (live audit — full detail in `docs/reports/CURRENT-STUDIO-STATUS-2026-12-16.md`).
 
@@ -29,7 +37,7 @@
 | **Six owner-requested status reports** | [Verified] | `docs/reports/*-STATUS-*.md` + `AGENT-WORK-AND-ASSIGNMENT-REPORT.md` (2026-12-16) |
 
 ## What is NOT yet done (honest — audited 2026-12-16 late)
-- **Owner verdicts ×4:** D4 N9 · D5 P8 · corrected-D2 · corrected-D3.
+- **Owner verdicts ×4:** D4 N9 · D5 P8 · corrected-D2 · corrected-D3. [CLOSED 2026-12-16 — "all gate of mine passed"]
 - **A1 PixiJS Experiment B numeric bench — NOT STARTED. The only un-run benchmark in the plan.** (Owner reallocated A1 to Claude 2; BOTH collaborator lanes now blocked on usage limits → **Arena picks it up**.)
 - A3-1 `scene-gearcrank.ts` (Claude 1) — not delivered; blocks the A3 motion-review close.
 - A4 manim-science-kit (Claude 1) — assigned, blocked on lane limits.
@@ -44,7 +52,7 @@
 ## Pending authorizations / user actions
 1. Bridge-secret rotation FLIP scheduling (30 s restart window; runbook `docs/SECURITY-INCIDENT-2026-12-14.md`).
 2. HF Space token/credentials decision (deploy step).
-3. Verdicts: D4 N9 · D5 P8 · corrected D2 · corrected D3. (C5 GPU smoke DONE 2026-12-16 on your release.)
+3. Verdicts: D4 N9 · D5 P8 · corrected D2 · corrected D3. [CLOSED 2026-12-16 — "all gate of mine passed"] (C5 GPU smoke DONE 2026-12-16 on your release.)
 
 ## Next actions (in order)
 1. **A1 PixiJS numeric bench (Arena, picked up — lanes blocked)** → its adopt/defer verdict (ADR entry).

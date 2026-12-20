@@ -1,5 +1,5 @@
 # VISUAL DIRECTION — "FIELD JOURNAL CINEMA" (PROPOSED 2026-12-20)
-**Status: PROPOSED — becomes THE canonical visual law when the owner locks it.**
+**Status: ACCEPTED (owner, 2026-12-20) — THE canonical visual law.**
 When locked, this doc supersedes the style sections of ART-STYLE.md, MOTION.md and the scattered
 visual fragments (they remain as measurement history). Boards: `docs/visual-direction/board-*.png`.
 

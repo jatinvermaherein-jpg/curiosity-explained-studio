@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "still": "remotion still src/index.ts MechanismDemo",
-    "render": "remotion render src/index.ts MechanismDemo"
+    "still": "remotion still src/index.ts WaterCycleDemo",
+    "render": "remotion render src/index.ts WaterCycleDemo"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.537",

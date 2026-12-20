@@ -41,8 +41,8 @@
 | D1 | Antique book | ✅ **USER-ACCEPTED** (3 visual passes; battery v3 8/8) |
 | D2 | Mechanical system | ✅ **USER-ACCEPTED** ("mechanism is perfect"; rev-2 "pass"; battery 8/8) |
 | D3 | Water cycle (ultra detailed) | ✅ **PASSED 2026-12-16 — accepted WITH quality/detail compromises (caveat mandatory); C1–C5 corrections executed same day (register §M2)** |
-| D4 | Spatial environment (perspective/depth/occlusion/camera) | 🔄 **BUILT + battery 6/6 — owner N9 verdict pending** (register §N) |
-| D5 | Scene→illustration transformation | 🔄 **BUILT + battery 5/5 + chain — owner P8 verdict pending** (register §P) |
+| D4 | Spatial environment (perspective/depth/occlusion/camera) | ✅ **BUILT + battery 6/6 — owner-ACCEPTED 2026-12-16 ("all gate of mine passed")** (register §N) |
+| D5 | Scene→illustration transformation | ✅ **BUILT + battery 5/5 + chain — owner-ACCEPTED 2026-12-16 ("all gate of mine passed")** (register §P) |
 Each demo package requires: source · assets · spec · dependencies · render commands · final video · performance measurements · visual evaluation · reusable components · known limitations. **No slideshow demos labeled as genuine animation.**
 
 ## Benchmarks & experiments

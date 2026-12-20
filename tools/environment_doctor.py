@@ -62,7 +62,7 @@ def main() -> int:
     except Exception:
         c["disk_free_gb"] = "Unknown"
     c["cpu_count"] = os.cpu_count() or "Unknown"
-    c["gpu"] = "Unavailable" if not Path("/dev").glob("nvidia*") and not shutil.which("nvidia-smi") else "Available"
+    c["gpu"] = "Available" if (any(Path("/dev").glob("nvidia*")) or shutil.which("nvidia-smi")) else "Unavailable"
 
     # --- runtimes
     c["python"] = f"{platform.python_version()} [{sys.executable}]"
@@ -108,7 +108,7 @@ def main() -> int:
 
     # --- verdicts
     missing_core = []
-    if not c["python"].split()[0] >= "3.11": missing_core.append("python>=3.11")
+    if sys.version_info < (3, 11): missing_core.append("python>=3.11")
     for m in ["pillow", "numpy"]:
         if c.get(f"py:{m}") != "Available": missing_core.append(m)
     for s in ["studio:README.md"]:
@@ -131,7 +131,7 @@ def main() -> int:
         Path(args.json).write_text(json.dumps(rep, indent=2))
         if not args.quiet: print(f"report written: {args.json}")
 
-    return 0 if not missing_core else (2 if non_core_gaps else 0)
+    return 0 if not missing_core else 1
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -25,7 +25,7 @@
    "bg": [244, 236, 214, 232], "border_px": 3,
    "in": {"u": 0.06, "dur": 0.15, "ease": "linear"}, "motion": {"group": "parallax", "depth": 1.25}},
   {"kind": "type", "id": "c2-mech", "beat": "B2", "depth": 1.25, "font": "Manrope.ttf", "size_px": 38,
-   "text": "THE SHOCK FEEDS THE CHEMISTRY - THE CHEMISTRY FEEDS THE SHOCK", "box": [220, 880, 1180, 84], "fill": "#3A2818",
+   "text": "THE SHOCK FEEDS THE CHEMISTRY - THE CHEMISTRY FEEDS THE SHOCK", "box": [220, 880, 1250, 84], "fill": "#3A2818",
    "bg": [244, 236, 214, 232], "border_px": 3,
    "in": {"u": 0.55, "dur": 0.15, "ease": "linear"}, "motion": {"group": "parallax", "depth": 1.25}},
   {"kind": "type", "id": "c3-shock", "beat": "B3", "depth": 1.25, "font": "Manrope.ttf", "size_px": 40,

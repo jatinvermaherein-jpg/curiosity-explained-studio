@@ -27,3 +27,4 @@
 - NEW `mri_demo.py` + `score.mri-demo.json` — MRI mechanism (battery 3/6). First demo on the memory-safe region-compositing engine (see §AL memory engineering).
 - NEW `bombs_demo.py` + `score.bombs-demo.json` — detonation mechanism ONLY (battery 4/6), reuses mri_demo region toolkit. Written; chain pending.
 - FIXED per §AL: type boxes widened (text clipping), slice reveal-mask direction, arrow size 124 px, noise/vig float32, /tmp ban on frame PNGs.
+- bombs_demo.py chain COMPLETE (det ×2 PASS, GRADED, §AM). birds_demo.py + score.birds-demo.json WRITTEN (battery 5/6, chain pending).

@@ -48,15 +48,15 @@ def charge_sprite(r=190):
     return out
 
 
-def spark_sprite(size=90):
+def spark_sprite(size=150):
     img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     c = size // 2
-    d.ellipse([c - 14, c - 14, c + 14, c + 14], fill=RED + (255,))
+    d.ellipse([c - 24, c - 24, c + 24, c + 24], fill=RED + (255,))
     for k in range(8):
         a2 = k * math.pi / 4 + 0.2
-        d.line([(c + 16 * math.cos(a2), c + 16 * math.sin(a2)),
-                (c + 34 * math.cos(a2), c + 34 * math.sin(a2))], fill=RED + (230,), width=5)
+        d.line([(c + 27 * math.cos(a2), c + 27 * math.sin(a2)),
+                (c + 57 * math.cos(a2), c + 57 * math.sin(a2))], fill=RED + (230,), width=8)
     return _rgba(img)
 
 
@@ -216,7 +216,7 @@ def run(spec_path, out_dir):
 
     sp = {
         'charge': pad_pivot(charge_sprite(), (194, 194)),
-        'spark': pad_pivot(spark_sprite(), (45, 45)),
+        'spark': pad_pivot(spark_sprite(), (75, 75)),
         'sealpad': pad_pivot(seal_sprite(), (180, 180)),
         'base_plate': paper_plate().astype('u1'),
         'base_end': endcard_base().astype('u1'),

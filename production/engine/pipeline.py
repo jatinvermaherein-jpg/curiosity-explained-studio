@@ -39,6 +39,20 @@ COMPOSITIONS = {
     },
 }
 
+# ⑨ spec-driven assembly: registry entries (written by unified.py emit) extend the
+# table — "Short-spec in, program out" (STAGE7-8-INTegration-report). Registered
+# python-unified comps render via studio-look/unified_demo.py + battery_chain.py.
+_COMPS_JSON = REG / "compositions.json"
+if _COMPS_JSON.exists():
+    for cid, row in json.loads(_COMPS_JSON.read_text()).get("compositions", {}).items():
+        if row.get("kind") == "python-unified" and cid not in COMPOSITIONS:
+            COMPOSITIONS[cid] = {
+                "cwd": "production/tools/studio-look",
+                "entry": "unified_demo.py", "comp": cid,
+                "out": row.get("out", f"production/out/{cid}.mp4"),
+                "program": row.get("program"),
+            }
+
 
 def sha256(p: Path) -> str:
     h = hashlib.sha256()

@@ -1,0 +1,10 @@
+{
+ "compositions": {
+  "unified-short-demo": {
+   "kind": "python-unified",
+   "spec": "production/specs/unified-short-demo.json",
+   "program": "production/registry/programs/unified-short-demo.program.json",
+   "out": "production/out/unified-short-demo.mp4"
+  }
+ }
+}

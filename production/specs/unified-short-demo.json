@@ -1,0 +1,260 @@
+{
+ "short_version": 1,
+ "id": "unified-short-demo",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "seed": 2024,
+ "scenes": [
+  {
+   "id": "S1-title",
+   "archetype": "title",
+   "dur_s": 6,
+   "camera": {
+    "move": "push_in",
+    "from": [
+     1.04,
+     -0.8
+    ],
+    "to": [
+     1.12,
+     0.5
+    ],
+    "exit_speed_pct_s": 1.5
+   },
+   "art": {
+    "hero": "arrow_right"
+   },
+   "type": [
+    {
+     "text": "ONE SPEC IN. ONE PROGRAM OUT.",
+     "font": "LilitaOne-Regular.ttf",
+     "size_px": 64,
+     "box": [
+      340,
+      120,
+      1240,
+      130
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.1,
+      "dur": 0.3
+     }
+    },
+    {
+     "text": "THE UNIFIED ENGINE ASSEMBLES THE SHORT",
+     "font": "Manrope.ttf",
+     "size_px": 40,
+     "box": [
+      330,
+      870,
+      940,
+      84
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.32,
+      "dur": 0.15
+     }
+    }
+   ],
+   "entry_speed_pct_s": 1.0,
+   "exit_speed_pct_s": 1.5
+  },
+  {
+   "id": "S2-chain",
+   "archetype": "chain",
+   "dur_s": 8,
+   "camera": {
+    "move": "truck_left",
+    "from": [
+     1.12,
+     -0.4
+    ],
+    "to": [
+     1.12,
+     0.6
+    ]
+   },
+   "art": {
+    "stages": [
+     {
+      "n": "1",
+      "label": "SPEC DECLARES SCENES"
+     },
+     {
+      "n": "2",
+      "label": "SEAMS VELOCITY-MATCHED"
+     },
+     {
+      "n": "3",
+      "label": "PROGRAM EMITS DET."
+     },
+     {
+      "n": "4",
+      "label": "RENDER X2 IDENTICAL"
+     }
+    ]
+   },
+   "type": [
+    {
+     "text": "ASSEMBLY IS THE PRODUCT",
+     "font": "Manrope.ttf",
+     "size_px": 40,
+     "box": [
+      320,
+      170,
+      780,
+      84
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.06,
+      "dur": 0.15
+     }
+    }
+   ],
+   "entry_speed_pct_s": 1.5,
+   "exit_speed_pct_s": 1.2
+  },
+  {
+   "id": "S3-consequence",
+   "archetype": "consequence",
+   "dur_s": 5,
+   "camera": {
+    "move": "pull_out",
+    "from": [
+     1.14,
+     0.7
+    ],
+    "to": [
+     1.06,
+     1.3
+    ]
+   },
+   "art": {
+    "hero": "arrow_up",
+    "labels": [
+     "DEAD STOPS ARE REJECTED",
+     "LETTERS NEVER ANIMATE",
+     "PHONE SCALE IS A GATE"
+    ]
+   },
+   "type": [
+    {
+     "text": "THE RULES TRAVEL WITH THE SPEC",
+     "font": "Manrope.ttf",
+     "size_px": 40,
+     "box": [
+      300,
+      170,
+      860,
+      84
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.12,
+      "dur": 0.15
+     }
+    }
+   ],
+   "entry_speed_pct_s": 1.2,
+   "exit_speed_pct_s": 1.0
+  },
+  {
+   "id": "S4-endcard",
+   "archetype": "endcard",
+   "dur_s": 3,
+   "camera": {
+    "move": "static",
+    "from": [
+     1.05,
+     0
+    ],
+    "to": [
+     1.05,
+     0
+    ]
+   },
+   "type": [
+    {
+     "text": "CURIOSITY EXPLAINED",
+     "font": "LilitaOne-Regular.ttf",
+     "size_px": 52,
+     "box": [
+      600,
+      120,
+      720,
+      110
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.1,
+      "dur": 0.3
+     }
+    },
+    {
+     "text": "UNIFIED ENGINE V1 - SPEC-DRIVEN",
+     "font": "Manrope.ttf",
+     "size_px": 36,
+     "box": [
+      560,
+      810,
+      880,
+      90
+     ],
+     "fill": "#3A2818",
+     "bg": [
+      244,
+      236,
+      214,
+      232
+     ],
+     "border_px": 3,
+     "in": {
+      "u": 0.35,
+      "dur": 0.2
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -607,3 +607,8 @@ Folder `curiosity-explained-demos` `15KYjPR65muSgU54AIsMwChkE9ocMciN1`. All 7 FI
 - pi-a-FINAL `1ioDwxF7AT9Q5ENCRSkmELZ_Hm_KhY4PU` · ww1-a-FINAL `1kz0n_cEeydH93TJ5obd5LIitjjKL8t4x` · pi-qc `1XCL8Z_LizOauwkK5cptCeioevc-mIH6Y` · ww1-qc `1mQcPBAdP5RyNgInHW08z1VCRa70tyVp7` (earlier delivery)
 - **mri-a-FINAL `1KqhsLbxUayt4tBrfw0a-nRVCx-o_S4Qo`** · **bombs-a-FINAL `1zJ14ZL2EJbqwyi80MoXR9hz9PuOn64hV`** · **birds-a-FINAL `1b1Q-rjlEdWcMBXSjdkksXbytAazLwhNO`** · **spray-a-FINAL `1XEfuXELEszOAatA2QLFva7uC40EekFbp`** · **lpg-a-FINAL `1xF-RKmBurUX3uF0oMfDKEq9mPpXlzS0e`**
 Link format: https://drive.google.com/file/d/<ID>/view
+
+## §AR — ⑨ UNIFIED ENGINE v1 (2026-12-20)
+**Scope:** spec-driven assembly replacing the pipeline composition table (STAGE7-8-INTegration-report ⑨). `production/engine/unified.py` (validate/audit/emit) + `production/tools/studio-look/unified_demo.py` (generic archetypes: title/chain/diagram/consequence/endcard on the region engine) + `production/specs/unified-short-demo.json`.
+**Rules enforced (fail-loud):** R1 scene bounds · R2 camera scale ≤1.6/depth · R3 seam velocity match ≤0.9 pct/s (stillness-arrival exception ≤1.6) · R4 zero speed only on still/endcard · R5 letters NEVER per-letter animate · R6 LilitaOne no π · R7 exit ≤2.0 pct/s (phone limit).
+**Evidence:** VALIDATE PASS on demo spec (seams 1.0→1.5→1.2→1.0→stillness) · NEGATIVE-TEST PASS (teleport move + per-letter + exit 9.0 rejected ×4) · program `production/registry/programs/unified-short-demo.program.json` spec_sha256 `90cf787c69b612ce…` · smoke 144 f rendered + sheet QC (chain-label overlap found → fixed width 640→330/size 30→24, re-smoke clean) · pipeline.py now loads `production/registry/compositions.json` (spec-driven comps extend the table; baselines check GREEN).

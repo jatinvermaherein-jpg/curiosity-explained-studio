@@ -675,3 +675,11 @@ Step 3–4 of the direction method: 8 assets (AF-038..045, sha256-before-registe
 - **9 deliverables INTAKE — status UNVERIFIED** (builder-reported hashes; files 404 from owner Drive `15KYjPR65muSgU54AIsMwChkE9ocMciN1` — see `docs/C1-DELIVERY-INSTRUCTIONS.md`; validation runs when bytes arrive):
   clockwork-10s `feba159ba98d` · cabinet-10s `8d919f352c30` · mascot-10s `9d45a0572516` · shutter-10s `347273c566e0` · anc-30s `db6f6cc78106` · anc-cinematic-30s `52c576c5480b` · real-3d-orbit-15s `589cb3463a4b` · kinetic-motion-15s `d8799d553954` · orbit-30s `c1b034dfe180` (all 1920×1080@30, bt709, 48 kHz AAC per builder).
 - **Builder≠Validator (F10):** Arena sign-off pending byte-level validation after transfer.
+
+## §BF — SHORT #2 "THE SPINNING COIN: A HAND-DRAWN TALE" (2026-12-21)
+- **BATTERY `hand-drawn-short-battery-fb118f81` EXIT 0** — det ×2 PASS: 900-line PNG manifests byte-identical (`68f06b689ebe437f02d0e9ae0e5e124295dfa8a9a0469ba72212f12975c56758`, 68,400 B) [Measured].
+- **Deliverable** `/home/user/battery/handdrawn-short/handdrawn-FINAL.mp4` — 38,230,488 B sha256 `aeec36f73fc21354e3112275fa47b771608975b125e9b3c06fe4d396ba59a866` (graded: look_pass seed 1914 + eq:saturation=1.07,unsharp=5:5:0.7 -crf 17 bt709). Raw kept: `handdrawn-raw.mp4` 32,722,250 B sha `f796ffaddb812000…`. QC strip `handdrawn-qc-strip.jpg` 494,073 B sha `45d69a7e140d9859…` = 6/6 grabs pass 3-s glance. NIT: S4 "THE SPIRAL" title low-contrast on pale wood grain (owner call: re-render chip or accept).
+- **Spec** `production/specs/handdrawn-short-2026-12.json` (6 scenes 30.0 s = 900 f @30, 1080×1920, seed 20261221) · **Renderer** `production/tools/studio-look/handdrawn_short.py` (boiling-ink held on 2s, quadratic camera velocity w/ mid-beat peak, seam law enforced at load via drafting_score, frame-0 = complete composition).
+- **Source plates:** Colab T4 job handdrawn1 (§BD) — GPU outputs used as frozen source assets per ADR-0013.
+- **Look law held:** hand-drawn 2D film (boil jitter ±0.45°/±4px on 2s) · RED = only acting element (arrow/ring/arcs/spiral/rings/stamp) · letters never animate · zero-speed only still/static beats · seam deltas ≤ 0.9 pct/s (S4 mid-peak 1.7 with legal 0.8 exit).
+- **Release tail (next):** sound mix + VO (owner cue sheet, `-c:a copy`) → QC 11 gates + seam audit → **owner publishes**.

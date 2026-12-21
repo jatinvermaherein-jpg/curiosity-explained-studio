@@ -4,7 +4,7 @@ A spec field is a promise (law 1): unknown keys are errors. Velocity seams must 
 continuous (<=0.9 pct/s delta) unless both sides are still (playbook R3/R4 analogue)."""
 STILL = {'still', 'static'}
 KNOWN_BEAT_KEYS = {'intent', 'dur_s', 'camera', 'layers'}
-KNOWN_CAMERA_KEYS = {'move', 'from', 'to', 'exit_speed_pct_s'}
+KNOWN_CAMERA_KEYS = {'move', 'from', 'to', 'mid', 'exit_speed_pct_s'}
 
 
 def validate_score(score):

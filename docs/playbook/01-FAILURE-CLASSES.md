@@ -1,0 +1,28 @@
+# 01 — Failure classes seen in this studio (with the rule and the check)
+Each row: what happened → rule → automatic check. "Where" is evidence, not blame; paths as seen in the snapshots.
+## F1 Declared-but-ignored spec fields
+Where [Verified+Measured]: Remotion kit spec had 22 distinct keys that no source file mentions (punch_in_word, title_draw, stamp.slam_at_word, transition_out, micro, camera.ease, …); only `title` and `caption` were drawn. → **Rule:** every spec key is read by code and covered by a test, or is deleted from the spec. Unknown key = error. → **Check:** `tools/spec_coverage.py spec.json src/*` (exit 1 on unread) + strict validator (`tools/spec_validator_template.mjs`, unknown-key rejection).
+## F2 Validators that cannot fail
+Where [Measured]: `spec-tool.mjs` returned "0 errors" for a spec with a 4-line caption, transition type "nonsense", duration 99, an unknown enter type and camera "barrel_roll"; a newline split used a literal backslash-n. → **Rule:** a validator ships with `--selftest` negative cases (≥10), each must be rejected. → **Check:** `node tools/spec_validator_template.mjs --selftest`.
+## F3 Silent degradation
+Where [Verified]: missing sprite → component returns null; unknown plate name → a generic plate; font failure swallowed; unknown transition → crossfade (reelforge) or hard cut (kit). → **Rule:** missing/unknown = throw with the id and the file. Placeholder mode only with `--allow-placeholders` and a banner in the output. → **Check:** `tools/silent_fail_scan.py <dir> --fail-on high`. (On main: 7 swallowed errors, 2 `return null`, 1 piped gate — [Measured].)
+## F4 Blank first frame / seam flashes
+Where [Verified]: frame 0 of the kit was blank paper (every layer fades in from 0); beats entering by opaque zoom_through/push start as a paper frame. → **Rule:** frame 0 of every video = the complete thumbnail composition; check frame 0 and each seam's first/last frame. → **Check:** QA level 5 contact sheet; assert non-blank.
+## F5 Transforms in the wrong space (inverted depth)
+Where [Measured]: `translateX(%)`/`scale` on each sprite's own box: foreground moved slower than background (13 px vs 59 px); pushes never moved sprites outward; plate edges exposed up to 59 px. → **Rule:** parallax/camera transforms apply to a full-frame group per depth; layer position is inside the group. → **Check:** a numeric test "foreground displacement > background displacement" and an overscan assertion |shift| ≤ (scale−1)·50 %.
+## F6 Geometry shortcuts that end-state tests cannot see
+Where [Measured]: D1 textured one full-height quad per strip (UV error 61–71 of 1024 texels mid-sequence; fine at the top-down end state); D2 mirrored the piston but not the pin (rod length 0.23–0.87 vs 0.55). → **Rule:** test invariants over the **whole** motion, against exact geometry (ray/plane UV test, constant rod length, no interpenetration), not only the accepted end frame. → **Check:** per-pose invariant tests; `experiments/pixi-bench/uv-accuracy.py` pattern; `a3-gearcrank-verify/verify.mjs` pattern.
+## F7 Gates that do not gate
+Where [Verified]: `pipeline.sh` piped `build_check` to `tail` (exit code lost); the loudness check always fails under the VO waiver; the hard 1080×1920 check fails every 16:9 video. → **Rule:** `set -euo pipefail`; gates have profiles (short/long/lab) and an explicit waiver list with a reason; a waived check is printed, not hidden. → **Check:** `silent_fail_scan` (PIPEGATE).
+## F8 Docs drift
+Where [Verified]: CURRENT_STATE said validation not done while the register said passed; production.txt pinned imageio-ffmpeg 0.8.2 vs 3.1.2 reported in use; "7-soft" checks when 6 exist. → **Rule:** one authority file for status, generated where possible; every register row has a command, a hash and a date; update docs in the **same commit** as the change. → **Check:** `smoke_test` asserts register rows reference existing files and that pinned versions equal the installed ones.
+## F9 Hard-coded environment and baked-in content
+Where [Measured]: 29 hard-coded `/home/user`-style paths in engine scripts; reelforge had content-specific tail defaults ("bas bheeg lo", two formulas). → **Rule:** paths come from config/env/args; engines contain no content. → **Check:** `silent_fail_scan` (HARDPATH, HARDDEFAULT); an "external inputs" manifest (Drive id + sha256).
+## F10 Over-claimed validation
+Where [Verified]: registry marked Remotion/reelforge "Production Approved" without independent review, regression test or determinism check. → **Rule:** status words: *experimental → reviewed → validated (independent review + regression + determinism) → approved (owner decision recorded in DECISIONS.md)*. Never skip a level. → **Check:** registry lint.
+## F11 Determinism claimed at the wrong level
+Where [Measured/Confirmed]: PNG frames hash-identical across two hosts (Demo A); mp4 bytes differ per host unless the encoder is pinned. → **Rule:** claim levels: same-process / fresh-process / other-host; hash frames (cross-host) and mp4 (per host); encoder `-threads 1 -x264-params threads=1:sliced-threads=0`. → **Check:** QA level 4.
+## F12 Non-idempotent tools that overwrite canonical files
+Where [Verified]: `gen-spec.py` writes `build-spec.json` beside itself, so a regen can overwrite a shipped spec. → **Rule:** `--out` is required; refuse to overwrite without `--force`; stamp generator hash + input hashes + version into the output.
+## F13 One name, two meanings
+Where [Verified]: `zoom_through` and `ink_bleed` mean different pictures in reelforge and in the kit. → **Rule:** one vocabulary registry (`transitions.yaml`) with a golden still per entry; engines implement the registry, not their own names. → **Check:** render each entry once, compare to its golden.

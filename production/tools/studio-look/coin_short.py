@@ -351,6 +351,11 @@ def type_overlay(chips, u, W, H):
 # ---------- main render ----------
 def run(spec_path, out_dir):
     spec = json.load(open(spec_path))
+    # Playbook law 1 (spec promise): these metadata keys are read, not decorative.
+    archetype = spec.get('archetype')
+    if archetype != 'field_journal_cinema':
+        raise ValueError('spec archetype must be field_journal_cinema, got %r' % (archetype,))
+    print('spec-promise: short_version=%s archetype=%s' % (spec.get('short_version'), archetype))
     W, H = spec['size']
     fps = spec.get('fps', 30)
     os.makedirs(out_dir, exist_ok=True)

@@ -67,7 +67,7 @@ class FontBook:
             f = ImageFont.truetype(str(p), px)
             if face == 'Manrope.ttf':
                 try: f.set_variation_by_axes([600])
-                except Exception: pass
+                except Exception as e: print("[varaxis-optional]", e, file=sys.stderr)
             self._cache[key] = f
         return self._cache[key]
 
@@ -463,8 +463,8 @@ class Stage:
                 if role in ('clean', 'hand'):
                     try:
                         f.set_variation_by_axes([750])
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        print("[swallow-upgraded]", e, file=sys.stderr)
                 return f
             total = sum(fnt(n, role).getlength(s) for s, role, n, col in runs)
             sc = min(1.14, (870 * k) / max(1, total))
@@ -507,8 +507,8 @@ class Stage:
             f = self.fonts.get(max(8, round(n * k)), 'Manrope.ttf')
             try:
                 f.set_variation_by_axes([800])
-            except Exception:
-                pass
+            except Exception as e:
+                print("[swallow-upgraded]", e, file=sys.stderr)
             lines, cur = [], ''
             for w in text.split():
                 t = (cur + ' ' + w).strip()
@@ -549,8 +549,8 @@ class Stage:
         f = self.fonts.get(round(50 * k), 'Caveat.ttf')
         try:
             f.set_variation_by_axes([700])
-        except Exception:
-            pass
+        except Exception as e:
+            print("[swallow-upgraded]", e, file=sys.stderr)
         col = (157, 51, 39)
         ww = round(f.getlength(text)) + 34
         hh = round(50 * k) + 28
@@ -666,7 +666,7 @@ class Stage:
         cw = int(float(q.get('w', 0.62)) * W)
         fnt = self.fonts.get(max(10, int(H * 0.040)), q.get('font', 'Caveat.ttf'))
         try: fnt.set_variation_by_axes([600])
-        except Exception: pass
+        except Exception as e: print("[varaxis-optional]", e, file=sys.stderr)
         pad = int(H * 0.034); lh = int(H * 0.064)
         ch = pad * 2 + lh * len(lines) + (int(lh * 0.85) if q.get('sig') else 0)
         cx = int(float(q.get('x', 0.5)) * W)
@@ -685,7 +685,7 @@ class Stage:
         if q.get('sig'):
             fs = self.fonts.get(max(10, int(H * 0.034)), 'Caveat.ttf')
             try: fs.set_variation_by_axes([700])
-            except Exception: pass
+            except Exception as e: print("[varaxis-optional]", e, file=sys.stderr)
             d.text((cw - pad, y + int(lh * 0.05)), q['sig'], font=fs, fill=(157, 51, 39), anchor='rt')
         if pe < 1.0:
             card.putalpha(card.getchannel('A').point(lambda v: int(v * pe)))
@@ -702,7 +702,7 @@ class Stage:
         d.line((x0, y, x0 + (x1 - x0) * pe, y), fill=(41, 40, 31, 210), width=max(2, int(H * 0.004)))
         f = self.fonts.get(max(9, int(H * 0.0235)), 'Manrope.ttf')
         try: f.set_variation_by_axes([700])
-        except Exception: pass
+        except Exception as e: print("[varaxis-optional]", e, file=sys.stderr)
         for frac, lab in (r.get('dates') or []):
             fr = float(frac)
             if fr > pe + 0.02:

@@ -132,8 +132,8 @@ def main():
             if 'Duration:' in line:
                 hh, mm, ss = line.split('Duration:')[1].strip().split(',')[0].split(':')
                 dur = float(hh) * 3600 + float(mm) * 60 + float(ss)
-    except Exception:
-        pass
+    except Exception as e:
+        raise RuntimeError('duration parse failed for %s: %s' % (final, e)) from e
     qc_strip(final, dur, os.path.join(workdir, name + '-qc-strip.jpg'))
 
     print('=== BATTERY CHAIN SUMMARY (%s) ===' % name)

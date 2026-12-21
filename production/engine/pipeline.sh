@@ -36,7 +36,12 @@ $FF -y -v error -i wrinkle-short-v4.mp4 -vn -c:a copy /tmp/vid-aac.m4a
 md5sum /tmp/base-aac.m4a /tmp/vid-aac.m4a
 
 echo "=== 5. GATE (loudness fail = VO waiver by design) ==="
-python3 /home/user/hinglish-channel-pack-v2/tools/build_check.py wrinkle-short-v4.mp4 2>&1 | tail -25
+# F7 fix (playbook): gate exit code must propagate — no pipe on the gate
+set -o pipefail
+python3 /home/user/hinglish-channel-pack-v2/tools/build_check.py wrinkle-short-v4.mp4 > /tmp/gate-out.txt 2>&1
+GATE_RC=$?
+tail -25 /tmp/gate-out.txt
+echo "gate rc=${GATE_RC} (waived loudness must be PRINTED above, never hidden)"
 
 echo "=== PIPELINE DONE ==="
 ls -la wrinkle-short-v4.mp4

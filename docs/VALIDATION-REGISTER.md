@@ -657,3 +657,15 @@ Step 3–4 of the direction method: 8 assets (AF-038..045, sha256-before-registe
 - **D1 `silent_fail_scan production`:** measured 12 SWALLOW + 1 PIPEGATE HIGH. FIXED: `pipeline.sh` gate (pipe removed, rc captured), `battery_chain.py` (raise on duration-parse fail), `reelforge.py` ×7 (loud-log upgrade `[swallow-upgraded]`/`[varaxis-optional]`, syntax-verified). RESCAN engine+tools = **0 HIGH**. WAIVED (vendor, uneditable): `production/kits/manim-science-kit/fusion/vendor/gsap-pkg/` ×4 SWALLOW (CSSPlugin.js×2, Draggable.js×2) — vendored GSAP copy; reason: third-party minified lib, out of edit scope; risk: internal feature-detect catches, known-safe pattern.
 - **D2 `spec_coverage coin-short`:** 2 UNREAD (archetype, short_version) → renderer now reads+validates both → **0 UNREAD** [Measured].
 - **Not checked:** D3 mutation runner on kernel suite (next), D4 hard-path purge (36 med HARDPATH = fix-debt), reelforge full throw-on-missing (loud-log = interim level).
+
+## §BD — REMOTION SMOKE + COLAB T4 HAND-DRAWN PLATES (2026-12-21)
+- **Remotion [Measured]:** `airplane-remotion-kit` npm install (pinned 4.0.231) + `remotion render src/index.ts AeroplaneKit out/smoke-60f.mp4 --frames=0-59 --timeout=240000 --concurrency=1 --gl=swangle` → 60/60 stitched, 4.4 MB mp4. Toolchain RUNS on this host (2 vCPU).
+- **JOB: handdrawn1 | 2026-12-21 | operator: Arena | GPU: Tesla T4 (free tier, --gpu T4) | CUDA: yes (torch 2.14.1+cu130)**
+- quota (usage): 0.00 balance / 0.00 rate / 0 assignments (pre-job) · nothing billed (ADR-0020 held)
+- wall clock: ~450 s incl. dependency repair | job compute: 114.2 s (JOB wall_s)
+- stack on VM: diffusers 0.31.0 · transformers 4.46.3 · tokenizers 0.20.3 · huggingface_hub 0.25.2 · accelerate 0.34.2 · model `stable-diffusion-v1-5/stable-diffusion-v1-5`
+- artifacts `/home/user/productions/colab/handdrawn1/` — **local sha256 == VM-reported: 7/7 YES**:
+  plate_01_drawer `34ba53137feb12c7…` · plate_02_spin `a99683b2c429c903…` · plate_03_wobble `ecb4c13db6ac78a8…` · plate_04_spiral `340cad9ada205c78…` · plate_05_silence `d022dcdb1e5c78c7…` · plate_06_seal `30e54b9d4c43e90d…` · manifest `e1874374de2f5cf8…`
+- seeds 20261221..26 · 25 steps · guidance 7.0 · 512×768 · ADR-0013: GPU output = frozen SOURCE assets (hand-drawn look plates), never deliverable frames
+- released: `colab stop -s handdrawn1` confirmed + "No active sessions found" ✓ · log archived `handdrawn1.ipynb`
+- **On-VM failure classes recorded (FAILURE-ARCHIVE):** F13-vendor skew (`cached_download` removed from hub ≥0.26 vs diffusers 0.27) · tokenizers 0.19.x has NO cp313 wheel (pin `--only-binary=:all:` + modern transformers) · `colab install` channel flaky ("Connection was lost" ×2 — retry or in-script pip) · **exec channel dies after 30 s of output silence** (heartbeat thread mandatory) · ipykernel = ONE process: stale submodules survive reload; purge `sys.modules` families OR fresh interpreter; `os.execv` in a cell KILLS the kernel (do not) · `__file__` undefined in cells.

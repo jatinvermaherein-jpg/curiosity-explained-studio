@@ -3,7 +3,7 @@
 _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (commit/artifact/number), not intent. Status labels: ☐ not started · ◐ in progress · ☑ evidenced · ✗ failed. Nothing is checked without evidence (standing evidence law)._
 
 ## A. Animation & engine
-- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ · D2 ☑ accepted + F1–F3 corrections executed · **D3 ☑ PASSED — accepted WITH quality/detail compromises (caveat everywhere); C1–C5 corrections executed + battery 8/8** · D4 ◐ battery 6/6 — owner N9 pending · D5 ◐ battery 5/5 + chain — owner P8 pending)
+- ☐ **D1–D5 demonstrated and accepted** (D1 ☑ · D2 ☑ accepted + F1–F3 corrections executed · **D3 ☑ PASSED — accepted WITH quality/detail compromises (caveat everywhere); C1–C5 corrections executed + battery 8/8** · D4 ☑ owner-ACCEPTED 2026-12-16 "all gate of mine passed" (§N) · D5 ☑ owner-ACCEPTED 2026-12-16 (§P)) — _sync 2026-12-21: all five owner-accepted; box stays ☐ only because the FRESH-AGENT gate (D) and owner final acceptance (E) are the formal release evidence._
 - ☐ **Core Motion Kernel validated across animation categories** (◐ 9/9 kernel + 36/36 mech + 28/28 hydro PASS; add D4 spatial category evidence)
 - ☐ **Unified 2D/2.5D production architecture operational** (◐ Remotion+kernel pattern proven in D1–D3; unify = sequence item ⑨)
 - ☐ **ManimCE integrated into actual production workflow** (◐ bench deterministic `d1349a6a`; production kit + MK-5b export proof assigned to Claude 1)
@@ -13,6 +13,8 @@ _Owner master governance update 2026-12-16 §1.1. Every box needs EVIDENCE (comm
 - ☐ **Animation QC + visual regression system operational** (◐ batteries + depth-audit + palette probes + determinism hashing; **MK-7/8/9 consolidation DELIVERED 2026-12-16: gate profiles d2–d5 + run-gates.py + det-harness.py — proven**; full-battery profile runs happen at each demo close)
 - ☐ **Deterministic rendering + production assembly validated** (☑ double-render sha256 D1/D2/D3 + MK-5b tamper exit-1; keep per-new-kit)
 - ☐ **MK-7–9 completed or explicitly accepted as deferred** (◐ **DELIVERED + proven 2026-12-16, register §J2** — gate profiles, gen-spec --out+stamps (ADR-0014), det-harness IDENTICAL proof)
+
+- _SYNC 2026-12-21 (post-Shorts):_ **Shorts #1 (coin) + #2 (hand-drawn) picture-complete** — det ×2 PASS + GRADED + QC (§BB/§BF); their sound-mix+VO tails + owner publish = the Stage 8 evidence when done. **E1-style GPU asset batch DONE** (Colab T4 handdrawn plates, §BD — replaces "E1 real GPU batch = next" in §C). Component library A5 evidence exists (`docs/reports/A5-COMPONENT-LIBRARY.md`, spike `aa6edfd8…`×2) — codification into the release kit remains.
 
 ## B. Production pipeline (each operational/validated)
 - ☐ Research + claim-sheet workflow (☑ doctrine engine verified — extend with fresh-agent walkthrough)

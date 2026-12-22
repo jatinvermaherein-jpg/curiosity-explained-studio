@@ -683,3 +683,11 @@ Step 3–4 of the direction method: 8 assets (AF-038..045, sha256-before-registe
 - **Source plates:** Colab T4 job handdrawn1 (§BD) — GPU outputs used as frozen source assets per ADR-0013.
 - **Look law held:** hand-drawn 2D film (boil jitter ±0.45°/±4px on 2s) · RED = only acting element (arrow/ring/arcs/spiral/rings/stamp) · letters never animate · zero-speed only still/static beats · seam deltas ≤ 0.9 pct/s (S4 mid-peak 1.7 with legal 0.8 exit).
 - **Release tail (next):** sound mix + VO (owner cue sheet, `-c:a copy`) → QC 11 gates + seam audit → **owner publishes**.
+
+## §BG WOBBLE-10S "IT WON'T FALL" (2026-12-22, host arena-sandbox)
+- deliverable `/home/user/battery/wobble10/wobble10-FINAL.mp4` 10,248,046 B sha256 ee9139e7c6073d0ac074a671d0da668e2b789cd8d961feb44d10177bef7c289c = graded picture (wobble10-graded f6f724d772134ebd) + designed 48k sfx (b0e1c81bc9a160ec; stamp peak -6.02 dBFS). raw d47ebd5997d0b4eb kept for re-grade.
+- battery EXIT 0: PNGS 300/300 x2, DET PASS (frames-a.txt == frames-a.txt 7c9d2086c4dfef8a, 300-line manifests identical), volumedetect mean -20.1 dB (gate -24.5..-18.2) / max -6.4 dB (gate -8.6..-3.5) PASS. QC strip e56a0432b7a514a5 (5 panel).
+- source-of-truth PROVEN: production/specs/wobble-10s-2026-12.json + production/tools/studio-look/wobble_10s.py reproduce f0130 sha 619f521a8562c90c633646104356afc703ae8841aec4734c45d9d95599e7dd1f == battery manifest (fresh-process det).
+- ANOMALY (recorded per fail-loud law): mid-pipeline the workspace served a foreign 114-line wobble_sfx.py (single-arg CLI) whose run overwrote the spec path with WAV bytes; spec+sfx restored from known-good text, wav re-synthesized (b0e1c81b), re-muxed, re-gated. Picture chain (battery + graded) never affected; renderer verified intact via manifest sha.
+- kinematics: Euler-disk theta=0.42(1-w)^1.35+0.02, phi=2pi(3.84+2.1w+7.4w^2.35); sound hum 185->940 Hz curve 1.9 locked to precession, SLAP 8.0s, STAMP 8.9s.
+- QA: 2 QA rounds (ghost alphas 40/k, red trail +outline, chips ink+halo, drawer hatch clipping, stamp layout); NOT owner-accepted yet.

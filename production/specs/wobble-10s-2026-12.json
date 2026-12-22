@@ -1,0 +1,38 @@
+{
+  "title": "IT WON'T FALL",
+  "version": "wobble-10s-v1",
+  "archetype": "field_journal_cinema",
+  "format": {"w": 1080, "h": 1920, "fps": 30},
+  "seed": 20261221,
+  "purpose": "10s hero piece: real Euler-disk kinematics + sound design; pitch = the precession hum rising before the fall",
+  "sound": {
+    "wav": "/home/user/battery/wobble10-sfx.wav",
+    "note": "procedural 48k from wobble_sfx.py: drawer tick, spin whirr, rising precession hum 185-940Hz (3.2-8.0s, curve 1.9), coin SLAP 8.0s, silence, wood STAMP 8.9s (-6dBFS ceiling), paper bed. Cue times = timeline seconds."
+  },
+  "scenes": [
+    {
+      "id": "s1_drawer",
+      "dur_s": 2.0,
+      "beat": "drawer",
+      "camera": {"move": "push", "from": 1.0, "exit_speed_pct_s": 1.2},
+      "action": "drawer slides open (ease_out_back), coin stands edge-on inside, red glint arc sweeps; toppling exit hands to S2"
+    },
+    {
+      "id": "s2_wobble",
+      "dur_s": 6.0,
+      "beat": "wobble",
+      "camera": {"move": "push", "from": 1.2, "mid": 1.6, "exit_speed_pct_s": 0.8},
+      "title": "IT WON'T FALL",
+      "sub": "the sound of falling, delayed",
+      "action": "coin slaps down flat-spinning; Euler-disk wobble: theta=0.42(1-w)^1.35+0.02, phi=2pi(3.84+2.1w+7.4w^2.35); 3-tap blur ghosts, red precession trail; title chip drops at t=0.35s of scene (pop)"
+    },
+    {
+      "id": "s3_stamp",
+      "dur_s": 2.0,
+      "beat": "stamp",
+      "camera": {"move": "still"},
+      "action": "coin at rest with impact settle; cabinet stamp: 'THE CABINET' in red double ring + 'curiosity, explained' at u>0.38"
+    }
+  ],
+  "runtime_note": "frame chain: s1 f0000-0059 (push), s2 f0060-0239 (peak-pull), s3 f0240-0299 (still) = 300f. Seam law: S1 exit 1.2 -> S2 entry 1.2 (0.0); S2 exit 0.8 -> S3 still 0 (0.8 <= 0.9). Camera speeds pct/s; xof = integral of speed * W/100*0.12; fixed micro-zoom 1.0+0.055u. Type placement/sizes hardcoded in wobble_10s.py (title chip y 0.70, ink-dark + paper halo). Renderer validates score + seam_audit at load."
+}
